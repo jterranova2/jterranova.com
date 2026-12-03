@@ -2,12 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4eddf" />
     <meta name="robots" content="noindex, nofollow" />
     <title>SF Paving Tag Demo, mock data</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/sf-demo/assets/index-Seb0DBWB.js"></script>
-    <link rel="stylesheet" crossorigin href="/sf-demo/assets/index-CXNlPJv4.css">
+    <style>
+      /* Keep the required mock-data label fully visible on narrow screens. */
+      @media (width<=520px) {
+        :root { --top: 72px; }
+        .top { flex-wrap: wrap; height: auto; min-height: 72px; align-content: center; row-gap: 4px; }
+        .badge { white-space: nowrap; }
+        .switch { margin-left: auto; }
+      }
+    </style>
+    <script type="module" crossorigin src="/sf-demo/assets/index-BuZ-ybAE.js"></script>
+    <link rel="stylesheet" crossorigin href="/sf-demo/assets/index-6zFkLDwc.css">
   </head>
   <body>
     <header class="top">
@@ -15,15 +25,22 @@
       <span class="badge">Mock data — for demonstration only</span>
       <span id="status" class="status" role="status">Loading…</span>
       <span class="gap"></span>
-      <label class="switch"><input type="checkbox" id="internal" /> Internal view</label>
+      <label class="switch"><input type="checkbox" id="internal" /> Internal<span class="wide"> view</span></label>
     </header>
 
     <main id="stage" aria-label="Isometric map of San Francisco with paving job markers"></main>
 
+    <div class="mockmark" aria-hidden="true">Mock data · fictional records</div>
+    <div class="mapctl" role="group" aria-label="Map controls">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">&minus;</button>
+      <button id="reset" aria-label="Reset view" title="Reset view">&#8962;</button>
+    </div>
+
     <section class="card legend" aria-label="Legend">
       <h2>Power status</h2>
       <ul id="legend"></ul>
-      <p class="fine">Click a marker for details. Drag to pan, scroll to zoom.</p>
+      <p class="fine">Tap or click a marker for details. Drag to pan, pinch or scroll to zoom.</p>
     </section>
 
     <aside class="side" aria-label="Job details">
