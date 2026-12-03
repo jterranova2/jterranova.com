@@ -1,0 +1,178 @@
+{
+ "type": "FeatureCollection",
+ "name": "sf-outages",
+ "source_label": "utility outage feed (public)",
+ "mode": "snapshot",
+ "snapshot_at": "2026-12-03T11:31:18-08:00",
+ "note": "Static snapshot bundled at build time; live data pending.",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "outage-001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.44296,
+     37.71666
+    ]
+   },
+   "properties": {
+    "name": "Outage 1",
+    "kind": "outage",
+    "Start": "2026-12-03T09:55-08:00",
+    "EstRestoration": "2026-12-03T13:15-08:00",
+    "EstCustomers": 1,
+    "Cause": null,
+    "CrewStatus": "Awaiting T-Man",
+    "LastUpdate": "2026-12-03T09:55-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-002",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.41623,
+     37.72852
+    ]
+   },
+   "properties": {
+    "name": "Outage 2",
+    "kind": "outage",
+    "Start": "2026-12-03T10:00-08:00",
+    "EstRestoration": "2026-12-03T15:00-08:00",
+    "EstCustomers": 1,
+    "Cause": null,
+    "CrewStatus": "Awaiting T-Man",
+    "LastUpdate": "2026-12-03T10:00-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-003",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.40988,
+     37.71253
+    ]
+   },
+   "properties": {
+    "name": "Outage 3",
+    "kind": "outage",
+    "Start": "2026-12-03T10:01-08:00",
+    "EstRestoration": "2026-12-03T15:00-08:00",
+    "EstCustomers": 1,
+    "Cause": "PATROLLING",
+    "CrewStatus": "T-Man On Site",
+    "LastUpdate": "2026-12-03T10:50-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-004",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4068,
+     37.74601
+    ]
+   },
+   "properties": {
+    "name": "Outage 4",
+    "kind": "outage",
+    "Start": "2026-12-03T10:02-08:00",
+    "EstRestoration": "2026-12-03T14:15-08:00",
+    "EstCustomers": 145,
+    "Cause": null,
+    "CrewStatus": "Awaiting T-Man",
+    "LastUpdate": "2026-12-03T10:22-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-005",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.46399,
+     37.77572
+    ]
+   },
+   "properties": {
+    "name": "Outage 5",
+    "kind": "outage",
+    "Start": "2026-12-03T09:45-08:00",
+    "EstRestoration": "2026-12-03T13:45-08:00",
+    "EstCustomers": 70,
+    "Cause": "REPLCE TXFMR",
+    "CrewStatus": "Crew Enroute",
+    "LastUpdate": "2026-12-03T11:09-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-006",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.49327,
+     37.76346
+    ]
+   },
+   "properties": {
+    "name": "Outage 6",
+    "kind": "outage",
+    "Start": "2026-12-03T08:34-08:00",
+    "EstRestoration": "2026-12-03T13:00-08:00",
+    "EstCustomers": 1,
+    "Cause": "PATROLLING",
+    "CrewStatus": "T-Man On Site",
+    "LastUpdate": "2026-12-03T11:05-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-007",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.46501,
+     37.72961
+    ]
+   },
+   "properties": {
+    "name": "Outage 7",
+    "kind": "outage",
+    "Start": "2026-12-03T09:49-08:00",
+    "EstRestoration": "2026-12-03T16:45-08:00",
+    "EstCustomers": 1,
+    "Cause": null,
+    "CrewStatus": "Awaiting T-Man",
+    "LastUpdate": "2026-12-03T09:49-08:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "outage-008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.46504,
+     37.77496
+    ]
+   },
+   "properties": {
+    "name": "Outage 8",
+    "kind": "outage",
+    "Start": "2026-12-03T10:53-08:00",
+    "EstRestoration": "2026-12-03T15:00-08:00",
+    "EstCustomers": 28,
+    "Cause": null,
+    "CrewStatus": "Awaiting T-Man",
+    "LastUpdate": "2026-12-03T11:02-08:00"
+   }
+  }
+ ]
+}

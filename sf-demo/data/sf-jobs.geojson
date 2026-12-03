@@ -1,0 +1,1135 @@
+{
+ "type": "FeatureCollection",
+ "name": "sf-jobs",
+ "mock": true,
+ "note": "Fictional mock jobs for a demo. No real records. LOB, Program, OrderNumber, NotificationNumber, FundedFlag, ScheduledFlag and UnifiedWorkID are derived placeholders (not in the source mock package).",
+ "generated_at": "2026-12-03T11:29:05-08:00",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.42081,
+     37.75911
+    ]
+   },
+   "properties": {
+    "name": "800 Demo Ave (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0001",
+    "SourceWorkID": "JOB-DEMO-1001",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700001",
+    "NotificationNumber": "NTF-DEMO-500001",
+    "FundedFlag": true,
+    "PlanningStatus": "complete",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-18T07:00:00-08:00",
+    "ScheduledEnd": "2026-11-22T15:00:00-08:00",
+    "Address": "800 Demo Ave (mock)",
+    "Neighborhood": "Mission",
+    "FromStreet": "Demo Ave",
+    "ToStreet": "Testwood Ct",
+    "PermitNumber": "MOCK-PERMIT-4101",
+    "PowerStatus": "energized",
+    "Latitude": 37.75911,
+    "Longitude": -122.42081,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0002",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.42022,
+     37.76028
+    ]
+   },
+   "properties": {
+    "name": "1500 Example Way (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0002",
+    "SourceWorkID": "JOB-DEMO-1002",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "trench_restoration",
+    "Description": "Restore trench and repave one lane",
+    "OrderNumber": "ORD-DEMO-700002",
+    "NotificationNumber": "NTF-DEMO-500002",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-30T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "1500 Example Way (mock)",
+    "Neighborhood": "Mission",
+    "FromStreet": "Example Way",
+    "ToStreet": "Dummy Row",
+    "PermitNumber": "MOCK-PERMIT-4102",
+    "PowerStatus": "energized",
+    "Latitude": 37.76028,
+    "Longitude": -122.42022,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.42122,
+       37.76028
+      ],
+      [
+       -122.42022,
+       37.76038
+      ],
+      [
+       -122.41922,
+       37.76038
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0003",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.40609,
+     37.77555
+    ]
+   },
+   "properties": {
+    "name": "2200 Placeholder Blvd (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0003",
+    "SourceWorkID": "JOB-DEMO-1003",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Cable Replacement",
+    "WorkType": "excavation",
+    "Description": "Open street to reach underground cable",
+    "OrderNumber": "ORD-DEMO-700003",
+    "NotificationNumber": "NTF-DEMO-500003",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-29T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "2200 Placeholder Blvd (mock)",
+    "Neighborhood": "SoMa",
+    "FromStreet": "Placeholder Blvd",
+    "ToStreet": "Sample St",
+    "PermitNumber": "MOCK-PERMIT-4103",
+    "PowerStatus": "outage",
+    "Latitude": 37.77555,
+    "Longitude": -122.40609,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0004",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.40568,
+     37.77581
+    ]
+   },
+   "properties": {
+    "name": "200 Testwood Ct (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0004",
+    "SourceWorkID": "JOB-DEMO-1004",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Conduit Expansion",
+    "WorkType": "conduit_install",
+    "Description": "Install new conduit under the roadway",
+    "OrderNumber": "ORD-DEMO-700004",
+    "NotificationNumber": "NTF-DEMO-500004",
+    "FundedFlag": true,
+    "PlanningStatus": "permitted",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-09T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-13T15:00:00-08:00",
+    "Address": "200 Testwood Ct (mock)",
+    "Neighborhood": "SoMa",
+    "FromStreet": "Testwood Ct",
+    "ToStreet": "Placeholder Blvd",
+    "PermitNumber": "MOCK-PERMIT-4104",
+    "PowerStatus": "planned_outage",
+    "Latitude": 37.77581,
+    "Longitude": -122.40568,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.40568,
+       37.77501
+      ],
+      [
+       -122.40568,
+       37.77581
+      ],
+      [
+       -122.40553,
+       37.77661
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0005",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.39882,
+     37.79535
+    ]
+   },
+   "properties": {
+    "name": "900 Mockingbird Ln (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0005",
+    "SourceWorkID": "JOB-DEMO-1005",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700005",
+    "NotificationNumber": "NTF-DEMO-500005",
+    "FundedFlag": true,
+    "PlanningStatus": "planned",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-16T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-21T15:00:00-08:00",
+    "Address": "900 Mockingbird Ln (mock)",
+    "Neighborhood": "Financial District",
+    "FromStreet": "Mockingbird Ln",
+    "ToStreet": "Fictional Pl",
+    "PermitNumber": null,
+    "PowerStatus": "energized",
+    "Latitude": 37.79535,
+    "Longitude": -122.39882,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0006",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.401,
+     37.79527
+    ]
+   },
+   "properties": {
+    "name": "1600 Fictional Pl (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0006",
+    "SourceWorkID": "JOB-DEMO-1006",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Vault Maintenance",
+    "WorkType": "vault_access",
+    "Description": "Open vault cover for inspection",
+    "OrderNumber": "ORD-DEMO-700006",
+    "NotificationNumber": "NTF-DEMO-500006",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-30T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "1600 Fictional Pl (mock)",
+    "Neighborhood": "Financial District",
+    "FromStreet": "Fictional Pl",
+    "ToStreet": "Prototype Ter",
+    "PermitNumber": null,
+    "PowerStatus": "outage",
+    "Latitude": 37.79527,
+    "Longitude": -122.401,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0007",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.43441,
+     37.80351
+    ]
+   },
+   "properties": {
+    "name": "2300 Dummy Row (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0007",
+    "SourceWorkID": "JOB-DEMO-1007",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "trench_restoration",
+    "Description": "Restore trench and repave one lane",
+    "OrderNumber": "ORD-DEMO-700007",
+    "NotificationNumber": "NTF-DEMO-500007",
+    "FundedFlag": true,
+    "PlanningStatus": "complete",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-17T07:00:00-08:00",
+    "ScheduledEnd": "2026-11-21T15:00:00-08:00",
+    "Address": "2300 Dummy Row (mock)",
+    "Neighborhood": "Marina",
+    "FromStreet": "Dummy Row",
+    "ToStreet": "Example Way",
+    "PermitNumber": "MOCK-PERMIT-4107",
+    "PowerStatus": "restored",
+    "Latitude": 37.80351,
+    "Longitude": -122.43441,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4378,
+     37.80335
+    ]
+   },
+   "properties": {
+    "name": "300 Sandbox Alley (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0008",
+    "SourceWorkID": "JOB-DEMO-1008",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700008",
+    "NotificationNumber": "NTF-DEMO-500008",
+    "FundedFlag": true,
+    "PlanningStatus": "permitted",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-07T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-11T15:00:00-08:00",
+    "Address": "300 Sandbox Alley (mock)",
+    "Neighborhood": "Marina",
+    "FromStreet": "Sandbox Alley",
+    "ToStreet": "Mockingbird Ln",
+    "PermitNumber": "MOCK-PERMIT-4108",
+    "PowerStatus": "energized",
+    "Latitude": 37.80335,
+    "Longitude": -122.4378,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.4388,
+       37.80335
+      ],
+      [
+       -122.4378,
+       37.80345
+      ],
+      [
+       -122.4368,
+       37.80345
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0009",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.47802,
+     37.7787
+    ]
+   },
+   "properties": {
+    "name": "1000 Prototype Ter (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0009",
+    "SourceWorkID": "JOB-DEMO-1009",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700009",
+    "NotificationNumber": "NTF-DEMO-500009",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-01T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "1000 Prototype Ter (mock)",
+    "Neighborhood": "Richmond",
+    "FromStreet": "Prototype Ter",
+    "ToStreet": "Sandbox Alley",
+    "PermitNumber": "MOCK-PERMIT-4109",
+    "PowerStatus": "energized",
+    "Latitude": 37.7787,
+    "Longitude": -122.47802,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.47902,
+       37.7787
+      ],
+      [
+       -122.47802,
+       37.7788
+      ],
+      [
+       -122.47702,
+       37.7788
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.47829,
+     37.78153
+    ]
+   },
+   "properties": {
+    "name": "1700 Sample St (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0010",
+    "SourceWorkID": "JOB-DEMO-1010",
+    "SourceSystem": "mock-demo",
+    "LOB": "Overhead Distribution",
+    "Program": "Pole Renewal",
+    "WorkType": "pole_replacement",
+    "Description": "Replace pole and restore sidewalk",
+    "OrderNumber": "ORD-DEMO-700010",
+    "NotificationNumber": "NTF-DEMO-500010",
+    "FundedFlag": true,
+    "PlanningStatus": "planned",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-11T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-16T15:00:00-08:00",
+    "Address": "1700 Sample St (mock)",
+    "Neighborhood": "Richmond",
+    "FromStreet": "Sample St",
+    "ToStreet": "Demo Ave",
+    "PermitNumber": null,
+    "PowerStatus": "planned_outage",
+    "Latitude": 37.78153,
+    "Longitude": -122.47829,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0011",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.48941,
+     37.75318
+    ]
+   },
+   "properties": {
+    "name": "2400 Demo Ave (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0011",
+    "SourceWorkID": "JOB-DEMO-1011",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Cable Replacement",
+    "WorkType": "excavation",
+    "Description": "Open street to reach underground cable",
+    "OrderNumber": "ORD-DEMO-700011",
+    "NotificationNumber": "NTF-DEMO-500011",
+    "FundedFlag": true,
+    "PlanningStatus": "paused",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-29T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-13T15:00:00-08:00",
+    "Address": "2400 Demo Ave (mock)",
+    "Neighborhood": "Sunset",
+    "FromStreet": "Demo Ave",
+    "ToStreet": "Testwood Ct",
+    "PermitNumber": "MOCK-PERMIT-4111",
+    "PowerStatus": "unknown",
+    "Latitude": 37.75318,
+    "Longitude": -122.48941,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.48906,
+     37.75318
+    ]
+   },
+   "properties": {
+    "name": "400 Example Way (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0012",
+    "SourceWorkID": "JOB-DEMO-1012",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "trench_restoration",
+    "Description": "Restore trench and repave one lane",
+    "OrderNumber": "ORD-DEMO-700012",
+    "NotificationNumber": "NTF-DEMO-500012",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-02T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "400 Example Way (mock)",
+    "Neighborhood": "Sunset",
+    "FromStreet": "Example Way",
+    "ToStreet": "Dummy Row",
+    "PermitNumber": "MOCK-PERMIT-4112",
+    "PowerStatus": "energized",
+    "Latitude": 37.75318,
+    "Longitude": -122.48906,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0013",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.38659,
+     37.7316
+    ]
+   },
+   "properties": {
+    "name": "1100 Placeholder Blvd (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0013",
+    "SourceWorkID": "JOB-DEMO-1013",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700013",
+    "NotificationNumber": "NTF-DEMO-500013",
+    "FundedFlag": true,
+    "PlanningStatus": "permitted",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-06T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-10T15:00:00-08:00",
+    "Address": "1100 Placeholder Blvd (mock)",
+    "Neighborhood": "Bayview",
+    "FromStreet": "Placeholder Blvd",
+    "ToStreet": "Sample St",
+    "PermitNumber": "MOCK-PERMIT-4113",
+    "PowerStatus": "energized",
+    "Latitude": 37.7316,
+    "Longitude": -122.38659,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.38659,
+       37.7308
+      ],
+      [
+       -122.38659,
+       37.7316
+      ],
+      [
+       -122.38644,
+       37.7324
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0014",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.38655,
+     37.72876
+    ]
+   },
+   "properties": {
+    "name": "1800 Testwood Ct (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0014",
+    "SourceWorkID": "JOB-DEMO-1014",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Cable Replacement",
+    "WorkType": "excavation",
+    "Description": "Open street to reach underground cable",
+    "OrderNumber": "ORD-DEMO-700014",
+    "NotificationNumber": "NTF-DEMO-500014",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-30T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "1800 Testwood Ct (mock)",
+    "Neighborhood": "Bayview",
+    "FromStreet": "Testwood Ct",
+    "ToStreet": "Placeholder Blvd",
+    "PermitNumber": "MOCK-PERMIT-4114",
+    "PowerStatus": "outage",
+    "Latitude": 37.72876,
+    "Longitude": -122.38655,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.38993,
+     37.75988
+    ]
+   },
+   "properties": {
+    "name": "2500 Mockingbird Ln (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0015",
+    "SourceWorkID": "JOB-DEMO-1015",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Conduit Expansion",
+    "WorkType": "conduit_install",
+    "Description": "Install new conduit under the roadway",
+    "OrderNumber": "ORD-DEMO-700015",
+    "NotificationNumber": "NTF-DEMO-500015",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-29T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "2500 Mockingbird Ln (mock)",
+    "Neighborhood": "Dogpatch",
+    "FromStreet": "Mockingbird Ln",
+    "ToStreet": "Fictional Pl",
+    "PermitNumber": "MOCK-PERMIT-4115",
+    "PowerStatus": "restored",
+    "Latitude": 37.75988,
+    "Longitude": -122.38993,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0016",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.42984,
+     37.72128
+    ]
+   },
+   "properties": {
+    "name": "500 Fictional Pl (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0016",
+    "SourceWorkID": "JOB-DEMO-1016",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700016",
+    "NotificationNumber": "NTF-DEMO-500016",
+    "FundedFlag": true,
+    "PlanningStatus": "complete",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-18T07:00:00-08:00",
+    "ScheduledEnd": "2026-11-22T15:00:00-08:00",
+    "Address": "500 Fictional Pl (mock)",
+    "Neighborhood": "Excelsior",
+    "FromStreet": "Fictional Pl",
+    "ToStreet": "Prototype Ter",
+    "PermitNumber": "MOCK-PERMIT-4116",
+    "PowerStatus": "energized",
+    "Latitude": 37.72128,
+    "Longitude": -122.42984,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.43048,
+     37.78319
+    ]
+   },
+   "properties": {
+    "name": "1200 Dummy Row (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0017",
+    "SourceWorkID": "JOB-DEMO-1017",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "trench_restoration",
+    "Description": "Restore trench and repave one lane",
+    "OrderNumber": "ORD-DEMO-700017",
+    "NotificationNumber": "NTF-DEMO-500017",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-01T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "1200 Dummy Row (mock)",
+    "Neighborhood": "Western Addition",
+    "FromStreet": "Dummy Row",
+    "ToStreet": "Example Way",
+    "PermitNumber": "MOCK-PERMIT-4117",
+    "PowerStatus": "planned_outage",
+    "Latitude": 37.78319,
+    "Longitude": -122.43048,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0018",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.41052,
+     37.80465
+    ]
+   },
+   "properties": {
+    "name": "1900 Sandbox Alley (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0018",
+    "SourceWorkID": "JOB-DEMO-1018",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Vault Maintenance",
+    "WorkType": "vault_access",
+    "Description": "Open vault cover for inspection",
+    "OrderNumber": "ORD-DEMO-700018",
+    "NotificationNumber": "NTF-DEMO-500018",
+    "FundedFlag": false,
+    "PlanningStatus": "cancelled",
+    "ScheduledFlag": false,
+    "ScheduledStart": "2026-11-30T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-04T15:00:00-08:00",
+    "Address": "1900 Sandbox Alley (mock)",
+    "Neighborhood": "North Beach",
+    "FromStreet": "Sandbox Alley",
+    "ToStreet": "Mockingbird Ln",
+    "PermitNumber": "MOCK-PERMIT-4118",
+    "PowerStatus": "unknown",
+    "Latitude": 37.80465,
+    "Longitude": -122.41052,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0019",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.44514,
+     37.77031
+    ]
+   },
+   "properties": {
+    "name": "2600 Prototype Ter (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0019",
+    "SourceWorkID": "JOB-DEMO-1019",
+    "SourceSystem": "mock-demo",
+    "LOB": "Overhead Distribution",
+    "Program": "Pole Renewal",
+    "WorkType": "pole_replacement",
+    "Description": "Replace pole and restore sidewalk",
+    "OrderNumber": "ORD-DEMO-700019",
+    "NotificationNumber": "NTF-DEMO-500019",
+    "FundedFlag": true,
+    "PlanningStatus": "complete",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-15T07:00:00-08:00",
+    "ScheduledEnd": "2026-11-19T15:00:00-08:00",
+    "Address": "2600 Prototype Ter (mock)",
+    "Neighborhood": "Haight",
+    "FromStreet": "Prototype Ter",
+    "ToStreet": "Sandbox Alley",
+    "PermitNumber": "MOCK-PERMIT-4119",
+    "PowerStatus": "restored",
+    "Latitude": 37.77031,
+    "Longitude": -122.44514,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0020",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.43404,
+     37.76176
+    ]
+   },
+   "properties": {
+    "name": "600 Sample St (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0020",
+    "SourceWorkID": "JOB-DEMO-1020",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700020",
+    "NotificationNumber": "NTF-DEMO-500020",
+    "FundedFlag": true,
+    "PlanningStatus": "planned",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-11T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-16T15:00:00-08:00",
+    "Address": "600 Sample St (mock)",
+    "Neighborhood": "Castro",
+    "FromStreet": "Sample St",
+    "ToStreet": "Demo Ave",
+    "PermitNumber": null,
+    "PowerStatus": "unknown",
+    "Latitude": 37.76176,
+    "Longitude": -122.43404,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.40822,
+     37.71577
+    ]
+   },
+   "properties": {
+    "name": "1300 Demo Ave (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0021",
+    "SourceWorkID": "JOB-DEMO-1021",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Cable Replacement",
+    "WorkType": "excavation",
+    "Description": "Open street to reach underground cable",
+    "OrderNumber": "ORD-DEMO-700021",
+    "NotificationNumber": "NTF-DEMO-500021",
+    "FundedFlag": true,
+    "PlanningStatus": "permitted",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-08T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-12T15:00:00-08:00",
+    "Address": "1300 Demo Ave (mock)",
+    "Neighborhood": "Visitacion Valley",
+    "FromStreet": "Demo Ave",
+    "ToStreet": "Testwood Ct",
+    "PermitNumber": "MOCK-PERMIT-4121",
+    "PowerStatus": "planned_outage",
+    "Latitude": 37.71577,
+    "Longitude": -122.40822,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0022",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.45636,
+     37.72055
+    ]
+   },
+   "properties": {
+    "name": "2000 Example Way (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0022",
+    "SourceWorkID": "JOB-DEMO-1022",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "trench_restoration",
+    "Description": "Restore trench and repave one lane",
+    "OrderNumber": "ORD-DEMO-700022",
+    "NotificationNumber": "NTF-DEMO-500022",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-30T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "2000 Example Way (mock)",
+    "Neighborhood": "Ingleside",
+    "FromStreet": "Example Way",
+    "ToStreet": "Dummy Row",
+    "PermitNumber": "MOCK-PERMIT-4122",
+    "PowerStatus": "energized",
+    "Latitude": 37.72055,
+    "Longitude": -122.45636,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.45636,
+       37.71975
+      ],
+      [
+       -122.45636,
+       37.72055
+      ],
+      [
+       -122.45621,
+       37.72135
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0023",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.40164,
+     37.75981
+    ]
+   },
+   "properties": {
+    "name": "2700 Placeholder Blvd (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0023",
+    "SourceWorkID": "JOB-DEMO-1023",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700023",
+    "NotificationNumber": "NTF-DEMO-500023",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-29T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "2700 Placeholder Blvd (mock)",
+    "Neighborhood": "Potrero Hill",
+    "FromStreet": "Placeholder Blvd",
+    "ToStreet": "Sample St",
+    "PermitNumber": "MOCK-PERMIT-4123",
+    "PowerStatus": "energized",
+    "Latitude": 37.75981,
+    "Longitude": -122.40164,
+    "WorkLine": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -122.40164,
+       37.75901
+      ],
+      [
+       -122.40164,
+       37.75981
+      ],
+      [
+       -122.40149,
+       37.76061
+      ]
+     ]
+    },
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0024",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.41259,
+     37.78497
+    ]
+   },
+   "properties": {
+    "name": "700 Testwood Ct (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0024",
+    "SourceWorkID": "JOB-DEMO-1024",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Cable Replacement",
+    "WorkType": "excavation",
+    "Description": "Open street to reach underground cable",
+    "OrderNumber": "ORD-DEMO-700024",
+    "NotificationNumber": "NTF-DEMO-500024",
+    "FundedFlag": true,
+    "PlanningStatus": "active",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-12-02T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-06T15:00:00-08:00",
+    "Address": "700 Testwood Ct (mock)",
+    "Neighborhood": "Tenderloin",
+    "FromStreet": "Testwood Ct",
+    "ToStreet": "Placeholder Blvd",
+    "PermitNumber": null,
+    "PowerStatus": "outage",
+    "Latitude": 37.78497,
+    "Longitude": -122.41259,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0025",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.43349,
+     37.7521
+    ]
+   },
+   "properties": {
+    "name": "1400 Mockingbird Ln (mock)",
+    "kind": "paving",
+    "UnifiedWorkID": "UW-DEMO-0025",
+    "SourceWorkID": "JOB-DEMO-1025",
+    "SourceSystem": "mock-demo",
+    "LOB": "Street Restoration",
+    "Program": "Paving Coordination",
+    "WorkType": "paving",
+    "Description": "Repave street surface after utility work",
+    "OrderNumber": "ORD-DEMO-700025",
+    "NotificationNumber": "NTF-DEMO-500025",
+    "FundedFlag": true,
+    "PlanningStatus": "complete",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-19T07:00:00-08:00",
+    "ScheduledEnd": "2026-11-23T15:00:00-08:00",
+    "Address": "1400 Mockingbird Ln (mock)",
+    "Neighborhood": "Noe Valley",
+    "FromStreet": "Mockingbird Ln",
+    "ToStreet": "Fictional Pl",
+    "PermitNumber": "MOCK-PERMIT-4125",
+    "PowerStatus": "energized",
+    "Latitude": 37.7521,
+    "Longitude": -122.43349,
+    "WorkLine": null,
+    "Mock": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "UW-DEMO-0026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.416,
+     37.73998
+    ]
+   },
+   "properties": {
+    "name": "2100 Fictional Pl (mock)",
+    "kind": "work",
+    "UnifiedWorkID": "UW-DEMO-0026",
+    "SourceWorkID": "JOB-DEMO-1026",
+    "SourceSystem": "mock-demo",
+    "LOB": "Underground Distribution",
+    "Program": "Conduit Expansion",
+    "WorkType": "conduit_install",
+    "Description": "Install new conduit under the roadway",
+    "OrderNumber": "ORD-DEMO-700026",
+    "NotificationNumber": "NTF-DEMO-500026",
+    "FundedFlag": true,
+    "PlanningStatus": "paused",
+    "ScheduledFlag": true,
+    "ScheduledStart": "2026-11-30T07:00:00-08:00",
+    "ScheduledEnd": "2026-12-13T15:00:00-08:00",
+    "Address": "2100 Fictional Pl (mock)",
+    "Neighborhood": "Bernal Heights",
+    "FromStreet": "Fictional Pl",
+    "ToStreet": "Prototype Ter",
+    "PermitNumber": "MOCK-PERMIT-4126",
+    "PowerStatus": "unknown",
+    "Latitude": 37.73998,
+    "Longitude": -122.416,
+    "WorkLine": null,
+    "Mock": true
+   }
+  }
+ ]
+}
