@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SF Paving Tag Demo, mock data</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/sf-demo/assets/index-Seb0DBWB.js"></script>
+    <link rel="stylesheet" crossorigin href="/sf-demo/assets/index-CXNlPJv4.css">
+  </head>
+  <body>
+    <header class="top">
+      <h1>SF Paving Tag Demo</h1>
+      <span class="badge">Mock data — for demonstration only</span>
+      <span id="status" class="status" role="status">Loading…</span>
+      <span class="gap"></span>
+      <label class="switch"><input type="checkbox" id="internal" /> Internal view</label>
+    </header>
+
+    <main id="stage" aria-label="Isometric map of San Francisco with paving job markers"></main>
+
+    <section class="card legend" aria-label="Legend">
+      <h2>Power status</h2>
+      <ul id="legend"></ul>
+      <p class="fine">Click a marker for details. Drag to pan, scroll to zoom.</p>
+    </section>
+
+    <aside class="side" aria-label="Job details">
+      <section>
+        <h2>Filter by job status</h2>
+        <div id="filters" class="filters"></div>
+        <p class="fine"><button id="all" class="link">All</button> · <button id="none" class="link">None</button></p>
+      </section>
+      <section id="details" class="details" hidden></section>
+      <section>
+        <h2 id="list-title">Jobs</h2>
+        <ul id="list" class="list"></ul>
+      </section>
+      <p class="fine foot">Mock data — for demonstration only. Fictional records, not connected to any real system.</p>
+    </aside>
+
+  </body>
+</html>
