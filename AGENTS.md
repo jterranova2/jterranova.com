@@ -1,0 +1,51 @@
+# AGENTS.md: jterranova.com
+
+Read `VISION.md` for why, `HANDOFF.md` for the current state. This file is the working rules for any AI (Claude, GPT, Grok) or person touching this repo.
+
+## What this repo is
+
+Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNAME`). GoDaddy DNS: four GitHub A records plus `www` CNAME to `jterranova2.github.io`. No build step: plain HTML, CSS and JS.
+
+| Path | What |
+| --- | --- |
+| `/index.html`, `/style.css`, `/assets/` | Public link hub |
+| `/triage/` | Private triage area: static shell, Google sign-in, data fetched after sign-in |
+| `/triage/jt_triage.sql` | Database setup for the triage area (no data in it) |
+| `/sf-demo/` | SF paving demo build, mock data only, `noindex`. Keep separate from the public collection |
+
+## The triage rule (the most important one)
+
+**In-progress work lands in the triage list, not in previews.** When you start, change or finish anything Justin should be able to see (a miniature, an app build, a page, a doc), add or update its row in `jt_projects` in the same session:
+
+- `status`: `building` (being worked on), `review` (ready for Justin to look at or decide), `live` (public and done for now), `parked`, `dropped`.
+- `summary`: what it is, one or two plain sentences. `next_step`: what it waits on, in plain words.
+- `link`: where to open it (`https://...` or a path on this site). `machine`: Desktop, Laptop, MacBook or Cloud.
+- A rough single-file HTML build can be uploaded to the private bucket `jt-private` as `<slug>/<file>.html` and set as `file_path`; `/triage/` opens it in a sandboxed frame after sign-in.
+- Read `decision` before you continue a project: `ship`, `keep`, `park` or `drop` is Justin's call from the triage page (`decided_at` says when). Act on it, then clear or update the row.
+
+How to write a row: Justin can add or edit rows himself on `/triage/` (Add / Edit). Sessions with Supabase access (the Desktop, Supabase CLI linked to the Soulflake project) upsert with SQL, for example:
+
+```sql
+insert into public.jt_projects (slug, title, area, status, summary, next_step, link, link_label, machine, sort)
+values ('my-project', 'My project', 'Live Miniatures', 'building', 'What it is.', 'What it waits on.', 'https://example.com/', 'Open', 'Desktop', 100)
+on conflict (slug) do update set status = excluded.status, summary = excluded.summary, next_step = excluded.next_step,
+  link = excluded.link, link_label = excluded.link_label, machine = excluded.machine;
+```
+
+Cloud sessions can't reach supabase.co through their proxy: hand the row to the main chat or the Desktop session instead of skipping it.
+
+## Privacy and safety
+
+- This repo is **public**. Never commit private data: project lists, work data, employer or client names, keys other than the Supabase publishable key, screenshots of private work. The seed list lives outside the repo.
+- Private pages must not be readable signed-out. Don't hide private content in static files; put it in `jt_projects` or `jt-private`, both admin-only by row-level security (`private.is_admin()`, Soulflake's admin list).
+- Every page under `/triage/` keeps `noindex, nofollow, noarchive` and `referrer: no-referrer`.
+- Database changes: new objects only, named `jt_...`, idempotent SQL committed next to the page that uses it. Apply them yourself (Supabase CLI on the Desktop, or the SQL editor); don't hand Justin SQL to run.
+- Sign-in reuses the Soulflake Supabase project (`bbrznvcfsrkdcppsphfi`) and Google provider. The redirect URL `https://jterranova.com/triage/` must stay in Supabase Auth > URL Configuration.
+
+## Style
+
+Graphite `#0a0c0d`, ink `#eef2f1`, mint `#8ff5cf`, Geist and Geist Mono. Calm, plenty of room, real images over illustrations. Check phone (390 px) and desktop before you push.
+
+## Publishing
+
+Justin asked for this site to be set up live as his hub and triage site (Dec 4, 2026), so the homepage and `/triage/` shell are live. Anything new on the public hub (a new tile, new wording) still follows the copy rules in `VISION.md`. Update `HANDOFF.md` after every meaningful change.
