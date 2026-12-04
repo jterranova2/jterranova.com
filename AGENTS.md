@@ -11,7 +11,7 @@ Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNA
 | `/index.html`, `/style.css`, `/assets/` | Public link hub |
 | `/triage/` | Private triage area: static shell, Google sign-in, data fetched after sign-in |
 | `/triage/jt_triage.sql` | Database setup for the triage area (no data in it) |
-| `/sf-demo/` | SF paving demo build, mock data only, `noindex`. Keep separate from the public collection |
+| (removed) | `/sf-demo/` was taken off the public site on Dec 4 (risk sweep). Demos that echo day-job work never go in this public repo |
 
 ## The triage rule (the most important one)
 
