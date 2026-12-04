@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 /* jterranova.com/triage/ */
 .tnav { display: flex; align-items: center; gap: 18px; font: 500 13px/1 var(--mono); color: var(--ink-2); }
 .tnav a.on, .tnav a:hover { color: var(--mint); }
