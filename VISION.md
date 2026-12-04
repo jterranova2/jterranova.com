@@ -11,7 +11,7 @@ Justin uses the sites as his gauge of where things are. Work that sits in previe
 
 ## Scope
 
-- The homepage says only what already exists. No "coming soon", no roadmaps, no hire-me or services wording (conflict of interest with his day job), no employer, client or Peaxy names.
+- The homepage says only what already exists. No "coming soon", no roadmaps, no sales or services wording, and no company names.
 - `justinterranova.com` stays the professional portfolio. `liveminiatures.com` stays the public collection, with its own admin for rough miniatures. This site links to both and never duplicates them.
 - Private means private: nothing private goes in this repo (it's public). Private content lives in the database and the private storage bucket and is fetched only after an admin sign-in.
 
