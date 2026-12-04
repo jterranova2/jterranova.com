@@ -16,7 +16,7 @@ Current state, newest first. Update this after every meaningful change.
 - `https://jterranova.com/triage/` was added to Supabase Auth > URL Configuration > Redirect URLs.
 
 **Next**
-- Justin signs in once at jterranova.com/triage/ on a computer with the Google account on Soulflake's admin list. This is the same sign-in as liveminiatures.com/admin/.
+- Justin is signed in at jterranova.com/triage/ in his Chrome (Dec 4, 9:59 AM PT): the admin check passed and the real list of 21 loads. Other devices need their own Google sign-in there.
 - Sessions keep `jt_projects` current, per the triage rule in `AGENTS.md`.
 - Wind farm and factory are still private previews and are not on liveminiatures.com (checked Dec 4). They are listed as `building`.
 
