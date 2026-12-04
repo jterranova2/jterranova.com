@@ -3,9 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Terranova</title>
+<meta name="description" content="Paintings, music, live miniatures and the work behind them, by Justin Terranova.">
 <meta name="robots" content="noindex, nofollow">
-<title>&#8203;</title>
-<style>html,body{margin:0;height:100%;background:#000}</style>
+<meta name="theme-color" content="#0a0c0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0d'/%3E%3Ccircle cx='17' cy='17' r='5' fill='%238ff5cf'/%3E%3Ctext x='36' y='46' text-anchor='middle' font-family='Geist,ui-sans-serif,system-ui,sans-serif' font-size='24' font-weight='600' letter-spacing='-1.2' fill='%23eef2f1'%3EJT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
 </head>
-<body></body>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">jterranova</a>
+    <nav class="nav" aria-label="Links">
+      <a href="https://liveminiatures.com/">Miniatures</a>
+      <a href="https://www.justinterranova.com/creative/">Art &amp; music</a>
+      <a href="https://www.justinterranova.com/">Work</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="hello">Hi, I’m Justin.</p>
+    <h1>I make maps, paintings and music.</h1>
+    <p class="lede">This is my corner of the internet. Live miniatures driven by real data, paintings from home, tracks as JTNOVA, and the data work that pays for the paint.</p>
+  </section>
+
+  <section class="tiles" aria-label="Where to go">
+    <a class="tile t-mini" href="https://liveminiatures.com/">
+      <span class="pic"><img src="assets/miniatures.webp" alt="" width="1120" height="700"></span>
+      <span class="txt">
+        <span class="kicker">liveminiatures.com</span>
+        <h2>Live Miniatures <span class="go" aria-hidden="true">→</span></h2>
+        <p>Paper-craft models of airports, ports and the power grid, moving with real-world data.</p>
+      </span>
+    </a>
+    <a class="tile t-art" href="https://www.justinterranova.com/creative/#paintings">
+      <span class="pic"><img src="assets/mountains.jpg" alt="" width="760" height="540"></span>
+      <span class="txt">
+        <span class="kicker">Paintings</span>
+        <h2>Art <span class="go" aria-hidden="true">→</span></h2>
+        <p>The Santa Cruz Mountains, family, friends’ dogs and a few portraits.</p>
+      </span>
+    </a>
+    <a class="tile t-music" href="https://www.justinterranova.com/creative/#music">
+      <span class="wave" aria-hidden="true"></span>
+      <span class="txt">
+        <span class="kicker">JTNOVA</span>
+        <h2>Music <span class="go" aria-hidden="true">→</span></h2>
+        <p>Bass music and the odd collaboration, from my own catalog.</p>
+      </span>
+    </a>
+    <a class="tile t-work" href="https://www.justinterranova.com/">
+      <span class="lines" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="none" stroke="#2a3337" stroke-width="1"><path d="M0 160 C80 150 120 90 200 100 S320 40 400 30"/><path d="M0 180 C90 170 150 130 220 130 S330 90 400 80" stroke="#1f2629"/></g><path d="M0 160 C80 150 120 90 200 100 S320 40 400 30" fill="none" stroke="#8ff5cf" stroke-width="1.6" stroke-dasharray="3 5" opacity=".7"/><circle cx="200" cy="100" r="3.5" fill="#8ff5cf"/><circle cx="400" cy="30" r="3.5" fill="#8ff5cf"/></svg></span>
+      <span class="txt">
+        <span class="kicker">justinterranova.com</span>
+        <h2>Work <span class="go" aria-hidden="true">→</span></h2>
+        <p>Data and AI architecture, résumé and the builds behind it.</p>
+      </span>
+    </a>
+    <a class="tile t-li" href="https://www.linkedin.com/in/justinterranova/">
+      <span class="lines" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><g fill="#131819" stroke="#2a3337"><circle cx="90" cy="80" r="16"/><circle cx="200" cy="56" r="22"/><circle cx="300" cy="96" r="14"/><circle cx="160" cy="140" r="12"/></g><g stroke="#2a3337"><path d="M106 80 L178 58 M222 60 L286 92 M168 132 L190 76"/></g><circle cx="200" cy="56" r="5" fill="#8ff5cf"/></svg></span>
+      <span class="txt">
+        <span class="kicker">LinkedIn</span>
+        <h2>Say hello <span class="go" aria-hidden="true">→</span></h2>
+        <p>The best place to reach me.</p>
+      </span>
+    </a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Justin Terranova</span>
+    <a href="/triage/" rel="nofollow">Private</a>
+  </div>
+</footer>
+<script>
+  // Music tile: a quiet static waveform, drawn once.
+  (function () {
+    var w = document.querySelector('.wave'); if (!w) return;
+    var n = 38, s = 7;
+    for (var i = 0; i < n; i++) {
+      s = (s * 9301 + 49297) % 233280;
+      var h = 18 + 70 * Math.abs(Math.sin(i * .42)) * (.45 + .55 * s / 233280);
+      var b = document.createElement('i'); b.style.height = h.toFixed(0) + '%'; w.appendChild(b);
+    }
+  })();
+</script>
+</body>
 </html>
