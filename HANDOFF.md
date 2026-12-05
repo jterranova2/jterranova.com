@@ -16,7 +16,7 @@ Current state, newest first. Update this after every meaningful change.
 - Review shots of the list and the entry (top, texts, LinkedIn, screenshot grid, lightbox) at 1440 and 390 px are in Justin's private Drive folder "Diary review shots" (owner only, no link). Images load; the lightbox opens and closes with Esc. Signed out, `/diary/`, `/diary/#<slug>` and `/diary/#add` show only the sign-in card.
 
 **Open**
-- At 390 px the Diary top nav is 2 px too wide: "Sign out" wraps to two lines (`nav.tnav`). Small CSS fix, not made yet.
+- Phone nav fix pushed Dec 5 (`diary.css` v3: 12 px nav text, 10 px gaps, no wrapping at 420 px and below). Not yet re-checked signed in at 390 px; check it on the next Diary visit.
 - Neither the entry file nor any shot, name or text from it goes in this repo.
 
 **Rule**
