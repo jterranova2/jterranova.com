@@ -110,3 +110,8 @@ form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .md th, .md td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
 .md th { color: var(--ink); font-weight: 600; background: var(--panel-2); }
 @media (max-width: 860px) { .cc { grid-template-columns: 1fr; } .rail { position: static; } }
+@media (max-width: 560px) {
+  .top .bar { flex-wrap: wrap; row-gap: 12px; }
+  .top .tnav { width: 100%; justify-content: space-between; gap: 6px; font-size: 12px; }
+  .top .tnav a, .top .tnav .linkish { white-space: nowrap; }
+}
