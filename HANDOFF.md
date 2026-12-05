@@ -26,8 +26,12 @@ Current state, newest first. Update this after every meaningful change.
 - Entry No. 1 (Dec 4, 2026) added from `/diary/#add` in Justin's signed-in Chrome. Its file is in private `jt-private` at `diary/<date>-<slug>.html` (1,856,559 bytes, matches the transfer copy's sha256), with a `jt_diary` row, `shared` false. The Drive transfer copy is in the Drive trash.
 - Review shots of the list and the entry (top, texts, LinkedIn, screenshot grid, lightbox) at 1440 and 390 px are in Justin's private Drive folder "Diary review shots" (owner only, no link). Images load; the lightbox opens and closes with Esc. Signed out, `/diary/`, `/diary/#<slug>` and `/diary/#add` show only the sign-in card.
 
+**Entry No. 1 revised (Dec 4, ~7:05 PM PT, Claude)**
+- v2 of entry No. 1 adds how it started (the opening paragraphs and the first row of "The record"); the summary (dek) changed with it. Uploaded from `/diary/#add` with the same slug and date, so it replaced the stored file: `jt-private` `diary/<date>-<slug>.html` is now 1,857,852 bytes (the v2 size, sha256 checked on the transfer copy before upload). The `jt_diary` row has the new dek and is still `shared` false.
+- v2 review shots (list, entry opening at desktop and 390 px, top of "The record" at desktop) are in the same private Drive folder as `v2-*.png`, owner only. The v2 Drive transfer copy is in the Drive trash.
+
 **Open**
-- Phone nav fix pushed Dec 5 (`diary.css` v3: 12 px nav text, 10 px gaps, no wrapping at 420 px and below). Not yet re-checked signed in at 390 px; check it on the next Diary visit.
+- Phone nav at 390 px, signed in (checked Dec 4, ~7:05 PM PT, live `diary.css` v3): it now stays on one line and "Sign out" no longer wraps. But the header row is still too wide: the brand plus nav measure 403 px, so "Sign out" is clipped 13 px past the right edge and the page scrolls sideways a little. Not fixed; needs Justin's yes (for example a smaller nav gap, or dropping the DIARY pill at phone width).
 - Neither the entry file nor any shot, name or text from it goes in this repo.
 
 **Rule**
