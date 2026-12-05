@@ -21,6 +21,6 @@
 }
 /* Phone width: keep the nav on one line ("Sign out" wrapped at 390 px). */
 @media (max-width: 420px) {
-  .tnav { gap: 10px; }
+  .tnav { gap: 10px; font-size: 12px; }
   .tnav a, .tnav .linkish { white-space: nowrap; }
 }
