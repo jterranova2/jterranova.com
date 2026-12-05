@@ -9,9 +9,21 @@ Current state, newest first. Update this after every meaningful change.
 - `/diary/`: a non-admin who has shared entries sees "Shared with you" and only those; anyone else sees "Nothing here yet". Admin gets `#readers`: add a reader by Google email, tick which entries they can read, remove them. Each entry in the admin list shows who it's shared with.
 - `/triage/` (v3) sends anyone who signed in from the Diary back to `/diary/`, admin or not.
 
+**Done on the Desktop (Dec 4, ~7:10-7:20 PM PT, Claude)**
+- `diary/jt_diary_readers.sql` applied to Soulflake with the Supabase CLI (`-f`). Checked: `jt_diary_readers` and `jt_diary_shares` exist with row-level security on; policies "readers read shared diary" (`jt_diary`, select), "JT diary readers see shared entries" (`storage.objects`, select) and the two admin-only "manage" policies are there; both `private.jt_diary_*shared_with_me` functions are security definer.
+- `email_verified`: all 24 Google rows in `auth.identities` have it (24 true), so the condition in `private.jt_diary_shared_with_me` stays. No SQL change, nothing to commit.
+- First reader added with the CLI and given entry No. 1 only (1 reader, 1 share). The address is only in the database. Nobody was emailed or notified; Justin tells them himself.
+- Access test, rolled back (a DO block that ends in an exception, so nothing is kept): as a real non-admin, non-reader user with a Google identity (`role authenticated`, `request.jwt.claims.sub` set), 0 `jt_diary` rows, 0 `jt-private` objects (0 under `diary/`), 0 reader and 0 share rows. As Justin's user with a temporary share to his own Google email, `jt_diary_shared_with_me('what-it-was-worth')` and the file check returned true and an unshared slug false. Afterwards still 1 reader, 1 share.
+- Shots at 1440 and 390 px of `/diary/` (the entry shows "read by" the first reader) and `/diary/#readers` are `readers-*.png` in the private Drive folder "Diary review shots", owner only. At 390 px the nav fits since `c9c72b3` (no sideways scroll).
+
+**What the first reader's sign-in sets off (looked, nothing changed)**
+- No triggers on any `auth` table, no database webhooks, no Postgres auth-hook functions. The only hosted Edge Functions are `printful-order` and `stripe`. So signing in at `/diary/` writes only Supabase Auth's own rows (session, identity, last sign-in) and sends nothing.
+- The first reader already has a confirmed email-only Soulflake account (created Oct 15, no Google identity yet), so the Diary doesn't match them yet. Their first Google sign-in with that same address should link Google to the existing account (Supabase links identities with the same verified email), not create a new one. After that the share check passes. If their Google account uses a different address, the share has to use that one.
+- Not checked: the hosted Auth settings (HTTP auth hooks, security notification emails such as "identity linked") aren't readable from SQL. Look in the dashboard under Auth > Hooks and Auth > Emails if it matters. Soulflake's own app mail (`email_log`, `welcome_links`, `notifications`) is written by the Soulflake app, not by sign-in, so it only runs if they open Soulflake.
+
 **Open**
-- Apply `diary/jt_diary_readers.sql` on the Desktop with the Supabase CLI, then check: a signed-in account not on the list sees 0 `jt_diary` rows and no `jt-private` files.
-- Justin's first reader (his ask, Dec 5) gets entry No. 1 only. Add from `/diary/#readers` or the CLI; never commit the address. Don't email or notify anyone.
+- After the first reader's first sign-in: confirm their account has a Google identity and they see only entry No. 1.
+- The list's "Only you can see this" kicker is no longer strictly true once an entry is shared. Wording change only on Justin's yes.
 
 ## Dec 5, 2026: private Diary added
 
