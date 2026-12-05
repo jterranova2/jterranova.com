@@ -23,6 +23,7 @@
 @media (max-width: 420px) {
   .tnav { gap: 10px; font-size: 12px; }
   .tnav a, .tnav .linkish { white-space: nowrap; }
+  .bar .brand .tag { display: none; } /* brand + DIARY tag + admin nav ran 13 px past a 390 px screen */
 }
 /* Readers (admin): who can read which entry. */
 .readers { max-width: 760px; margin: 0 0 28px; border-top: 1px solid var(--rule); }
