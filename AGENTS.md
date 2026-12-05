@@ -11,6 +11,8 @@ Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNA
 | `/index.html`, `/style.css`, `/assets/` | Public link hub |
 | `/triage/` | Private triage area: static shell, Google sign-in, data fetched after sign-in |
 | `/triage/jt_triage.sql` | Database setup for the triage area (no data in it) |
+| `/diary/` | Private Diary: static shell, same sign-in as triage; lists entries and opens each one in a sandboxed reader |
+| `/diary/jt_diary.sql` | Database setup for the Diary (table `jt_diary`, no data in it) |
 | (removed) | `/sf-demo/` was taken off the public site on Dec 4 (risk sweep). Demos that echo day-job work never go in this public repo |
 
 ## The triage rule (the most important one)
@@ -34,11 +36,22 @@ on conflict (slug) do update set status = excluded.status, summary = excluded.su
 
 Cloud sessions can't reach supabase.co through their proxy: hand the row to the main chat or the Desktop session instead of skipping it.
 
+## Diary
+
+Justin's personal diary: passages he dictates and Claude writes up with him, each one an essay he could share some day. Private by default.
+
+- **One entry, one file.** Each entry is a single self-contained HTML file, images embedded as data URIs, so it opens anywhere and can later be published as a static page. Copy the layout of entry No. 1 (Dec 4, 2026): masthead, essay, then the record, the evidence and the screenshots, each with a factual caption.
+- **Head tags the Add form reads:** `og:title` (the share title), `og:description` (one-line dek), `diary:slug`, `diary:date` (YYYY-MM-DD), `diary:number`, plus `robots noindex, nofollow, noarchive` and `referrer no-referrer`.
+- **Voice and facts:** written in Justin's voice from his own words. Other people's messages are quoted exactly, with no editorializing; captions say what an image shows and when, nothing more. Leave out email addresses and phone numbers.
+- **Where it lives:** the private bucket `jt-private` at `diary/<date>-<slug>.html`, plus a `jt_diary` row (admin-only by row-level security). Add one from `/diary/#add` while signed in as admin, or with the Supabase CLI (upload, then upsert the row).
+- **Never in this repo:** no entry files, screenshots, names or texts in git. The repo holds only the shell and the SQL.
+- **Going public:** only on Justin's yes for that entry and after a fresh risk review (family, real people, employer). `shared = true` records that; setting it publishes nothing by itself.
+
 ## Privacy and safety
 
 - This repo is **public**. Never commit private data: project lists, work data, employer or client names, keys other than the Supabase publishable key, screenshots of private work. The seed list lives outside the repo.
 - Private pages must not be readable signed-out. Don't hide private content in static files; put it in `jt_projects` or `jt-private`, both admin-only by row-level security (`private.is_admin()`, Soulflake's admin list).
-- Every page under `/triage/` keeps `noindex, nofollow, noarchive` and `referrer: no-referrer`.
+- Every page under `/triage/` and `/diary/` keeps `noindex, nofollow, noarchive` and `referrer: no-referrer`.
 - Database changes: new objects only, named `jt_...`, idempotent SQL committed next to the page that uses it. Apply them yourself (Supabase CLI on the Desktop, or the SQL editor); don't hand Justin SQL to run.
 - Sign-in reuses the Soulflake Supabase project (`bbrznvcfsrkdcppsphfi`) and Google provider. The redirect URL `https://jterranova.com/triage/` must stay in Supabase Auth > URL Configuration.
 
