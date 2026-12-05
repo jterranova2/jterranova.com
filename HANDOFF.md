@@ -51,6 +51,14 @@ Current state, newest first. Update this after every meaningful change.
 **Rule**
 - Entries stay private. One goes public only on Justin's yes and after a fresh risk review.
 
+## Dec 5, 2026: command center (Signal feed) behind the triage sign-in
+- **Live:** `/triage/` opens on the Signal feed (Justin picked C2 of three sketches). Menu: Feed, Lists, Projects, Add, Diary. Code `triage/feed.js`; schema `triage/jt_intel.sql` (applied in the SQL editor Dec 5; `jt_docs`, `jt_signals`, `jt_pulse()`).
+- **Checked signed out:** select on `jt_docs` and `jt_signals`, insert, and `jt_pulse()` are all refused (42501 / permission denied).
+- **Loaded:** 21 private lists and 3 signals from a private seed file kept outside this repo (`/mnt/project-files/jterranova/jt_intel_seed.json`); never commit it.
+- **Feed reads live:** signals, triage rows in `review`, Live Miniatures traffic (`lm_control(7)`, spike when a day is 3x the week's average and 15+ visitors), new accounts (`jt_pulse()`), and a ping of justinterranova.com and liveminiatures.com from his browser.
+- **Can't read yet:** LinkedIn post stats (no API; tagged links and referrers only), Claude plan usage, Supabase billing (needs an access token he'd create).
+- **Next, if he wants:** a visit counter and error beacon on justinterranova.com and jterranova.com; scheduled uptime checks (pg_cron + pg_net, not checked yet); Soulflake-specific counts. Screens: `/mnt/project-files/jterranova/command-feed-phone.png`, `command-feed-desktop.jpg`.
+
 ## Dec 4, 2026: hub and triage area set up
 
 **Live**
