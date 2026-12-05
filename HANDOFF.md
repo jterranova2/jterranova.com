@@ -22,7 +22,7 @@ Current state, newest first. Update this after every meaningful change.
 - Not checked: the hosted Auth settings (HTTP auth hooks, security notification emails such as "identity linked") aren't readable from SQL. Look in the dashboard under Auth > Hooks and Auth > Emails if it matters. Soulflake's own app mail (`email_log`, `welcome_links`, `notifications`) is written by the Soulflake app, not by sign-in, so it only runs if they open Soulflake.
 
 **Open**
-- After the first reader's first sign-in: confirm their account has a Google identity and they see only entry No. 1.
+- Dec 4 (~11:35 PM PT, Claude): the reader list is empty (0 readers, 0 shares, entry No. 1 still `shared` false, removed with the CLI, nobody notified); the "confirm the first sign-in" follow-up is dropped.
 - The list's "Only you can see this" kicker is no longer strictly true once an entry is shared. Wording change only on Justin's yes.
 
 ## Dec 5, 2026: private Diary added
