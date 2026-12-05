@@ -63,3 +63,50 @@ form.edit input, form.edit textarea, form.edit select { background: var(--panel)
 form.edit textarea { min-height: 84px; resize: vertical; }
 form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 560px) { form.edit .two { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } .tnav { gap: 12px; } }
+
+/* command center: Signal feed, Lists, docs (feed.js) */
+.cc { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; padding-bottom: 60px; }
+#feed { display: grid; gap: 12px; }
+.pin { display: grid; gap: 6px; border: 1px solid rgba(143, 245, 207, .45); background: var(--mint-soft); border-radius: 14px; padding: 16px 18px; color: var(--ink); text-decoration: none; }
+.pin .eyebrow { margin: 0; }
+.pin b { font: 600 18px/1.25 var(--sans); }
+.pin span:last-child { color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.sig { --c: var(--muted); display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; border: 1px solid var(--rule); border-left: 4px solid var(--c); border-radius: 12px; background: var(--panel); padding: 14px 16px; }
+.sig > div:first-child { flex: 1 1 260px; display: grid; gap: 5px; }
+.sig h3 { font: 600 16.5px/1.3 var(--sans); display: flex; gap: 9px; align-items: center; }
+.sig h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.sig p { color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.sig .meta, .card .row1 .meta, .head .meta { font: 400 12px/1.4 var(--mono); color: var(--muted); }
+.sig .actions { margin: 0; }
+.sig.alert { --c: var(--err); background: rgba(255, 127, 110, .07); }
+.sig.warn { --c: var(--amber); background: rgba(242, 198, 109, .06); }
+.sig.good { --c: var(--mint); background: var(--mint-soft); }
+.sig.ready { --c: #8fb4ff; background: rgba(143, 180, 255, .07); }
+.rail { display: grid; gap: 14px; position: sticky; top: 14px; }
+.box { border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); padding: 16px; display: grid; gap: 4px; }
+.box h2 { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.num { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+.num:last-child { border-bottom: 0; }
+.num b { font: 500 16px/1 var(--mono); color: var(--mint); }
+.ln { display: block; padding: 7px 0; color: var(--ink); text-decoration: none; font-size: 14px; border-bottom: 1px solid var(--rule); }
+.ln::before { content: "→ "; color: var(--mint); }
+.ln.all { color: var(--mint); border-bottom: 0; }
+.ln:hover { color: var(--mint); }
+.head .actions { margin-top: 14px; }
+.imp { border-top: 1px solid var(--rule); padding: 20px 0 60px; }
+.imp label { display: grid; gap: 8px; font: 500 12.5px/1 var(--mono); color: var(--muted); max-width: 420px; }
+.imp .ok { color: var(--mint); margin-top: 8px; }
+.md { max-width: 760px; padding-bottom: 70px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
+.md h2, .md h3, .md h4 { color: var(--ink); font: 600 20px/1.3 var(--sans); margin: 26px 0 10px; }
+.md h3 { font-size: 17px; } .md h4 { font-size: 15.5px; }
+.md p, .md ul, .md ol, .md pre, .md .tw { margin: 0 0 12px; }
+.md ul, .md ol { padding-left: 22px; } .md li { margin: 4px 0; }
+.md b { color: var(--ink); }
+.md a { color: var(--mint); }
+.md code, .md pre { font: 400 13px/1.5 var(--mono); background: var(--panel-2); border-radius: 6px; }
+.md code { padding: 1px 5px; } .md pre { padding: 12px; overflow-x: auto; }
+.md .tw { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; }
+.md table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.md th, .md td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+.md th { color: var(--ink); font-weight: 600; background: var(--panel-2); }
+@media (max-width: 860px) { .cc { grid-template-columns: 1fr; } .rail { position: static; } }

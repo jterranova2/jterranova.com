@@ -45,7 +45,7 @@
   // ---------- sign-in gate ----------
   function showGate(html) { view.hidden = true; menu.hidden = true; gate.hidden = false; gate.innerHTML = html; }
   function signInScreen(msg) {
-    showGate('<h1>Triage</h1><p>Your private list of everything being built right now. Sign in with the Google account you use for Soulflake.</p>' +
+    showGate('<h1>Command center</h1><p>Your private feed, lists and builds. Sign in with the Google account you use for Soulflake.</p>' +
       '<button type="button" class="btn primary" id="google">Sign in with Google</button>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : ''));
     $('#google').addEventListener('click', function () {
       this.disabled = true; this.textContent = 'Opening Google…';
@@ -87,14 +87,19 @@
   sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT' && state.admin) { state.admin = false; signInScreen(); } });
 
   // ---------- routing ----------
+  // #feed (default) and #lists, #doc/<slug> come from feed.js; #projects, #new, #edit/<slug>, #open/<slug> are here.
+  var routes = Object.create(null);
   function route() {
     if (!state.admin) return;
     closeFrame();
-    var h = (location.hash || '').slice(1).split('/');
-    menu.querySelectorAll('a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === (h[0] === 'new' ? 'new' : 'list')); });
-    if (h[0] === 'new') return editor(null);
-    if (h[0] === 'edit' && h[1]) return editor(decodeURIComponent(h[1]));
-    if (h[0] === 'open' && h[1]) return openBuild(decodeURIComponent(h[1]));
+    var h = (location.hash || '').slice(1).split('/'), tab = h[0] || 'feed';
+    var on = { feed: 'feed', lists: 'lists', doc: 'lists', new: 'new' }[tab] || 'projects';
+    menu.querySelectorAll('a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === on); });
+    if (tab === 'new') return editor(null);
+    if (tab === 'edit' && h[1]) return editor(decodeURIComponent(h[1]));
+    if (tab === 'open' && h[1]) return openBuild(decodeURIComponent(h[1]));
+    if (tab === 'doc' && h[1] && routes.doc) return routes.doc(decodeURIComponent(h[1]));
+    if (routes[tab]) return routes[tab]();
     return list();
   }
   addEventListener('hashchange', route);
@@ -199,7 +204,7 @@
         var blob = isHtml ? new Blob([d.data], { type: 'text/html' }) : d.data;
         frameUrl = URL.createObjectURL(blob);
         frameEl = document.createElement('div'); frameEl.className = 'frame';
-        frameEl.innerHTML = '<div class="fbar"><span>' + esc(r.title) + ' <span class="muted">· private build</span></span><a href="#" class="btn small">Close</a></div>' +
+        frameEl.innerHTML = '<div class="fbar"><span>' + esc(r.title) + ' <span class="muted">· private build</span></span><a href="#projects" class="btn small">Close</a></div>' +
           // Sandboxed without same-origin: the build can run its own scripts but can't read this page or the sign-in.
           '<iframe sandbox="allow-scripts allow-pointer-lock allow-popups allow-forms" referrerpolicy="no-referrer"></iframe>';
         frameEl.querySelector('iframe').src = frameUrl;
@@ -214,7 +219,7 @@
     view.innerHTML = '<p class="muted">Loading…</p>';
     go.then(function (rows) {
       var r = slug ? rows.filter(function (x) { return x.slug === slug; })[0] : null;
-      if (slug && !r) { view.innerHTML = '<p class="err">No such project.</p><p><a href="#" class="muted">← Back</a></p>'; return; }
+      if (slug && !r) { view.innerHTML = '<p class="err">No such project.</p><p><a href="#projects" class="muted">← Back</a></p>'; return; }
       r = r || { status: 'building', area: '', sort: 100 };
       function opt(list, cur) { return list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
       view.innerHTML = '<div class="head"><div><p class="eyebrow"><a href="#">← All projects</a></p><h1>' + (slug ? 'Edit ' + esc(r.title) : 'Add a project') + '</h1></div></div>' +
@@ -230,7 +235,7 @@
         '<label>Order (lower shows first)<input name="sort" type="number" value="' + esc(r.sort) + '"></label></div>' +
         '<label>Private build file (single HTML file, kept private)<input name="file" type="file" accept=".html,text/html"></label>' +
         (r.file_path ? '<p class="muted" style="font-size:13px">Current file: ' + esc(r.file_path) + '</p>' : '') +
-        '<div class="actions"><button class="btn primary" type="submit">Save</button><a class="btn" href="#">Cancel</a>' +
+        '<div class="actions"><button class="btn primary" type="submit">Save</button><a class="btn" href="#projects">Cancel</a>' +
         (slug ? '<button class="btn" type="button" id="del" style="margin-left:auto">Remove</button>' : '') + '</div>' +
         '<p class="err" id="ferr" hidden></p></form>';
       $('#f').addEventListener('submit', function (ev) { ev.preventDefault(); save(slug, r); });
@@ -238,7 +243,7 @@
         if (!confirm('Remove “' + r.title + '” from the list?')) return;
         sb.from('jt_projects').delete().eq('slug', slug).then(function (x) {
           if (x.error) return showErr(x.error.message);
-          state.rows = []; location.hash = '';
+          state.rows = []; location.hash = 'projects';
         });
       });
     }).catch(function (e) { view.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; });
@@ -268,9 +273,10 @@
       if (path) rec.file_path = path;
       var q = slug ? sb.from('jt_projects').update(rec).eq('slug', slug) : sb.from('jt_projects').insert(Object.assign({ slug: id }, rec));
       return q.then(function (x) { if (x.error) throw x.error; });
-    }).then(function () { state.rows = []; location.hash = ''; })
+    }).then(function () { state.rows = []; location.hash = 'projects'; })
       .catch(function (e) { f.querySelector('button[type=submit]').disabled = false; showErr(e.message); });
   }
 
+  window.JT = { sb: sb, esc: esc, safeLink: safeLink, when: when, $: $, view: view, routes: routes };
   start();
 })();

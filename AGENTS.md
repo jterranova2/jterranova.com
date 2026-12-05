@@ -49,10 +49,17 @@ Justin's personal diary: passages he dictates and Claude writes up with him, eac
 - **Going public:** only on Justin's yes for that entry and after a fresh risk review (family, real people, employer). `shared = true` records that; setting it publishes nothing by itself.
 - **Readers:** Justin can let named people read chosen entries. A reader is a Google email on `jt_diary_readers`; `jt_diary_shares` pairs a reader with an entry. A reader signs in at `/diary/` with Google and sees only the entries shared with them (row-level security matches their verified Google sign-in email). Admin stays Justin only: readers can't add, share or see the reader list. Justin manages it at `/diary/#readers`. Nobody is emailed or told by the site; Justin tells them himself. Reader emails live only in the database, never in this repo.
 
+## The command center rule (Dec 5)
+`/triage/` opens on the **Signal feed** (Justin's pick, C2): only what changed or needs him, loudest first, with a numbers rail and a Lists rail. Code in `triage/feed.js`, schema in `triage/jt_intel.sql`.
+- **Any list, plan or idea worth keeping goes into `jt_docs`**, so Justin stops digging through tasks: `slug`, `title`, `section` (Money, Career, People and outreach, Business, Live Miniatures, Ideas, Creative), `kind` (plan, list, idea, decision, doc), a one or two sentence `summary`, and a markdown `body` and/or an `https://` `link`. `pinned` puts it at the top of the feed. Update the row when the list changes; don't add a second one.
+- **Anything that needs his eye goes into `jt_signals`**: `level` alert (broken), warn (slow or at risk), ready (waiting on him), good (a win, a spike), info. Give it a `slug` so a later run updates it instead of duplicating it, a `due_on` date when there is one, and set `resolved_at` when it no longer holds. Justin can mark one Done on the feed.
+- How to load rows without pasting them: write a bundle `{"jt_import": 1, "docs": [...], "signals": [...]}` outside the repo, and load it with the "Load a bundle" picker on the Lists page in Justin's signed-in Chrome (it upserts by slug). Delete the bundle file afterwards. Never commit a bundle.
+- The feed also reads live: Live Miniatures traffic (`lm_control(7)`), new accounts (`jt_pulse()`), projects in `review`, and pings justinterranova.com and liveminiatures.com from his browser when he opens it.
+
 ## Privacy and safety
 
 - This repo is **public**. Never commit private data: project lists, work data, employer or client names, keys other than the Supabase publishable key, screenshots of private work. The seed list lives outside the repo.
-- Private pages must not be readable signed-out. Don't hide private content in static files; put it in `jt_projects` or `jt-private`, both admin-only by row-level security (`private.is_admin()`, Soulflake's admin list).
+- Private pages must not be readable signed-out. Don't hide private content in static files; put it in `jt_projects`, `jt_docs`, `jt_signals` or `jt-private`, all admin-only by row-level security (`private.is_admin()`, Soulflake's admin list).
 - Every page under `/triage/` and `/diary/` keeps `noindex, nofollow, noarchive` and `referrer: no-referrer`.
 - Database changes: new objects only, named `jt_...`, idempotent SQL committed next to the page that uses it. Apply them yourself (Supabase CLI on the Desktop, or the SQL editor); don't hand Justin SQL to run.
 - Sign-in reuses the Soulflake Supabase project (`bbrznvcfsrkdcppsphfi`) and Google provider. The redirect URL `https://jterranova.com/triage/` must stay in Supabase Auth > URL Configuration.
