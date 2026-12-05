@@ -120,7 +120,7 @@
       ? '<div class="dhead"><p class="eyebrow">Shared with you</p><h1>Diary</h1>' +
         '<p>Entries Justin has chosen to share with you. Please keep them to yourself.</p></div>' +
         '<ol class="entries" id="entries"><li class="muted" style="padding:20px 0">Loading…</li></ol>'
-      : '<div class="dhead"><p class="eyebrow">Only you can see this</p><h1>Diary</h1>' +
+      : '<div class="dhead"><p class="eyebrow">Private: only you, and anyone you share an entry with</p><h1>Diary</h1>' +
       '<p>Moments worth keeping, written down so they don’t get lost. Each entry is its own essay, on its own page.</p>' +
       '<p class="hint"><a href="#readers">Readers: share an entry with someone</a></p></div>' +
       '<ol class="entries" id="entries"><li class="muted" style="padding:20px 0">Loading…</li></ol>';
