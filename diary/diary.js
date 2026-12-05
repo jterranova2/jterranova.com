@@ -1,8 +1,10 @@
 /* jterranova.com/diary/ : Justin's private diary.
    One essay per entry. Each entry is a single self-contained HTML file (images embedded) in the private bucket
    jt-private under diary/, listed in the admin-only table jt_diary. Sign-in is the same Google account and admin
-   check as /triage/ (shared session). Nothing private is in this file or anywhere in the public repo.
-   Database setup: jt_diary.sql in this folder. Entry format: see "Diary" in AGENTS.md. */
+   check as /triage/ (shared session). Justin (admin) sees everything; readers he adds see only the entries he
+   shares with them (jt_diary_readers / jt_diary_shares, row-level security). Nothing private is in this file or
+   anywhere in the public repo. Database setup: jt_diary.sql, then jt_diary_readers.sql, in this folder.
+   Entry format: see "Diary" in AGENTS.md. */
 (function () {
   'use strict';
   var SB_URL = 'https://bbrznvcfsrkdcppsphfi.supabase.co';
@@ -15,7 +17,7 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var gate = $('#gate'), view = $('#view'), menu = $('#menu');
-  var state = { admin: false, rows: [] };
+  var state = { admin: false, reader: false, email: '', rows: [], shares: [], readers: [] };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -34,7 +36,7 @@
   // ---------- sign-in gate (same Google sign-in and admin list as /triage/) ----------
   function showGate(html) { view.hidden = true; menu.hidden = true; gate.hidden = false; gate.innerHTML = html; }
   function signInScreen(msg) {
-    showGate('<h1>Diary</h1><p>Your private diary. Sign in with the Google account you use for Soulflake.</p>' +
+    showGate('<h1>Diary</h1><p>A private diary. Sign in with Google to read it, or the entries shared with you.</p>' +
       '<button type="button" class="btn primary" id="google">Sign in with Google</button>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : ''));
     $('#google').addEventListener('click', function () {
       this.disabled = true; this.textContent = 'Opening Google…';
@@ -46,35 +48,44 @@
     });
   }
   function notAdmin(email) {
-    showGate('<h1>Not on the list</h1><p>' + esc(email || 'This account') + ' isn’t this site’s admin, so there’s nothing to show.</p>' +
+    showGate('<h1>Nothing here yet</h1><p>Nothing in this diary has been shared with ' + esc(email || 'this account') + '.</p>' +
       '<button type="button" class="btn" id="out2">Sign out</button>');
     $('#out2').addEventListener('click', signOut);
   }
-  function signOut() { sb.auth.signOut().finally(function () { state.admin = false; closeReader(); history.replaceState(null, '', HOME); signInScreen(); }); }
+  function signOut() { sb.auth.signOut().finally(function () { state.admin = state.reader = false; state.rows = []; closeReader(); history.replaceState(null, '', HOME); signInScreen(); }); }
   $('#signout').addEventListener('click', signOut);
 
   function start() {
     sb.auth.getSession().then(function (r) {
       var s = r.data && r.data.session;
       if (!s || !s.user || s.user.is_anonymous) return signInScreen();
+      state.email = s.user.email || '';
       return sb.rpc('am_i_admin').then(function (a) {
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
-        if (a.data !== true) { state.admin = false; return notAdmin(s.user.email); }
-        state.admin = true;
+        if (a.data === true) { state.admin = true; return true; }
+        // Not the admin: a reader sees only what was shared with them (the database decides; this only picks the view).
+        state.admin = false;
+        return load().then(function (rows) { return rows.length > 0; }, function () { return false; });
+      }).then(function (ok) {
+        if (ok === undefined) return;
+        if (!ok) return notAdmin(s.user.email);
+        state.reader = !state.admin;
+        menu.querySelectorAll('.adm').forEach(function (el) { el.hidden = state.reader; });
         gate.hidden = true; menu.hidden = false; view.hidden = false;
         route();
       });
     }).catch(function (e) { signInScreen(e && e.message); });
   }
-  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT' && state.admin) { state.admin = false; closeReader(); signInScreen(); } });
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT' && (state.admin || state.reader)) { state.admin = state.reader = false; closeReader(); signInScreen(); } });
 
   // ---------- routing: #  list · #add  add an entry · #<slug>  read one entry ----------
   function route() {
-    if (!state.admin) return;
+    if (!state.admin && !state.reader) return;
     closeReader();
     var h = decodeURIComponent((location.hash || '').slice(1));
     menu.querySelectorAll('a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === (h === 'add' ? 'add' : 'list')); });
-    if (h === 'add') return addForm();
+    if (state.admin && h === 'add') return addForm();
+    if (state.admin && h === 'readers') return readersView();
     if (h && /^[a-z0-9][a-z0-9-]{1,79}$/.test(h)) return openEntry(h);
     return list();
   }
@@ -84,13 +95,34 @@
     return sb.from('jt_diary').select('*').order('entry_date', { ascending: false }).order('created_at', { ascending: false }).then(function (r) {
       if (r.error) throw r.error;
       state.rows = r.data || [];
-      return state.rows;
+      if (!state.admin) return state.rows;
+      // Admin only: who each entry is shared with (no error if the readers setup hasn't been run yet).
+      return Promise.all([
+        sb.from('jt_diary_readers').select('*').order('created_at'),
+        sb.from('jt_diary_shares').select('slug,email')
+      ]).then(function (x) {
+        state.readers = (!x[0].error && x[0].data) || [];
+        state.shares = (!x[1].error && x[1].data) || [];
+        return state.rows;
+      });
     });
+  }
+  function readerName(email) {
+    var r = state.readers.filter(function (x) { return x.email === email; })[0];
+    return (r && r.name) || email;
+  }
+  function sharedWith(slug) {
+    return state.shares.filter(function (x) { return x.slug === slug; }).map(function (x) { return readerName(x.email); });
   }
   function list() {
     document.title = 'Diary · jterranova';
-    view.innerHTML = '<div class="dhead"><p class="eyebrow">Only you can see this</p><h1>Diary</h1>' +
-      '<p>Moments worth keeping, written down so they don’t get lost. Each entry is its own essay, on its own page.</p></div>' +
+    view.innerHTML = state.reader
+      ? '<div class="dhead"><p class="eyebrow">Shared with you</p><h1>Diary</h1>' +
+        '<p>Entries Justin has chosen to share with you. Please keep them to yourself.</p></div>' +
+        '<ol class="entries" id="entries"><li class="muted" style="padding:20px 0">Loading…</li></ol>'
+      : '<div class="dhead"><p class="eyebrow">Only you can see this</p><h1>Diary</h1>' +
+      '<p>Moments worth keeping, written down so they don’t get lost. Each entry is its own essay, on its own page.</p>' +
+      '<p class="hint"><a href="#readers">Readers: share an entry with someone</a></p></div>' +
       '<ol class="entries" id="entries"><li class="muted" style="padding:20px 0">Loading…</li></ol>';
     load().then(function (rows) {
       if (!rows.length) { $('#entries').innerHTML = '<li class="empty" style="padding:22px 0">No entries yet.</li>'; return; }
@@ -99,7 +131,8 @@
           '<span class="when"><b>' + (r.number ? 'No. ' + esc(r.number) : 'Entry') + '</b>' + esc(longDate(r.entry_date)) + '</span>' +
           '<h2>' + esc(r.title) + '</h2>' +
           (r.dek ? '<p>' + esc(r.dek) + '</p>' : '') +
-          '<span class="flag">' + (r.shared ? 'Cleared to share' : 'Private') + '</span>' +
+          '<span class="flag">' + (state.reader ? 'Shared with you' : (r.shared ? 'Cleared to share' : 'Private') +
+            (sharedWith(r.slug).length ? ' · read by ' + esc(sharedWith(r.slug).join(', ')) : '')) + '</span>' +
           '</a></li>';
       }).join('');
     }).catch(function (e) {
@@ -129,13 +162,64 @@
         readerUrl = URL.createObjectURL(new Blob([d.data], { type: 'text/html' }));
         readerEl = document.createElement('div'); readerEl.className = 'frame reader';
         readerEl.innerHTML = '<div class="fbar"><a href="#" class="btn small">← Diary</a><span class="t">' + esc(r.title) +
-          ' <span class="muted">· ' + esc(longDate(r.entry_date)) + '</span></span><span class="pill">' + (r.shared ? 'Cleared' : 'Private') + '</span></div>' +
+          ' <span class="muted">· ' + esc(longDate(r.entry_date)) + '</span></span><span class="pill">' + (state.reader ? 'Shared with you' : (r.shared ? 'Cleared' : 'Private')) + '</span></div>' +
           // Sandboxed without same-origin: the entry can run its own small scripts but can't read this page or the sign-in.
           '<iframe sandbox="allow-scripts allow-popups" referrerpolicy="no-referrer" title="' + esc(r.title) + '"></iframe>';
         readerEl.querySelector('iframe').src = readerUrl;
         document.body.appendChild(readerEl); document.body.style.overflow = 'hidden';
       });
     }).catch(function (e) { view.insertAdjacentHTML('afterbegin', '<p class="err">Couldn’t open that entry: ' + esc(e && e.message) + '</p>'); });
+  }
+
+  // ---------- readers: who can read which entry (admin only; the database enforces it) ----------
+  function readersView() {
+    document.title = 'Readers · Diary';
+    view.innerHTML = '<div class="dhead"><p class="eyebrow">Diary</p><h1>Readers</h1>' +
+      '<p>People you share entries with. They sign in with Google, using this exact address, and see only the entries ticked for them. Nobody is emailed or told; that’s up to you.</p></div>' +
+      '<div id="rlist" class="readers"><p class="muted">Loading…</p></div>' +
+      '<form class="edit" id="rf"><div class="two"><label>Google email<input id="remail" type="email" required maxlength="254"></label>' +
+      '<label>Name<input id="rname" maxlength="120"></label></div>' +
+      '<div class="actions"><button class="btn primary" type="submit">Add reader</button><a class="btn" href="#">Back</a></div><p id="rmsg"></p></form>';
+    function draw() {
+      var entries = state.rows;
+      if (!state.readers.length) { $('#rlist').innerHTML = '<p class="muted">No readers yet.</p>'; return; }
+      $('#rlist').innerHTML = state.readers.map(function (p) {
+        return '<div class="reader-row"><div class="who"><b>' + esc(p.name || p.email) + '</b><span class="muted">' + esc(p.email) + '</span></div>' +
+          '<div class="can">' + (entries.length ? entries.map(function (e) {
+            var on = state.shares.some(function (x) { return x.slug === e.slug && x.email === p.email; });
+            return '<label class="tick"><input type="checkbox" data-slug="' + esc(e.slug) + '" data-email="' + esc(p.email) + '"' + (on ? ' checked' : '') + '> ' +
+              (e.number ? 'No. ' + esc(e.number) + ' · ' : '') + esc(e.title) + '</label>';
+          }).join('') : '<span class="muted">No entries yet.</span>') + '</div>' +
+          '<button type="button" class="btn small" data-remove="' + esc(p.email) + '">Remove</button></div>';
+      }).join('');
+    }
+    function refresh() { return load().then(draw).catch(function (e) { $('#rlist').innerHTML = '<p class="err">Couldn’t load readers: ' + esc(e && e.message) + '</p>'; }); }
+    $('#rlist').addEventListener('change', function (ev) {
+      var cb = ev.target; if (!cb.dataset || !cb.dataset.slug) return;
+      var q = cb.checked
+        ? sb.from('jt_diary_shares').insert({ slug: cb.dataset.slug, email: cb.dataset.email })
+        : sb.from('jt_diary_shares').delete().eq('slug', cb.dataset.slug).eq('email', cb.dataset.email);
+      cb.disabled = true;
+      q.then(function (r) { if (r.error) throw r.error; return refresh(); })
+        .catch(function (e) { cb.checked = !cb.checked; cb.disabled = false; alertMsg('Not saved: ' + (e && e.message)); });
+    });
+    $('#rlist').addEventListener('click', function (ev) {
+      var email = ev.target.dataset && ev.target.dataset.remove; if (!email) return;
+      if (!confirm('Remove ' + email + '? They lose access to every entry.')) return;
+      sb.from('jt_diary_readers').delete().eq('email', email).then(function (r) { if (r.error) throw r.error; return refresh(); })
+        .catch(function (e) { alertMsg('Not removed: ' + (e && e.message)); });
+    });
+    $('#rf').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = $('#remail').value.trim().toLowerCase();
+      sb.from('jt_diary_readers').upsert({ email: email, name: $('#rname').value.trim() || null }, { onConflict: 'email' }).then(function (r) {
+        if (r.error) throw r.error;
+        $('#remail').value = ''; $('#rname').value = ''; alertMsg('');
+        return refresh();
+      }).catch(function (e) { alertMsg('Not added: ' + (e && e.message)); });
+    });
+    function alertMsg(t) { $('#rmsg').className = t ? 'err' : ''; $('#rmsg').textContent = t; }
+    refresh();
   }
 
   // ---------- adding or replacing an entry from its HTML file ----------

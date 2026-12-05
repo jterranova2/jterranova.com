@@ -13,6 +13,7 @@ Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNA
 | `/triage/jt_triage.sql` | Database setup for the triage area (no data in it) |
 | `/diary/` | Private Diary: static shell, same sign-in as triage; lists entries and opens each one in a sandboxed reader |
 | `/diary/jt_diary.sql` | Database setup for the Diary (table `jt_diary`, no data in it) |
+| `/diary/jt_diary_readers.sql` | Diary reader list (tables `jt_diary_readers`, `jt_diary_shares`, read policies; no data in it). Apply after `jt_diary.sql` |
 | (removed) | `/sf-demo/` was taken off the public site on Dec 4 (risk sweep). Demos that echo day-job work never go in this public repo |
 
 ## The triage rule (the most important one)
@@ -46,6 +47,7 @@ Justin's personal diary: passages he dictates and Claude writes up with him, eac
 - **Where it lives:** the private bucket `jt-private` at `diary/<date>-<slug>.html`, plus a `jt_diary` row (admin-only by row-level security). Add one from `/diary/#add` while signed in as admin, or with the Supabase CLI (upload, then upsert the row).
 - **Never in this repo:** no entry files, screenshots, names or texts in git. The repo holds only the shell and the SQL.
 - **Going public:** only on Justin's yes for that entry and after a fresh risk review (family, real people, employer). `shared = true` records that; setting it publishes nothing by itself.
+- **Readers:** Justin can let named people read chosen entries. A reader is a Google email on `jt_diary_readers`; `jt_diary_shares` pairs a reader with an entry. A reader signs in at `/diary/` with Google and sees only the entries shared with them (row-level security matches their verified Google sign-in email). Admin stays Justin only: readers can't add, share or see the reader list. Justin manages it at `/diary/#readers`. Nobody is emailed or told by the site; Justin tells them himself. Reader emails live only in the database, never in this repo.
 
 ## Privacy and safety
 

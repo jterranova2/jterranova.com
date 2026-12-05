@@ -24,3 +24,12 @@
   .tnav { gap: 10px; font-size: 12px; }
   .tnav a, .tnav .linkish { white-space: nowrap; }
 }
+/* Readers (admin): who can read which entry. */
+.readers { max-width: 760px; margin: 0 0 28px; border-top: 1px solid var(--rule); }
+.reader-row { display: grid; grid-template-columns: 220px 1fr auto; gap: 10px 22px; align-items: start; padding: 18px 4px; border-bottom: 1px solid var(--rule); }
+.reader-row .who b { display: block; font-weight: 600; }
+.reader-row .who .muted { font: 400 12.5px/1.5 var(--mono); word-break: break-all; }
+.reader-row .tick { display: block; font-size: 15px; line-height: 1.5; padding: 2px 0; }
+.reader-row .tick input { margin-right: 6px; accent-color: var(--mint); }
+.dhead .hint a { color: var(--mint); }
+@media (max-width: 560px) { .reader-row { grid-template-columns: 1fr; } }

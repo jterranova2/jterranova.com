@@ -2,6 +2,17 @@
 
 Current state, newest first. Update this after every meaningful change.
 
+## Dec 5, 2026: Diary reader list
+
+**Built (in this repo)**
+- `diary/jt_diary_readers.sql`: tables `jt_diary_readers` (email, name) and `jt_diary_shares` (entry slug, email), admin-only to manage. A signed-in reader can select only the `jt_diary` rows and `jt-private` `diary/` files shared with their email, matched on a verified Google identity (`auth.identities`), so a password sign-up with the same address doesn't count.
+- `/diary/`: a non-admin who has shared entries sees "Shared with you" and only those; anyone else sees "Nothing here yet". Admin gets `#readers`: add a reader by Google email, tick which entries they can read, remove them. Each entry in the admin list shows who it's shared with.
+- `/triage/` (v3) sends anyone who signed in from the Diary back to `/diary/`, admin or not.
+
+**Open**
+- Apply `diary/jt_diary_readers.sql` on the Desktop with the Supabase CLI, then check: a signed-in account not on the list sees 0 `jt_diary` rows and no `jt-private` files.
+- Justin's first reader (his ask, Dec 5) gets entry No. 1 only. Add from `/diary/#readers` or the CLI; never commit the address. Don't email or notify anyone.
+
 ## Dec 5, 2026: private Diary added
 
 **Built (in this repo)**
@@ -12,7 +23,7 @@ Current state, newest first. Update this after every meaningful change.
 
 **Done on the Desktop (Dec 4, 6:30-6:45 PM PT, Claude)**
 - `diary/jt_diary.sql` applied to Soulflake with the Supabase CLI (`supabase db query --linked --project-ref ... -f`). Checked: row-level security on, 4 admin-only policies, no `anon` access.
-- Entry No. 1 (Dec 4, 2026) added from `/diary/#add` in Justin's signed-in Chrome. Its file is in private `jt-private` at `diary/2026-12-04-what-it-was-worth.html` (1,856,559 bytes, matches the transfer copy's sha256), with a `jt_diary` row, `shared` false. The Drive transfer copy is in the Drive trash.
+- Entry No. 1 (Dec 4, 2026) added from `/diary/#add` in Justin's signed-in Chrome. Its file is in private `jt-private` at `diary/<date>-<slug>.html` (1,856,559 bytes, matches the transfer copy's sha256), with a `jt_diary` row, `shared` false. The Drive transfer copy is in the Drive trash.
 - Review shots of the list and the entry (top, texts, LinkedIn, screenshot grid, lightbox) at 1440 and 390 px are in Justin's private Drive folder "Diary review shots" (owner only, no link). Images load; the lightbox opens and closes with Esc. Signed out, `/diary/`, `/diary/#<slug>` and `/diary/#add` show only the sign-in card.
 
 **Open**
