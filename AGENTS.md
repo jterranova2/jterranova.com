@@ -8,13 +8,14 @@ Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNA
 
 | Path | What |
 | --- | --- |
-| `/index.html`, `/style.css`, `/assets/` | Public link hub |
+| `/index.html` | Front page: blank to the public (one slow ring graphic, no text, no links). After Justin's admin sign-in it shows his private menu. See HANDOFF Dec 5 |
+| `/style.css`, `/assets/` | Shared styles for `/triage/` and `/diary/`; `assets/` holds the old hub's images, now unused |
 | `/triage/` | Private triage area: static shell, Google sign-in, data fetched after sign-in |
 | `/triage/jt_triage.sql` | Database setup for the triage area (no data in it) |
 | `/diary/` | Private Diary: static shell, same sign-in as triage; lists entries and opens each one in a sandboxed reader |
 | `/diary/jt_diary.sql` | Database setup for the Diary (table `jt_diary`, no data in it) |
 | `/diary/jt_diary_readers.sql` | Diary reader list (tables `jt_diary_readers`, `jt_diary_shares`, read policies; no data in it). Apply after `jt_diary.sql` |
-| `/field-jobs/` | Sample field-jobs map on a 3D model of San Francisco. Made-up data, noindex, direct link only, not on the hub (Justin's call, Dec 5) |
+| `/field-jobs/` | Sample field-jobs map on a 3D model of San Francisco. Made-up data, noindex, direct link only; listed only in Justin's private menu (Justin's call, Dec 5) |
 | (removed) | `/sf-demo/` was taken off the public site on Dec 4 |
 
 ## The triage rule (the most important one)
@@ -71,4 +72,4 @@ Graphite `#0a0c0d`, ink `#eef2f1`, mint `#8ff5cf`, Geist and Geist Mono. Calm, p
 
 ## Publishing
 
-Justin asked for this site to be set up live as his hub and triage site (Dec 4, 2026), so the homepage and `/triage/` shell are live. Anything new on the public hub (a new tile, new wording) still follows the copy rules in `VISION.md`. Update `HANDOFF.md` after every meaningful change.
+Live since Dec 4, 2026. Since Dec 5 the public homepage stays blank (graphic only): add no text, links or tiles to it without Justin's yes; new places go in the private menu (`GROUPS` in `index.html`). Update `HANDOFF.md` after every meaningful change.

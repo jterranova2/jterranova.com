@@ -2,7 +2,7 @@
 
 Justin's own site. Two jobs, one domain.
 
-1. **Personal link hub (public).** A casual, creative front door: Live Miniatures, paintings, music (JTNOVA), work (justinterranova.com) and LinkedIn. Looser and more personal than the portfolio, same family look (graphite, white ink, one mint light, Geist).
+1. **A blank front door (public).** Since Dec 5 (Justin's call) the homepage shows the public nothing but one calm moving graphic: no text, no links, nothing that suggests there's more here. The site is his hosting and private base. Once he's signed in as admin, the same page shows a small menu to everything here and his other sites.
 2. **Private staging and triage (signed in).** `/triage/` is where Justin reviews everything being built right now, sees where each piece lives and what it waits on, and makes the call: ship it, keep building, park or drop. It can also host private single-file builds so he can open them without hunting through previews and chat threads.
 
 ## Why

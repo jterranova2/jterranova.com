@@ -2,10 +2,20 @@
 
 Current state, newest first. Update this after every meaningful change.
 
+## Dec 5, 2026: blank front page, private menu
+
+Justin's ask (Dec 5): the homepage should be "basically blank to everyone except for me", professional, with a menu only he can see.
+
+- `/` (`index.html`): public visitors get a dark page with nine slow contour rings and one mint dot (SVG drawn once, turned by CSS; stops for reduced motion). No text, no links, no fonts or other requests. The old link hub is gone from public view.
+- Private menu: only if the browser holds a saved sign-in (`jt-triage-auth` in localStorage) does the page load `/triage/supabase-2.118.0.js`, then `getSession` and `am_i_admin()`. Only on `true` does it add a menu button (top right): Feed, Lists, Projects, Diary, Field jobs map, his other sites, Sign out. Visitors without a saved sign-in load and contact nothing.
+- Way in on a new browser: tap the page five times within 2.5 s. That sets `jt-return` to `/` and opens `/triage/`; after Google sign-in, `triage.js` (v5) sends him back to `/`. The return regex allows only `/` and `/diary/...`.
+- To add a page to the menu, edit `GROUPS` in `index.html`. Unlisted pages (like `/field-jobs/`) still work by direct link.
+- Shots: `/mnt/project-files/jterranova/home-public-*.png` and `home-menu-*.png` (the signed-in shot is a local copy with the admin check stubbed).
+
 ## Dec 5, 2026: /field-jobs/ sample map
 
 - `/field-jobs/`: a sample field-jobs map on the 3D San Francisco model. Six crews, one week, all jobs made up. "Created by Justin Terranova" on the page.
-- Unlisted: not on the hub, no link to it from any page here, `noindex, nofollow`, robots.txt still blocks crawlers. Direct link only (Justin's call, Dec 5).
+- Unlisted: no public link to it from any page here (only in Justin's private menu), `noindex, nofollow`, robots.txt still blocks crawlers. Direct link only (Justin's call, Dec 5).
 - Built from the private source in the project folder (`portfolio/field-jobs/`); rebuild there and copy `out-jt/field-jobs` here. Don't edit the bundle by hand.
 
 ## Dec 5, 2026: Diary reader list
@@ -84,5 +94,5 @@ Current state, newest first. Update this after every meaningful change.
 - Wind farm and factory are still private previews and are not on liveminiatures.com (checked Dec 4). They are listed as `building`.
 
 **Open**
-- The whole site is `noindex` and robots `Disallow: /`. That stays until Justin says the hub should show up in search.
+- The whole site is `noindex` and robots `Disallow: /`. That stays until Justin says the site should show up in search.
 - Watch Supabase usage on that project: sign-in and the triage list depend on it.
