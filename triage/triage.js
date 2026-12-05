@@ -70,14 +70,15 @@
       if (location.search) history.replaceState(null, '', HOME + location.hash);
       if (!s || !s.user || s.user.is_anonymous) return signInScreen();
       state.user = s.user;
+      // Signed in from the Diary: Google returns here (the allowed redirect URL), so send the reader back to it,
+      // admin or not. The Diary itself decides what this account may see.
+      var back = null;
+      try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
+      if (back && /^\/diary\/(#[a-z0-9-]*)?$/.test(back)) { location.replace(back); return; }
       return sb.rpc('am_i_admin').then(function (a) {
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
         if (a.data !== true) { state.admin = false; return notAdmin(s.user.email); }
         state.admin = true;
-        // Signed in from the Diary: Google returns here (the allowed redirect URL), so send Justin back to it.
-        var back = null;
-        try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
-        if (back && /^\/diary\/(#[a-z0-9-]*)?$/.test(back)) { location.replace(back); return; }
         gate.hidden = true; menu.hidden = false; view.hidden = false;
         route();
       });
