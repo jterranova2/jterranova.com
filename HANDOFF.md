@@ -10,10 +10,14 @@ Current state, newest first. Update this after every meaningful change.
 - `/triage/` nav has a Diary link.
 - Entry format and rules: the Diary section of `AGENTS.md`.
 
-**Waiting on the Desktop (cloud sessions can't reach supabase.co)**
-- Apply `diary/jt_diary.sql` with the Supabase CLI.
-- Add entry No. 1 (Dec 4, 2026). Its file is kept outside this repo; add it from `/diary/#add` in Justin's signed-in Chrome, or upload it to `jt-private` under `diary/` and upsert its row.
-- Take review shots of the list and the entry, desktop and 390 px.
+**Done on the Desktop (Dec 4, 6:30-6:45 PM PT, Claude)**
+- `diary/jt_diary.sql` applied to Soulflake with the Supabase CLI (`supabase db query --linked --project-ref ... -f`). Checked: row-level security on, 4 admin-only policies, no `anon` access.
+- Entry No. 1 (Dec 4, 2026) added from `/diary/#add` in Justin's signed-in Chrome. Its file is in private `jt-private` at `diary/2026-12-04-what-it-was-worth.html` (1,856,559 bytes, matches the transfer copy's sha256), with a `jt_diary` row, `shared` false. The Drive transfer copy is in the Drive trash.
+- Review shots of the list and the entry (top, texts, LinkedIn, screenshot grid, lightbox) at 1440 and 390 px are in Justin's private Drive folder "Diary review shots" (owner only, no link). Images load; the lightbox opens and closes with Esc. Signed out, `/diary/`, `/diary/#<slug>` and `/diary/#add` show only the sign-in card.
+
+**Open**
+- At 390 px the Diary top nav is 2 px too wide: "Sign out" wraps to two lines (`nav.tnav`). Small CSS fix, not made yet.
+- Neither the entry file nor any shot, name or text from it goes in this repo.
 
 **Rule**
 - Entries stay private. One goes public only on Justin's yes and after a fresh risk review.
