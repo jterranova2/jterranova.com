@@ -2,6 +2,12 @@
 
 Current state, newest first. Update this after every meaningful change.
 
+## Dec 5, 2026: /field-jobs/ sample map
+
+- `/field-jobs/`: a sample field-jobs map on the 3D San Francisco model. Six crews, one week, all jobs made up. "Created by Justin Terranova" on the page.
+- Unlisted: not on the hub, no link to it from any page here, `noindex, nofollow`, robots.txt still blocks crawlers. Direct link only (Justin's call, Dec 5).
+- Built from the private source in the project folder (`portfolio/field-jobs/`); rebuild there and copy `out-jt/field-jobs` here. Don't edit the bundle by hand.
+
 ## Dec 5, 2026: Diary reader list
 
 **Built (in this repo)**
@@ -64,7 +70,7 @@ Current state, newest first. Update this after every meaningful change.
 **Live**
 - `/`: personal link hub with Live Miniatures, Art, Music, Work and a LinkedIn link. It replaces the blank black page that was there before.
 - `/triage/`: private triage area. Signed out, it shows only a Google sign-in button. After sign-in it checks the Soulflake admin list (`am_i_admin()`), then loads `jt_projects`.
-- `/sf-demo/`: removed from the public site on Dec 4 in a risk sweep (its data model read too much like day-job work). Recoverable from git history if Justin wants it back; if so, keep it in the private `jt-private` bucket behind `/triage/`, not in this public repo.
+- `/sf-demo/`: removed from the public site on Dec 4. Recoverable from git history if Justin wants it back.
 
 **Database** (Soulflake Supabase project `bbrznvcfsrkdcppsphfi`)
 - `triage/jt_triage.sql` has been applied: table `public.jt_projects`, trigger `jt_touch`, admin-only row-level security, and private bucket `jt-private`.

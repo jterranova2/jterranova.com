@@ -14,7 +14,8 @@ Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNA
 | `/diary/` | Private Diary: static shell, same sign-in as triage; lists entries and opens each one in a sandboxed reader |
 | `/diary/jt_diary.sql` | Database setup for the Diary (table `jt_diary`, no data in it) |
 | `/diary/jt_diary_readers.sql` | Diary reader list (tables `jt_diary_readers`, `jt_diary_shares`, read policies; no data in it). Apply after `jt_diary.sql` |
-| (removed) | `/sf-demo/` was taken off the public site on Dec 4 (risk sweep). Demos that echo day-job work never go in this public repo |
+| `/field-jobs/` | Sample field-jobs map on a 3D model of San Francisco. Made-up data, noindex, direct link only, not on the hub (Justin's call, Dec 5) |
+| (removed) | `/sf-demo/` was taken off the public site on Dec 4 |
 
 ## The triage rule (the most important one)
 
