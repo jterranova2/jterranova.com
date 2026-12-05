@@ -74,6 +74,10 @@
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
         if (a.data !== true) { state.admin = false; return notAdmin(s.user.email); }
         state.admin = true;
+        // Signed in from the Diary: Google returns here (the allowed redirect URL), so send Justin back to it.
+        var back = null;
+        try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
+        if (back && /^\/diary\/(#[a-z0-9-]*)?$/.test(back)) { location.replace(back); return; }
         gate.hidden = true; menu.hidden = false; view.hidden = false;
         route();
       });

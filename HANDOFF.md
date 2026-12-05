@@ -2,6 +2,22 @@
 
 Current state, newest first. Update this after every meaningful change.
 
+## Dec 5, 2026: private Diary added
+
+**Built (in this repo)**
+- `/diary/`: private Diary. Same Google sign-in and admin check as `/triage/` (shared session). Signed out it shows only the sign-in button. Signed in it lists entries, opens each in a sandboxed reader at `/diary/#<slug>`, and has an Add form (`#add`) that reads an entry file's head tags and uploads it.
+- Sign-in from the Diary goes out and back through `/triage/` (the one allowed redirect URL), which then returns to `/diary/`.
+- `/triage/` nav has a Diary link.
+- Entry format and rules: the Diary section of `AGENTS.md`.
+
+**Waiting on the Desktop (cloud sessions can't reach supabase.co)**
+- Apply `diary/jt_diary.sql` with the Supabase CLI.
+- Add entry No. 1 (Dec 4, 2026). Its file is kept outside this repo; add it from `/diary/#add` in Justin's signed-in Chrome, or upload it to `jt-private` under `diary/` and upsert its row.
+- Take review shots of the list and the entry, desktop and 390 px.
+
+**Rule**
+- Entries stay private. One goes public only on Justin's yes and after a fresh risk review.
+
 ## Dec 4, 2026: hub and triage area set up
 
 **Live**
