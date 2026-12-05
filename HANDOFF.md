@@ -43,7 +43,7 @@ Current state, newest first. Update this after every meaningful change.
 - v2 review shots (list, entry opening at desktop and 390 px, top of "The record" at desktop) are in the same private Drive folder as `v2-*.png`, owner only. The v2 Drive transfer copy is in the Drive trash.
 
 **Open**
-- Phone nav at 390 px, signed in: the nav stays on one line (checked Dec 4, ~7:05 PM PT), but brand + DIARY tag + admin nav measured 403 px, so "Sign out" sat 13 px past the edge. Fixed Dec 5 (`diary.css` v5): the DIARY tag hides at 420 px and below. Re-check on the next Diary visit.
+- Phone nav at 390 px, signed in: the nav stays on one line (checked Dec 4, ~7:05 PM PT), but brand + DIARY tag + admin nav measured 403 px, so "Sign out" sat 13 px past the edge. Fixed Dec 5 (`diary.css` v5): the DIARY tag hides at 420 px and below. Re-checked Dec 4, ~7:15 PM PT, signed in: at 390 px the page is exactly 390 px wide and "Sign out" fits (`readers-list-390.png`).
 - Neither the entry file nor any shot, name or text from it goes in this repo.
 
 **Rule**
