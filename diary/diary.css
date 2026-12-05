@@ -19,3 +19,8 @@
   .entries a.entry { grid-template-columns: 1fr; gap: 6px; }
   .entries p, .entries .flag { grid-column: 1; }
 }
+/* Phone width: keep the nav on one line ("Sign out" wrapped at 390 px). */
+@media (max-width: 420px) {
+  .tnav { gap: 10px; }
+  .tnav a, .tnav .linkish { white-space: nowrap; }
+}
