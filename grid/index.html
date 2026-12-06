@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>California Grid · Concept</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A 3D tabletop model of California with its real high-voltage lines, power plants and gas pipelines, replaying three real days of the state's grid five minutes at a time. Created by Justin Terranova.">
+<meta name="theme-color" content="#e9e3d8">
+<style>
+/* A tabletop model of California on a calm table, its grid running on it like a model railway.
+   Cream cards and small round controls over a full-bleed stage, as on the other miniatures. */
+:root{--card:#fbf7ef;--ink:#231f1a;--mute:#6f675c;--soft:#8d8476;--line:#3c322326;--accent:#2f6f8f;
+--solar:#f2b52c;--wind:#1fa37e;--batt:#8f52d6;--gas:#e0612f;--hydro:#3a64c9;--nuc:#3a64c9;--geo:#3a64c9;--imp:#8c96a3;--oth:#9b8a6a;--clean:#3e9f62;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--sh:0 8px 26px #3a2c1a2e,0 1px 3px #3a2c1a1f;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#e7e1d6;color:var(--ink);font:14px/1.4 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 90% at 50% 42%,#f3eee6 0%,#e9e3d8 55%,#d8d0c3 100%);transition:background-color .8s}
+#sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#3a4660 0%,#2b3449 55%,#1e2536 100%);opacity:0;transition:opacity .6s linear}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;outline:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+/* ---------- labels on the map ---------- */
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;transform:translate(-9999px,0);font-weight:600;font-size:12.5px;letter-spacing:.01em;color:#2a241c;
+  text-shadow:1px 0 0 #fffaf2e6,-1px 0 0 #fffaf2e6,0 1px 0 #fffaf2e6,0 -1px 0 #fffaf2e6,1px 1px 0 #fffaf2b3,-1px -1px 0 #fffaf2b3,1px -1px 0 #fffaf2b3,-1px 1px 0 #fffaf2b3,0 0 4px #fffaf2a6;will-change:transform}
+.lb.city::before{content:"";position:absolute;left:50%;top:calc(100% + 3px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2a241c;box-shadow:0 0 0 1.5px #fffaf2}
+.lb.city.pl{font-size:12px;font-weight:650;padding:2px 7px;border-radius:999px;background:#fbf7ef;color:#231f1a;text-shadow:none;box-shadow:0 1px 3px #3a2c1a40;border:1px solid #2a241c1f;line-height:1.25}
+.lb.city.pl.r1{font-size:12.5px}
+.lb.city.pl.pb::before{top:auto;bottom:calc(100% + 3px)}.lb.city.pl.pL::before{left:calc(100% + 3px);margin-left:0;top:50%;margin-top:-3px}.lb.city.pl.pR::before{left:auto;right:calc(100% + 3px);margin-left:0;top:50%;margin-top:-3px}.lb.city.pl.pNE::before,.lb.city.pl.pSE::before{left:-7px;margin-left:0}.lb.city.pl.pNW::before,.lb.city.pl.pSW::before{left:calc(100% + 1px);margin-left:0}.lb.city.pl.pNE::before,.lb.city.pl.pNW::before{top:calc(100% + 1px)}.lb.city.pl.pSE::before,.lb.city.pl.pSW::before{top:-7px}
+.lb.city.town{font-size:11px;font-weight:600;color:#3d342a;line-height:1.2}
+.lb.city.town::before{width:4px;height:4px;margin-left:-2px;top:calc(100% + 2px);background:#4a4034}
+.lb.feat{font-style:italic;font-weight:550;color:#5c5144;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+.lb.reg{font-size:12.5px;padding:4px 9px;border-radius:999px;background:#2a241ce6;color:#fff;text-shadow:none;box-shadow:0 2px 8px #0003}
+.lb.reg b{color:#ffd27a;font-weight:650}
+.lb.ut{font-size:12px;padding:3px 8px;border-radius:999px;background:#fbf7efee;color:#231f1a;text-shadow:none;box-shadow:0 1px 4px #0002;border:1px solid #0000001a}
+.lb.ut.big{font-size:13px;font-weight:650}
+.lb.hide{opacity:0}
+.lb.hub{font-size:11.5px;font-weight:650;color:#2f281f;text-shadow:0 0 3px #fbf7efe6,0 0 1px #fbf7ef,0 0 6px #fbf7ef99}
+.lb.hubt{font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.lb.hubw{font-style:italic;font-weight:600;color:#1f4f6e;font-size:11.5px;letter-spacing:.03em;text-shadow:0 0 3px #e8f1f2d9,0 0 6px #e8f1f299}
+.lb.hubf{font-style:italic;font-weight:600;color:#5c5144;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.lb.hubp{font-size:11px;font-weight:650;padding:2px 7px 2px 6px;border-radius:999px;background:#fbf7efee;color:#231f1a;text-shadow:none;box-shadow:0 1px 3px #3a2c1a40;border:1px solid #2a241c1f;line-height:1.25}
+.lb.hubp::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0;background:var(--c,#e0612f)}
+.lb.hubp.g{--c:var(--gas)}.lb.hubp.b{--c:var(--batt)}.lb.hubp.b::before{border-radius:1px;transform:rotate(45deg) scale(.85)}.lb.hubp.s{--c:var(--solar)}.lb.hubp.w{--c:var(--wind)}
+.lb.hubs{font-size:10px;font-weight:600;color:#4a4034;text-shadow:0 0 3px #fbf7efe6,0 0 6px #fbf7ef99}
+body.night .lb.hub{color:#f3ead9;text-shadow:0 0 3px #182032,0 0 6px #182032b3}
+body.night .lb.hubw{color:#bcd3e6}
+body.night .lb.hubp{background:#1d2536ee;color:#f6eedf;border-color:#ffffff26;text-shadow:none}
+#vig{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse farthest-corner at 50% 46%,#0000 52%,#4a38221f 68%,#2b20147a 86%,#1e160db8 100%)}
+body.close #vig{opacity:1}
+body.night #vig{background:radial-gradient(ellipse farthest-corner at 50% 46%,#0000 52%,#0b0f1a40 70%,#05070dcc 100%)}
+body.night .lb.city.town,body.night .lb.feat{color:#f3ead9;text-shadow:1px 0 0 #18203299,-1px 0 0 #18203299,0 1px 0 #182032cc,0 -1px 0 #182032cc,0 0 4px #182032b3}
+body.night .lb.feat{color:#c3cce0}
+body.night .lb.city.pl{background:#1d2536;color:#f6eedf;border-color:#ffffff26}
+body.night .lb.city::before{background:#ffe2ad;box-shadow:0 0 0 1.5px #182032}
+/* ---------- top row: title card and the one-line story, as on the other miniatures ---------- */
+#top{position:fixed;left:14px;top:14px;z-index:5;display:flex;gap:10px;align-items:flex-start;max-width:calc(100vw - 84px);pointer-events:none}
+#top>*{pointer-events:auto}
+#title{padding:9px 14px;display:flex;gap:14px;align-items:center;flex:none}
+#title h1{margin:0;font-size:15px;font-weight:700;letter-spacing:-.005em;line-height:1.2;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#2a241c0f;color:#5a5045}
+.pill i{width:6px;height:6px;border-radius:50%;background:#d0573a}
+#title .by{margin:2px 0 0;font-size:11.5px;color:var(--mute);white-space:nowrap}
+#title .by a{font-weight:600;color:var(--ink);text-decoration:none}
+#title .by a:hover{text-decoration:underline}
+#title .clock{text-align:right;border-left:1px solid var(--line);padding-left:14px}
+#clock{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+#date{font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap}
+#pdem{display:none;font-size:11px;font-weight:650;color:#3f382f;white-space:nowrap;font-variant-numeric:tabular-nums}
+#rd{border-left:1px solid var(--line);padding-left:14px;min-width:132px}
+#rlab{font-size:9.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+#rbig{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.meter{height:4px;border-radius:2px;background:#2a241c14;margin:4px 0 0;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+#rsub{display:none}
+/* the story: one short alert line, its key behind a tap */
+#cap{flex:0 1 640px;min-width:0;padding:8px 8px 8px 13px;border-left:4px solid var(--solar);display:flex;gap:10px;align-items:center;transition:opacity .25s}
+#cap.fade{opacity:0}
+#cap .cb{flex:1;min-width:0}
+#cap .ct{display:flex;gap:7px;align-items:baseline;font-size:13.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden}
+#capTime{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600;font-size:12px}
+#capTime em{font-style:normal;color:#9a6a10;font-weight:650;margin-right:4px}
+#capTitle{overflow:hidden;text-overflow:ellipsis}
+#capText{margin:2px 0 0;font-size:12.5px;color:#3f382f;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cap{cursor:pointer}
+#cap.open #capText{-webkit-line-clamp:6}
+#keybtn{flex:none;border:0;background:#2a241c0d;border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:650;cursor:pointer}
+#keybtn[aria-expanded=true]{background:#2a241c1c}
+#keypop{position:fixed;z-index:6;padding:10px 12px 11px;width:300px;display:none}
+#keypop.open{display:block}
+#keypop h3{margin:0 0 7px;font-size:10px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+#capK{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;color:#3f382f}
+#capK span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#capK .w{grid-column:1/-1;white-space:normal}
+/* after dark the key turns dark too, so its warm white line swatches read the way the lines do on the map */
+body.night #keypop{background:#1d2536f5;border-color:#ffffff1f;color:#e9e3d6}
+body.night #keypop h3{color:#9ea8bd}
+body.night #capK{color:#e3dccd}
+body.night #capK .sq{background:#fff0d4;border-color:#1a2232;box-shadow:0 0 0 .5px #fff0d466}
+body.night #capK .dot{box-shadow:0 0 0 1.5px #1d2536,0 0 0 2.5px #fff3}
+body.night #capK .sz i{background:#b9b0a2;box-shadow:0 0 0 1px #1d2536}
+#capK .dot{width:10px;height:10px;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #0002}
+#capK .ln{width:18px;flex:none}
+#capK .sq{flex:none;width:7px;height:7px;background:#4d453c;border:1.5px solid #fbf7ef;box-shadow:0 0 0 .5px #4d453c66;border-radius:1px}
+#capK .sz{display:inline-flex;align-items:center;gap:2px}
+#capK .sz i{display:block;border-radius:50%;background:#8d8476;box-shadow:0 0 0 1px #fff}
+/* ---------- bottom bar: the replay, tucked into the corner the state leaves empty ---------- */
+#bar{position:fixed;z-index:5;left:14px;bottom:32px;width:min(600px,calc(100vw - 100px));padding:6px 8px 6px 6px;display:flex;align-items:center;gap:9px}
+#play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+#play svg{width:15px;height:15px}
+.track{position:relative;flex:1;min-width:120px;height:38px}
+.track .ticks{position:absolute;left:8px;right:8px;top:5px;height:6px}
+.track .ticks b{position:absolute;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c58b12}
+.track .hrs{position:absolute;left:8px;right:8px;bottom:1px;height:12px;font-size:9.5px;color:var(--soft)}
+.track .hrs span{position:absolute;transform:translateX(-50%)}
+.track .dayband{position:absolute;left:8px;right:8px;top:16px;height:5px;border-radius:3px;overflow:hidden;background:#2a241c14}
+.track .dayband i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#f2c24f00,#f2c24f88 18%,#f2c24f88 82%,#f2c24f00)}
+#scrub{position:absolute;left:0;right:0;top:6px;width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+#scrub::-webkit-slider-runnable-track{height:24px;background:transparent}
+#scrub::-moz-range-track{height:24px;background:transparent}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:4px;border-radius:50%;background:var(--ink);border:2.5px solid #fff;box-shadow:0 1px 4px #0005}
+#scrub::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--ink);border:2.5px solid #fff;box-shadow:0 1px 4px #0005}
+.sel{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;height:38px;justify-content:center;padding:0 24px 0 10px;border-radius:10px;border:1px solid var(--line);background:#fff8;cursor:pointer;position:relative;text-align:left;max-width:170px}
+.sel small .dl{display:none}
+.sel small{font-size:9.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);line-height:1.1}
+.sel span{font-size:12.5px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sel::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.6px solid var(--mute);border-bottom:1.6px solid var(--mute);transform:rotate(45deg)}
+.sel[aria-expanded=true]{background:#fff}
+/* ---------- menus ---------- */
+.menu{position:fixed;z-index:8;padding:6px;width:300px;max-height:min(70vh,560px);overflow:auto;display:none}
+.menu.open{display:block}
+.menu h3{margin:6px 8px 4px;font-size:10.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.opt{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:9px;cursor:pointer}
+.opt b{display:block;font-size:13.5px;font-weight:650}
+.opt span{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:1px}
+.opt:hover{background:#2a241c0a}
+.opt[aria-checked=true]{background:#2a241c12}
+.opt[aria-checked=true] b::after{content:" ✓";color:var(--accent)}
+.lays{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
+.tog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff8;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.tog i{width:10px;height:3px;border-radius:2px;background:var(--c)}
+.tog[aria-pressed=false]{opacity:.5}
+/* ---------- the area switch: the Bay Area (the opening view) or the whole state ---------- */
+#mode{position:fixed;z-index:5;left:14px;top:92px;display:flex;padding:3px;gap:2px;border-radius:999px}
+#mode button{border:0;background:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:650;color:var(--mute);cursor:pointer;white-space:nowrap}
+#mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+#mode button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+body.night #mode{background:#1d2536f0;border-color:#ffffff1f}
+body.night #mode button{color:#c3cad8}
+body.night #mode button[aria-pressed=true]{background:#f3ead9;color:#1d2536}
+/* ---------- round controls: top right ---------- */
+#ctl{position:fixed;z-index:5;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
+.rb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);cursor:pointer;padding:0}
+.rb svg{width:18px;height:18px}
+/* ---------- credits: one quiet line in the corner, as on the other miniatures ---------- */
+#credits{position:fixed;z-index:4;left:14px;bottom:8px;margin:0;font-size:10.5px;line-height:1.4;color:#5d5447;background:#fbf7efa8;padding:1px 7px;border-radius:6px;white-space:nowrap;max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis}
+#credits .sh{display:none}
+#credits button{border:0;background:none;padding:0;font-weight:650;text-decoration:underline;cursor:pointer;font-size:inherit;color:inherit}
+body.night #credits{color:#c9cfdd;background:#1d253699}
+body.night #credits button{color:#e6e9f1}
+/* ---------- the fuel key, always up on a wide screen, in the corner the desert leaves empty ---------- */
+#fkey{position:fixed;z-index:4;right:14px;top:214px;width:174px;padding:8px 11px 9px;font-size:11.5px;line-height:1.25;color:#3f382f;display:grid;gap:4px}
+#fkey h3{margin:0 0 2px;font-size:9.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+#fkey span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#fkey .dot{width:9px;height:9px}
+#fkey .dot+.dot{margin-left:-3px}
+#fkey .wr{white-space:normal;align-items:flex-start}#fkey .wr em{font-style:normal}#fkey .wr .dot{margin-top:2px}
+#fkey .fk2{display:grid;gap:3px;margin-top:3px;padding-top:6px;border-top:1px solid var(--line);color:var(--mute);font-size:11px}
+#fkey .fk2 i{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px #fff}
+#fkey .fk2 .full{background:#8d8476}
+#fkey .fk2 .ring{background:#fbf7ef;box-shadow:inset 0 0 0 1.6px #8d8476,0 0 0 1px #fff}
+body.night #fkey{background:#1d2536f0;border-color:#ffffff1f;color:#e3dccd}
+body.night #fkey .fk2{color:#aab3c6;border-color:#ffffff1f}
+body.night #fkey .dot{box-shadow:0 0 0 1.5px #1d2536,0 0 0 2.5px #fff3}
+body.night #fkey .fk2 .full{background:#b9b0a2;box-shadow:0 0 0 1px #1d2536}
+body.night #fkey .fk2 .ring{background:#1d2536;box-shadow:inset 0 0 0 1.6px #b9b0a2}
+body.who #fkey{display:none}
+/* ---------- info panel ---------- */
+#info{position:fixed;z-index:9;right:14px;top:14px;bottom:14px;width:400px;overflow:auto;padding:18px 20px 22px;display:none}
+#info.open{display:block}
+#info h2{margin:0 34px 6px 0;font-size:18px;line-height:1.25}
+#info h3{margin:18px 0 6px;font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+#info p{margin:0 0 9px;font-size:13px;line-height:1.5;color:#3f382f}
+#info .x{position:absolute;right:12px;top:12px;width:32px;height:32px;box-shadow:none}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px}
+.key span{display:flex;align-items:center;gap:7px}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #0002}
+.dot.dm{border-radius:1.5px;transform:rotate(45deg) scale(.84)}
+.ln{flex:none;width:18px;height:3px;border-radius:2px;background:var(--c)}
+#scrim{position:fixed;inset:0;z-index:7;display:none}
+#scrim.on{display:block}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:3;font-size:13px;color:var(--mute);transition:opacity .5s}
+#loading.done{opacity:0;pointer-events:none}
+#nogl{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 18px;max-width:340px;z-index:6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- tablet and phone ---------- */
+@media (max-width:1100px) and (min-width:701px){#rd{display:none}#top{flex-wrap:wrap}#cap{flex-basis:420px}}
+@media (max-width:700px){
+ #top{left:10px;right:10px;top:max(10px,env(safe-area-inset-top));max-width:none;display:block}
+ #title{padding:8px 12px;display:grid;grid-template-columns:1fr auto;column-gap:6px;row-gap:1px;align-items:baseline}
+ #title>div:first-child,#title .clock{display:contents}
+ #rd{display:none}
+ #title h1{font-size:14.5px;grid-column:1;grid-row:1}
+ #title .by{grid-column:1;grid-row:2;margin:0;font-size:10.5px;white-space:nowrap}
+ #clock{grid-column:2;grid-row:1;text-align:right;font-size:14.5px}
+ #date{display:none}
+ #pdem{display:block;grid-column:2;grid-row:2;text-align:right;font-size:10.5px}
+ /* the story line sits just above the replay bar, one line, like the other miniatures' alert */
+ #cap{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:6px 6px 6px 11px;gap:8px;border-radius:12px}
+ #cap .ct{font-size:12.5px;gap:6px}
+ #capTime{font-size:11.5px}
+ #capText{display:none}
+ #cap.open #capText{display:-webkit-box;-webkit-line-clamp:5;font-size:12px}
+ #cap.open .ct{white-space:normal}
+ #keybtn{padding:6px 10px;font-size:12px;border-radius:8px}
+ #keypop{left:10px!important;right:10px;width:auto;top:auto!important;bottom:calc(130px + env(safe-area-inset-bottom))}
+ #bar{left:10px;right:10px;width:auto;bottom:calc(32px + env(safe-area-inset-bottom));padding:5px 6px 5px 5px;gap:6px;border-radius:14px}
+ #play{width:36px;height:36px}
+ .track{min-width:0;height:36px}
+ .sel{height:36px;padding:0 20px 0 8px;max-width:92px}
+ .sel small{display:none}
+ .sel span{font-size:12px}
+ .sel::after{right:7px}
+ #ctl{right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 58px);gap:7px}
+ #zin,#zout{display:none}
+ .rb{width:36px;height:36px}
+ .rb svg{width:16px;height:16px}
+ #credits{left:10px;right:10px;bottom:calc(3px + env(safe-area-inset-bottom));font-size:9px;line-height:1.3;padding:1px 6px;background:#fbf7efc7;white-space:normal;text-overflow:clip}
+ #credits .sh{display:inline}
+ body.night #credits{background:#1d2536b3}
+ #credits .long{display:none}
+ #fkey{display:none}
+ #mode{left:10px;top:calc(max(10px,env(safe-area-inset-top)) + 58px);padding:2px}
+ #mode button{padding:4px 9px;font-size:11.5px}
+ #info{left:0;right:0;bottom:0;top:auto;max-height:84vh;width:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom))}
+ .menu{left:10px!important;right:10px;width:auto!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;top:auto!important;max-height:60vh}
+}
+@media (prefers-reduced-motion:reduce){#cap,#sky{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="stage" aria-label="3D model of California's power grid"></div>
+<div id="vig"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="loading">Building the model…</div>
+<div id="nogl" class="card">This 3D model needs WebGL, which this browser doesn't have turned on.</div>
+
+<div id="top">
+<header id="title" class="card">
+  <div>
+    <h1>California Grid <span class="pill" title="A replay of a real day, five minutes at a time"><i></i>Replay</span></h1>
+    <p class="by">Created by Justin Terranova · Concept</p>
+  </div>
+  <div class="clock"><div id="clock">--</div><div id="date"></div><div id="pdem" aria-hidden="true"></div></div>
+  <div id="rd" aria-live="off"><div id="rlab">Grid demand</div><div id="rbig">--</div><div class="meter" id="rmeter" aria-hidden="true"></div><div id="rsub"></div></div>
+</header>
+<section id="cap" class="card" aria-live="polite"><div class="cb"><div class="ct"><span id="capTime"></span><span id="capTitle"></span></div><p id="capText"></p></div><button id="keybtn" aria-expanded="false" aria-controls="keypop">Key</button></section>
+</div>
+<div id="keypop" class="card" role="dialog" aria-label="Map key"><h3 id="keyh">Map key</h3><div id="capK"></div></div>
+
+<nav id="bar" class="card" aria-label="Replay controls">
+  <button id="play" aria-label="Play the day"></button>
+  <div class="track">
+    <div class="dayband" id="dayband"><i></i></div>
+    <div class="ticks" id="ticks"></div>
+    <input type="range" id="scrub" min="0" max="287" step="0.01" value="0" aria-label="Time of day">
+    <div class="hrs"><span style="left:0%">12a</span><span style="left:25%">6a</span><span style="left:50%">12p</span><span style="left:75%">6p</span><span style="left:100%">12a</span></div>
+  </div>
+  <button class="sel" id="daybtn" aria-haspopup="true" aria-expanded="false" aria-controls="daymenu"><small><span class="dl">Day</span><span class="pd" id="daydate"></span></small><span id="dayname"></span></button>
+  <button class="sel" id="viewbtn" aria-haspopup="true" aria-expanded="false" aria-controls="viewmenu"><small>View</small><span id="viewname"></span></button>
+</nav>
+
+<div id="daymenu" class="menu card" role="menu" aria-label="Choose a day"></div>
+<div id="viewmenu" class="menu card" role="menu" aria-label="Choose a view"></div>
+
+<div id="mode" class="card" role="group" aria-label="Map area"><button data-m="hub" aria-pressed="true">Delta close-up</button><button data-m="bay" aria-pressed="false">Bay Area</button><button data-m="state" aria-pressed="false">Whole state</button></div>
+
+<div id="ctl">
+  <button class="rb" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="rb" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+  <button class="rb" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke-width="0"><path d="M12 2.5l4 9.5h-8z" fill="#d0573a"/><path d="M12 21.5l-4-9.5h8z" fill="#6f675c"/></svg></button>
+  <button class="rb" id="infobtn" aria-label="About this concept" aria-expanded="false" aria-controls="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+</div>
+
+<p id="credits"><span class="long">Grid data: California ISO, EIA, CEC · </span><span class="sh">Grid data: CAISO, EIA, CEC · </span>Map data © OpenStreetMap contributors, Overture Maps<span class="long"> · Land cover: ESA WorldCover · Terrain: AWS Terrain Tiles</span><span class="sh"> · ESA WorldCover · AWS Terrain Tiles</span> · <button id="srcbtn">Sources</button></p>
+
+<aside id="fkey" class="card" aria-label="Power plant key"><h3>Power plants</h3>
+  <span><i class="dot" style="--c:var(--gas)"></i>Gas</span><span><i class="dot" style="--c:var(--solar)"></i>Solar</span>
+  <span><i class="dot" style="--c:var(--wind)"></i>Wind</span><span><i class="dot dm" style="--c:var(--batt)"></i>Batteries</span>
+  <span class="wr"><i class="dot" style="--c:var(--hydro)"></i><em>Hydro, geothermal, nuclear</em></span>
+  <div class="fk2"><span><i class="full"></i>Filled: making power now</span><span><i class="ring"></i>Empty ring: idle</span></div>
+</aside>
+
+<div id="scrim"></div>
+<aside id="info" class="card" aria-label="About this concept">
+  <button class="rb x" id="infox" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>California's power grid, in miniature</h2>
+  <p>A tabletop model of the state with its real high-voltage lines, power plants and gas pipelines, replaying real days of California's grid five minutes at a time. Press play to watch a whole day in about a minute, pick another day, or switch views to look at one side of the grid at a time.</p>
+  <p>It opens close up on one real hub of the grid in the Delta, where the Sacramento and San Joaquin rivers meet: the gas plants along the river at Pittsburg and Antioch, a battery yard, substations, the transmission towers and their conductors, and the wind turbines on the Montezuma Hills across the water, each at its real position. Rotors turn with the state's wind output at the replayed moment, the stacks steam with its gas output, and the battery yard's lights show it charging or giving power back. Switch to Bay Area or Whole state to pull back. Drag to move the map, scroll or pinch to zoom, and right-drag or use two fingers to turn and tilt it.</p>
+  <h3>Map key</h3>
+  <div class="key">
+    <span><i class="dot" style="--c:var(--gas)"></i>Natural gas</span><span><i class="dot" style="--c:var(--solar)"></i>Solar</span>
+    <span><i class="dot" style="--c:var(--wind)"></i>Wind</span><span><i class="dot dm" style="--c:var(--batt)"></i>Batteries (diamonds)</span>
+    <span><i class="dot" style="--c:var(--hydro)"></i>Hydro, geothermal and nuclear</span><span></span>
+    <span><i class="ln" style="--c:#4a423a;height:2.5px"></i>500 kV lines</span><span><i class="ln" style="--c:#7a7067;height:1.5px"></i>220 to 345 kV lines</span>
+    <span><i class="ln" style="--c:#fffdf8;height:2.5px;box-shadow:0 0 0 1px #0003"></i>Freeways</span><span><i class="dot" style="--c:#4d453c;width:7px;height:7px;margin:0 2px;border-radius:1px;box-shadow:0 0 0 1.5px #fbf7ef,0 0 0 2px #4d453c66"></i>Line ends (mostly substations)</span>
+    <span><i class="ln" style="--c:#c9772f;height:2px"></i>Major gas pipelines</span><span><i class="dot" style="--c:#8d8476;width:6px;height:6px;margin:0 1px 0 0;box-shadow:0 0 0 1px #fff"></i><i class="dot" style="--c:#8d8476;width:11px;height:11px;margin-left:-3px;box-shadow:0 0 0 1px #fff"></i>Bigger ring: more capacity</span>
+    <span><i class="dot" style="--c:#8d8476;width:10px;height:10px"></i>Filled: making power now</span><span><i class="dot" style="--c:#fbf7ef;width:10px;height:10px;box-shadow:inset 0 0 0 1.6px #8d8476,0 0 0 1px #fff"></i>Empty ring: idle</span>
+  </div>
+  <h3>Sources</h3>
+  <p>Data: California ISO, U.S. EIA, California Energy Commission · Terrain: AWS Terrain Tiles · Map data © OpenStreetMap contributors, via Overture Maps · Land cover: ESA WorldCover</p>
+  <p id="src"></p>
+  <p>Power lines (220 kV and up), power plants (100 MW and up) and utility service areas: California Energy Commission public GIS data. Gas pipelines: U.S. Energy Information Administration public map of interstate and intrastate natural gas pipelines. Plant locations come from addresses, so some sit a few kilometers off, and the newest battery sites may be missing.</p>
+  <p>Regional demand (Demand and Who runs what views): U.S. Energy Information Administration, EIA-930 hourly demand for the three regions of the California ISO grid, via the Public Utility Data Liberation project (Catalyst Cooperative, CC BY 4.0). For Dec 1, 2026 the split uses typical early-December weekday shares, because that day's regional numbers weren't published yet. California ISO's grid covers about 80% of the state's electricity use; Los Angeles, Sacramento, the Imperial Valley and a few other areas run their own grids.</p>
+  <p>Terrain: Terrain Tiles on AWS Open Data (elevation from USGS 3DEP, NASA SRTM and others), heights exaggerated 6.5 times so the mountains read on a tabletop; the Bay Area has its own finer map, lit from the zoom 12 tiles. The state outline is the U.S. Census Bureau's cartographic boundary (via the us-atlas package). San Francisco Bay, the Delta, Lake Tahoe and the Salton Sea are traced from the same elevation tiles at zoom 11 and 12; the Delta's maze of channels is simplified. The model stops at the shoreline, so there's no ocean, and the coast is brought down to sea level at the edge. Built-up areas, cropland and tree cover come from ESA WorldCover 2021 (10 m land cover, CC BY 4.0) as published by Overture Maps; the land colors drawn from them, and the night lights, are an illustration. Major roads: © OpenStreetMap contributors (ODbL), from Overture Maps' transportation data, simplified: freeways statewide, other main highways as you zoom in, main roads around the Bay. The small squares where power lines end or meet are mostly substations; the data marks line ends, not substations themselves. Zoomed out, plants within about 15 km of each other that burn the same fuel share one dot, and the smallest are hidden; zoom in to see each plant.</p>
+  <p>The Delta close-up: wind turbines, power lines and towers, substations, power plant sites, the battery yard, solar panels, tanks, buildings, roads, water and land use are from OpenStreetMap (© OpenStreetMap contributors, ODbL) as published by Overture Maps (release 2026-11-18), and the ground from Terrain Tiles on AWS at zoom 13. Its ground is painted from that data in a simplified, illustrative style, with heights exaggerated 2 times up close. The models are built to their real positions and footprints; turbines, towers, plant buildings and stacks are drawn about 2.5 to 3 times taller than life so they read on a tabletop, and the conductors' sag is exaggerated too. Plant equipment layouts are illustrative, sized from each plant's site and public unit count, not surveyed. The turbines face the prevailing west-southwest wind.</p>
+  <h3>Notes</h3>
+  <p id="notes"></p>
+  <p>Each plant's ring is sized by its capacity and fills with what its fuel is making statewide at that moment, as a share of that fuel's peak for the day: full at the peak, an empty ring when idle (batteries fill only while they give power back). Output for each plant isn't public at five-minute detail, so every plant of one fuel fills alike.</p>
+  <p>In the Delta close-up, every turbine turns at a speed set by the state's total wind output at that moment, every gas plant's plume grows with the state's total gas output (the peaker at Marsh Landing only near the day's gas peak), and the battery yard's lights follow the state's total battery charging and discharging; output for each plant isn't public at five-minute detail. In the Flow view, the close-up's conductors take the color of the nearest line in the simple flow model below.</p>
+  <p>The moving dots share out the statewide mix over the real lines, from each plant to the nearest big city, and the Flow view's line colors come from a simple shortest-route model. They show the mix, not measured flows on any line.</p>
+  <p>A concept demo. Independent project, not affiliated with any utility or grid operator.</p>
+  <p>Created by Justin Terranova · Concept</p>
+</aside>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

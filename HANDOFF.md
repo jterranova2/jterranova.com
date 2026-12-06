@@ -2,6 +2,15 @@
 
 Current state, newest first. Update this after every meaningful change.
 
+## Dec 6, 2026: demos gallery, grid concept, battery dashboard
+
+- Justin (voice, Dec 5 evening): show the grid map as an idea, it doesn't need to be fully fleshed out; add a landing page showing all the demos at once; then "a clean corporate gallery page, not live miniature style".
+- `/demos/`: plain gallery (white cards, real screenshot, tag, one line, "Open demo") for Field jobs map, California grid (concept) and Battery fleet health. Unlisted: noindex, not linked from the public front page; in the private menu as "Demos page".
+- `/grid/`: copy of the grid miniature build `d` (shared drive `grid-miniature-v2/d/`), changed only in `index.html`: title and credit say "Concept", no links out, noindex and no-referrer added, About ends "A concept demo. Independent project, not affiliated with any utility or grid operator." Takes `#t=12:30&play=0` for a midday still.
+- `/battery-health/`: copy of the Battery Fleet Health page (shared drive `battery-health-dashboard/page/`), noindex added, footer now "Created by Justin Terranova". Still loads Manrope from Google Fonts.
+- Thumbnails: `demos/img/*.jpg`, 1200x750, from desktop shots at 1440x900. Reshoot if a demo changes a lot.
+- Not done: the Wild Horse wind farm (shared drive `wind-farm-miniature/`) could be a fourth card; its saved snapshot shows a calm 0 MW moment, so it was left out.
+
 ## Dec 5, 2026: blank front page, private menu
 
 Justin's ask (Dec 5): the homepage should be "basically blank to everyone except for me", professional, with a menu only he can see.

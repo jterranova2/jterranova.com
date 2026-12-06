@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Demos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0d'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%233a4549' stroke-width='2'/%3E%3Ccircle cx='44' cy='20' r='4' fill='%238ff5cf'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#0f172a;--body:#334155;--mute:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--accent:#0f5c7a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:28px}
+header{padding-block:72px 40px}
+.eyebrow{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;max-width:20ch;font-size:clamp(30px,4.2vw,44px);line-height:1.12;letter-spacing:-.02em;color:var(--ink);font-weight:700}
+.lede{margin:16px 0 0;max-width:60ch;font-size:18px;color:var(--body)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:8px 64px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{border-color:#cbd5e1;box-shadow:0 12px 32px #0f172a14,0 2px 6px #0f172a0d;transform:translateY(-2px);outline:none}
+.shot{aspect-ratio:16/10;background:#e2e8f0;border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .shot img{transform:scale(1.02)}
+.txt{display:flex;flex-direction:column;flex:1;padding:22px 22px 20px}
+.tag{margin:0 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+h2{margin:0;font-size:20px;line-height:1.3;color:var(--ink);font-weight:650;letter-spacing:-.01em}
+.desc{margin:8px 0 18px;font-size:15px;color:var(--body)}
+.meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.pill{font-size:12.5px;color:var(--mute);background:#f1f5f9;border-radius:999px;padding:3px 10px}
+.rule{height:1px;background:var(--line);margin-bottom:22px}
+.go{font-weight:600;color:var(--accent);white-space:nowrap}
+footer{padding-block:0 40px;font-size:14px;color:var(--mute)}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wrap{padding-inline:20px}header{padding-block:48px 28px}.lede{font-size:16.5px}.grid{grid-template-columns:1fr;gap:20px}}
+@media (prefers-reduced-motion:reduce){.card,.shot img{transition:none}.card:hover{transform:none}.card:hover .shot img{transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Prototype demos</p>
+  <h1>Maps and dashboards on sample and public data</h1>
+  <p class="lede">Independent prototypes that run in the browser: a field crew schedule, the California grid, and battery cell health.</p>
+</header>
+<main class="wrap grid">
+  <a class="card" href="/field-jobs/">
+    <div class="shot"><img src="img/field-jobs.jpg" width="1200" height="750" alt="Field jobs map: numbered job pins over a 3D model of San Francisco, with a crew schedule panel"></div>
+    <div class="txt">
+      <p class="tag">Construction · Field crews</p>
+      <h2>Field jobs map</h2>
+      <p class="desc">A week of street work for six crews on a 3D model of San Francisco: where each job is, its status, and what each crew has next.</p>
+      <div class="meta"><span class="pill">Sample data</span><span class="go">Open demo →</span></div>
+    </div>
+  </a>
+  <a class="card" href="/grid/">
+    <div class="shot"><img src="img/grid.jpg" width="1200" height="750" alt="California grid concept: a 3D close-up of power plants, transmission lines and a solar farm in the Delta"></div>
+    <div class="txt">
+      <p class="tag">Utility grid · Concept</p>
+      <h2>California grid</h2>
+      <p class="desc">Real days of the state's grid replayed five minutes at a time on a 3D model, from a Delta power hub up to the whole state.</p>
+      <div class="meta"><span class="pill">Public data</span><span class="go">Open demo →</span></div>
+    </div>
+  </a>
+  <a class="card" href="/battery-health/">
+    <div class="shot"><img src="img/battery-health.jpg" width="1200" height="750" alt="Battery fleet health dashboard: racks of cells colored by health, with end-of-life counts"></div>
+    <div class="txt">
+      <p class="tag">Energy storage · Asset health</p>
+      <h2>Battery fleet health</h2>
+      <p class="desc">Health, heat and remaining life for 81 lithium-ion cells, flagging the ones that need replacing before they fail.</p>
+      <div class="meta"><span class="pill">Public test data</span><span class="go">Open demo →</span></div>
+    </div>
+  </a>
+</main>
+<footer class="wrap"><div class="rule"></div>Created by Justin Terranova. Independent prototypes built on sample or public data.</footer>
+</body>
+</html>

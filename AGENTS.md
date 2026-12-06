@@ -16,6 +16,9 @@ Static site on GitHub Pages, branch `main`, custom domain `jterranova.com` (`CNA
 | `/diary/jt_diary.sql` | Database setup for the Diary (table `jt_diary`, no data in it) |
 | `/diary/jt_diary_readers.sql` | Diary reader list (tables `jt_diary_readers`, `jt_diary_shares`, read policies; no data in it). Apply after `jt_diary.sql` |
 | `/field-jobs/` | Sample field-jobs map on a 3D model of San Francisco. Made-up data, noindex, direct link only; listed only in Justin's private menu (Justin's call, Dec 5) |
+| `/grid/` | California grid concept: 3D replay of public grid data, labeled "Concept", noindex, direct link only. Built from the grid miniature (shared drive `grid-miniature-v2/d/`); copy, don't edit there |
+| `/battery-health/` | Battery fleet health dashboard on public cell-test data (CC BY 4.0, credited in its footer), noindex, direct link only |
+| `/demos/` | Clean gallery of the demos above (screenshots in `demos/img/`), noindex, direct link only; listed in Justin's private menu. New demos get a card here only if they use sample or public data and pass a fresh risk review |
 | (removed) | `/sf-demo/` was taken off the public site on Dec 4 |
 
 ## The triage rule (the most important one)
