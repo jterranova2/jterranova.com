@@ -2,6 +2,12 @@
 
 Current state, newest first. Update this after every meaningful change.
 
+## Dec 6, 2026: git history rewritten (Justin's yes)
+
+- One old line in HANDOFF.md (an inventory of private lists) was replaced in every past commit with `git filter-repo --replace-text`, then force-pushed: main went from 140ec26 to f4bdbe7. Site files are byte-identical (same tree). Nothing else in history changed.
+- Any other clone of this repo still holds the old history. Don't pull, merge or push from it: save local work, then re-clone or run `git fetch origin && git reset --hard origin/main`, so the old commits don't come back.
+- GitHub can still open the old commits by their exact id until GitHub Support purges cached views; that request is Justin's to make from his account.
+
 ## Dec 6, 2026: demos gallery, grid concept, battery dashboard
 
 - Justin (voice, Dec 5 evening): show the grid map as an idea, it doesn't need to be fully fleshed out; add a landing page showing all the demos at once; then "a clean corporate gallery page, not live miniature style".
