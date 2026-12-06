@@ -8,6 +8,11 @@ Current state, newest first. Update this after every meaningful change.
 - Any other clone of this repo still holds the old history. Don't pull, merge or push from it: save local work, then re-clone or run `git fetch origin && git reset --hard origin/main`, so the old commits don't come back.
 - GitHub can still open the old commits by their exact id until GitHub Support purges cached views; that request is Justin's to make from his account.
 
+## Dec 6, 2026: Windows-safe rename, demos shared with justinterranova.com
+- `grid/aux.webp` renamed to `grid/aux-map.webp` (d9764ea; the one reference in `grid/app.js` updated) because `aux` is a reserved file name on Windows and broke checkout. Local clone at `C:\Users\jterr\Projects\jterranova-com` is clean.
+- The demos (Field jobs map, California grid concept, Battery fleet health) stay in `/demos/`, unlisted. Public or sample data only, never PG&E internal data.
+- Justin (Dec 6, voice) also wants the same demos available on justinterranova.com. Keep one source here; copy or sync into justinterranova-com, unlisted, until he picks where to show them. Nothing new goes public there without his own yes.
+
 ## Dec 6, 2026: demos gallery, grid concept, battery dashboard
 
 - Justin (voice, Dec 5 evening): show the grid map as an idea, it doesn't need to be fully fleshed out; add a landing page showing all the demos at once; then "a clean corporate gallery page, not live miniature style".
