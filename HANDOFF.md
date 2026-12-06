@@ -10,7 +10,7 @@ Current state, newest first. Update this after every meaningful change.
 
 ## Dec 6, 2026: Windows-safe rename, demos shared with justinterranova.com
 - `grid/aux.webp` renamed to `grid/aux-map.webp` (d9764ea; the one reference in `grid/app.js` updated) because `aux` is a reserved file name on Windows and broke checkout. Local clone at `C:\Users\jterr\Projects\jterranova-com` is clean.
-- The demos (Field jobs map, California grid concept, Battery fleet health) stay in `/demos/`, unlisted. Public or sample data only, never PG&E internal data.
+- The demos (Field jobs map, California grid concept, Battery fleet health) stay in `/demos/`, unlisted. Public or sample data only, never internal utility data.
 - Justin (Dec 6, voice) also wants the same demos available on justinterranova.com. Keep one source here; copy or sync into justinterranova-com, unlisted, until he picks where to show them. Nothing new goes public there without his own yes.
 
 ## Dec 6, 2026: demos gallery, grid concept, battery dashboard
