@@ -115,3 +115,13 @@ form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .top .tnav { width: 100%; justify-content: space-between; gap: 6px; font-size: 12px; }
   .top .tnav a, .top .tnav .linkish { white-space: nowrap; }
 }
+.comm-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; }
+.comm-toolbar label { display:flex; align-items:center; gap:10px; margin:0; }
+.comm-toolbar label select { width:auto; }
+.comm-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px; }
+.comm-card h2,.comm-form h2 { font-size:1.125rem; margin:0 0 8px; }
+.comm-body { margin:8px 0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; }
+.comm-card summary { cursor:pointer; }
+.comm-form { margin-bottom:20px; }
+.comm-form label { display:block; margin:0 0 12px; }
+.comm-form label :is(input,select,textarea) { display:block; width:100%; margin-top:5px; }

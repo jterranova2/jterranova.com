@@ -43,12 +43,13 @@
   }
 
   // ---------- sign-in gate ----------
-  function showGate(html) { view.hidden = true; menu.hidden = true; gate.hidden = false; gate.innerHTML = html; }
+  function showGate(html) { view.hidden = true; view.replaceChildren(); menu.hidden = true; gate.hidden = false; gate.innerHTML = html; }
   function signInScreen(msg) {
     showGate('<h1>Command center</h1><p>Your private feed, lists and builds. Sign in with the Google account you use for Soulflake.</p>' +
       '<button type="button" class="btn primary" id="google">Sign in with Google</button>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : ''));
     $('#google').addEventListener('click', function () {
       this.disabled = true; this.textContent = 'Opening Google…';
+      if (location.hash === '#communications') { try { localStorage.setItem('jt-return', '/triage/#communications'); } catch (e) {} }
       sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + HOME } }).then(function (r) {
         if (r.error) signInScreen(r.error.message);
       });
@@ -74,6 +75,7 @@
       // admin or not. The Diary itself decides what this account may see.
       var back = null;
       try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
+      if (back === '/triage/#communications' && location.hash !== '#communications') { location.replace(back); return; }
       if (back && /^\/(diary\/(#[a-z0-9-]*)?)?$/.test(back)) { location.replace(back); return; }
       return sb.rpc('am_i_admin').then(function (a) {
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
@@ -93,7 +95,7 @@
     if (!state.admin) return;
     closeFrame();
     var h = (location.hash || '').slice(1).split('/'), tab = h[0] || 'feed';
-    var on = { feed: 'feed', lists: 'lists', doc: 'lists', new: 'new' }[tab] || 'projects';
+    var on = { feed: 'feed', lists: 'lists', doc: 'lists', communications: 'communications', new: 'new' }[tab] || 'projects';
     menu.querySelectorAll('a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === on); });
     if (tab === 'new') return editor(null);
     if (tab === 'edit' && h[1]) return editor(decodeURIComponent(h[1]));
@@ -278,5 +280,6 @@
   }
 
   window.JT = { sb: sb, esc: esc, safeLink: safeLink, when: when, $: $, view: view, routes: routes };
-  start();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();

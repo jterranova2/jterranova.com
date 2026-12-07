@@ -1,5 +1,9 @@
 # HANDOFF: jterranova.com
 
+## Dec 7, 2026: private Communications workspace
+
+The signed-in Command Center and personal homepage menu now include Communications at /triage/#communications. It filters planned, drafted, and sent/published records and lets the admin add, edit, copy, and link to a reference. It never sends anything. The shell uses the existing admin-only jt_docs table and Communications section (plan, doc, decision map to the three statuses). No contact details, drafts, or actual outreach records in Git. Career owns the outreach strategy; this site owns the private record and interface. The signed-out homepage graphic is unchanged.
+
 Current state, newest first. Update this after every meaningful change.
 
 ## Dec 6, 2026: git history rewritten (Justin's yes)
