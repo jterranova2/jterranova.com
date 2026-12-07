@@ -75,7 +75,7 @@
       // admin or not. The Diary itself decides what this account may see.
       var back = null;
       try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
-      if (back === '/triage/#communications' && location.hash !== '#communications') { location.replace(back); return; }
+      if (back === '/triage/#communications') history.replaceState(null, '', back);
       if (back && /^\/(diary\/(#[a-z0-9-]*)?)?$/.test(back)) { location.replace(back); return; }
       return sb.rpc('am_i_admin').then(function (a) {
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
