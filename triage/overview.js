@@ -8,6 +8,31 @@
       (detail ? '<span>' + esc(detail) + '</span>' : '') + '</span><span aria-hidden="true">›</span></a>';
   }
 
+  function openPriorities(items) {
+    var sources = [
+      { prefix: 'project:', table: 'jt_projects', fields: 'slug,status,decision', isOpen: function (row) {
+        return /^(building|review)$/.test(row.status) && !/^(park|drop)$/.test(row.decision);
+      } },
+      { prefix: 'signal:', table: 'jt_signals', fields: 'slug,resolved_at', isOpen: function (row) {
+        return row.resolved_at == null;
+      } }
+    ];
+    return Promise.all(sources.map(function (source) {
+      var slugs = items.filter(function (item) { return (item.source || '').startsWith(source.prefix); })
+        .map(function (item) { return item.source.slice(source.prefix.length); });
+      if (!slugs.length) return [];
+      return sb.from(source.table).select(source.fields).in('slug', slugs).then(function (result) {
+        if (result.error) throw result.error;
+        return (result.data || []).filter(source.isOpen).map(function (row) { return source.prefix + row.slug; });
+      });
+    })).then(function (groups) {
+      var active = new Set(groups.flat());
+      return items.filter(function (item) {
+        return !/^(project|signal):/.test(item.source || '') || active.has(item.source);
+      });
+    });
+  }
+
   JT.routes.overview = function () {
     JT.view.innerHTML = '<div class="overview overview-compact"><div class="head"><h1>Command center</h1></div>' +
       '<section class="overview-panel" aria-labelledby="launch-heading"><h2 id="launch-heading">Launch priorities</h2>' +
@@ -16,18 +41,20 @@
     var root = JT.view.firstElementChild;
     var priorities = root.querySelector('[data-priorities]');
     var prompts = root.querySelector('[data-ready-prompts]');
-    sb.from('jt_docs').select('slug,title,kind,summary').eq('section', 'Launch priorities')
+    sb.from('jt_docs').select('slug,title,kind,summary,source').eq('section', 'Launch priorities')
       .in('kind', ['plan', 'decision']).order('sort').then(function (result) {
+        if (result.error) throw result.error;
+        return openPriorities(result.data || []);
+      }).then(function (items) {
         if (!root.isConnected) return;
-        if (result.error) {
-          priorities.textContent = 'Could not load launch priorities.';
-          return;
-        }
-        priorities.innerHTML = (result.data || []).map(function (item) {
+        priorities.innerHTML = items.map(function (item) {
           return '<article class="launch-item"><p class="launch-label">' +
             (item.kind === 'decision' ? 'Decision needed' : 'Verification') + '</p>' +
-            row('#doc/' + encodeURIComponent(item.slug), item.title, item.summary) + '</article>';
+            row('#doc/' + encodeURIComponent(item.slug), item.title, item.summary) + (item.source && item.source.startsWith('project:') ?
+              '<a href="#edit/' + encodeURIComponent(item.source.slice(8)) + '">Project record</a>' : '') + '</article>';
         }).join('') || '<p class="muted">No open launch priorities.</p>';
+      }).catch(function () {
+        if (root.isConnected) priorities.textContent = 'Could not verify launch priorities.';
       });
     sb.from('jt_docs').select('slug', { count: 'exact', head: true }).eq('section', 'Service dispatch')
       .in('kind', ['plan', 'doc']).then(function (result) {
