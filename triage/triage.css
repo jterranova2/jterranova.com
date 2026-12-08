@@ -125,3 +125,37 @@ form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .comm-form { margin-bottom:20px; }
 .comm-form label { display:block; margin:0 0 12px; }
 .comm-form label :is(input,select,textarea) { display:block; width:100%; margin-top:5px; }
+
+/* Owner overview */
+.tnav-more { position: relative; }
+.tnav-more summary { cursor: pointer; }
+.tnav-more-pop { position: absolute; right: 0; top: calc(100% + 10px); z-index: 5; min-width: 130px; display: grid; gap: 2px; padding: 6px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel); }
+.tnav-more-pop a, .tnav-more-pop button { display: block; text-align: left; padding: 9px; }
+.overview { padding-bottom: 45px; }
+.overview-head label { display: grid; gap: 6px; font: 500 12px var(--mono); color: var(--ink-2); }
+.overview-head select { min-width: 128px; padding: 8px 10px; color: var(--ink); background: var(--panel); border: 1px solid var(--line-2); border-radius: 8px; font: inherit; }
+.overview-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.overview-panel, .overview-column { min-width: 0; display: grid; align-content: start; gap: 8px; padding: 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+.overview-panel h2, .overview-column h2 { font: 600 15px/1.3 var(--sans); }
+.overview-column h2 { display: flex; justify-content: space-between; gap: 8px; color: var(--mint); }
+.overview-column h2 span, .overview-meta { font: 500 11px/1.4 var(--mono); color: var(--muted); }
+.overview-team { display: grid; gap: 5px; }
+.overview-team details + details { margin-inline-start: 10px; }
+.overview-team summary, .overview-card summary { cursor: pointer; overflow-wrap: anywhere; }
+.overview-team p, .overview-detail, .overview-column > p, #overview-recommendations > p { font: 400 13px/1.5 var(--sans); color: var(--ink-2); }
+.overview-team p { margin: 4px 0 2px 16px; }
+.overview-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 10px; }
+#overview-recommendations { display: grid; gap: 6px; }
+.overview-card { padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--rule); border-radius: 8px; }
+.overview-card summary { font: 500 14px/1.3 var(--sans); }
+.overview-meta { display: block; margin: 4px 0 0 16px; }
+.overview-detail { display: grid; gap: 5px; padding: 8px 0 2px; overflow-wrap: anywhere; }
+.overview a { color: var(--mint); }
+.overview-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; }
+@media (max-width: 900px) { .overview-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .top .bar { min-height: 62px; height: auto; flex-wrap: wrap; gap: 10px; padding-block: 12px; }
+  .tnav { flex-wrap: wrap; }
+  .tnav-more-pop { right: auto; left: 0; }
+  .overview-top, .overview-board { grid-template-columns: minmax(0, 1fr); }
+}

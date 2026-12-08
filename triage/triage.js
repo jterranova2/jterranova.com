@@ -89,13 +89,13 @@
   sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT' && state.admin) { state.admin = false; signInScreen(); } });
 
   // ---------- routing ----------
-  // #feed (default) and #lists, #doc/<slug> come from feed.js; #projects, #new, #edit/<slug>, #open/<slug> are here.
+  // #overview (default) comes from overview.js. #feed, #lists and #doc/<slug> come from feed.js. #projects, #new, #edit/<slug>, #open/<slug> are here.
   var routes = Object.create(null);
   function route() {
     if (!state.admin) return;
     closeFrame();
-    var h = (location.hash || '').slice(1).split('/'), tab = h[0] || 'feed';
-    var on = { feed: 'feed', lists: 'lists', doc: 'lists', communications: 'communications', new: 'new' }[tab] || 'projects';
+    var h = (location.hash || '').slice(1).split('/'), tab = h[0] || 'overview';
+    var on = { overview: 'overview', feed: 'feed', lists: 'lists', doc: 'lists', communications: 'communications', new: 'new' }[tab] || 'projects';
     menu.querySelectorAll('a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === on); });
     if (tab === 'new') return editor(null);
     if (tab === 'edit' && h[1]) return editor(decodeURIComponent(h[1]));
@@ -105,6 +105,10 @@
     return list();
   }
   addEventListener('hashchange', route);
+  menu.addEventListener('click', function (event) {
+    var group = event.target.closest('.tnav-more');
+    if (group && event.target.closest('a')) group.open = false;
+  });
 
   // ---------- list ----------
   function load() {
