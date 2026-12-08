@@ -150,7 +150,8 @@ form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .overview a { color: var(--mint); }
 
 /* Compact owner dashboard */
-.top .bar { height: 60px; min-height: 60px; flex-wrap: nowrap; justify-content: space-between; padding-block: 0; }
+.top .bar { height: 60px; min-height: 60px; flex-wrap: nowrap; justify-content: space-between; padding-block: 0; padding-inline: clamp(18px, 5vw, 56px); }
+.top .bar .tnav { width: auto; margin-inline-start: auto; }
 .top .tnav-more-pop { right: 0; left: auto; min-width: 168px; }
 .tnav-more > summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 11px; }
 .tnav-more > summary::-webkit-details-marker { display: none; }
