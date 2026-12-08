@@ -158,9 +158,10 @@
       '<div id="overview-recommendations"><p class="muted">Loading records.</p></div></section>' +
       '<p class="overview-feedback" id="overview-feedback" role="status" tabindex="-1"></p>' +
       '<section id="overview-board" class="overview-board" aria-label="Task board" aria-busy="true"></section>' +
-      team() + '</div>';
+      team() + JT.promptQueue.markup() + '</div>';
     var root = JT.view.firstElementChild;
     bindAvailability(root);
+    JT.promptQueue.bind(root.querySelector('#prompt-queue'));
     var select = root.querySelector('#overview-mode');
     var hint = root.querySelector('#overview-mode-hint');
     var suggestions = root.querySelector('#overview-recommendations');
