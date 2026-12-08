@@ -49,7 +49,9 @@
       '<button type="button" class="btn primary" id="google">Sign in with Google</button>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : ''));
     $('#google').addEventListener('click', function () {
       this.disabled = true; this.textContent = 'Opening Google…';
-      if (location.hash === '#communications') { try { localStorage.setItem('jt-return', '/triage/#communications'); } catch (e) {} }
+      if (/^#(?:overview|communications|projects|feed|lists|new|doc\/[a-z0-9-]+)$/.test(location.hash)) {
+        try { localStorage.setItem('jt-return', HOME + location.hash); } catch (e) {}
+      }
       sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + HOME } }).then(function (r) {
         if (r.error) signInScreen(r.error.message);
       });
@@ -75,7 +77,7 @@
       // admin or not. The Diary itself decides what this account may see.
       var back = null;
       try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
-      if (back === '/triage/#communications') history.replaceState(null, '', back);
+      if (back && /^\/triage\/#(?:overview|communications|projects|feed|lists|new|doc\/[a-z0-9-]+)$/.test(back)) history.replaceState(null, '', back);
       if (back && /^\/(diary\/(#[a-z0-9-]*)?)?$/.test(back)) { location.replace(back); return; }
       return sb.rpc('am_i_admin').then(function (a) {
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
@@ -171,10 +173,21 @@
     if (!row) return;
     var next = row.decision === d ? null : d;
     b.disabled = true;
-    sb.from('jt_projects').update({ decision: next }).eq('slug', slug).select().maybeSingle().then(function (r) {
-      if (r.error || !r.data) { b.disabled = false; alertLine(b, r.error ? r.error.message : 'Not saved.'); return; }
-      state.rows = state.rows.map(function (x) { return x.slug === slug ? r.data : x; });
-      draw();
+    saveDecision(row, next).then(function (updated) {
+      state.rows = state.rows.map(function (x) { return x.slug === slug ? updated : x; });
+      if (b.isConnected) draw();
+    }).catch(function (error) {
+      if (b.isConnected) { b.disabled = false; alertLine(b, error.message); }
+    });
+  }
+  function saveDecision(row, next) {
+    if (!state.admin) return Promise.reject(new Error('Sign in to record a decision.'));
+    var query = sb.from('jt_projects').update({ decision: next }).eq('slug', row.slug).eq('status', row.status);
+    query = row.decision == null ? query.is('decision', null) : query.eq('decision', row.decision);
+    return query.select().maybeSingle().then(function (result) {
+      if (result.error) throw result.error;
+      if (!result.data) throw new Error('This project changed. Refresh and try again.');
+      return result.data;
     });
   }
   function alertLine(el, msg) {
@@ -283,7 +296,7 @@
       .catch(function (e) { f.querySelector('button[type=submit]').disabled = false; showErr(e.message); });
   }
 
-  window.JT = { sb: sb, esc: esc, safeLink: safeLink, when: when, $: $, view: view, routes: routes };
+  window.JT = { sb: sb, esc: esc, safeLink: safeLink, when: when, $: $, view: view, routes: routes, saveDecision: saveDecision };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
