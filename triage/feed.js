@@ -39,20 +39,16 @@
     Promise.all([
       settle(sb.from('jt_signals').select('*').is('resolved_at', null).order('created_at', { ascending: false })),
       settle(sb.from('jt_docs').select('slug,title,section,kind,summary,link,link_label,pinned,sort,created_at,updated_at').order('sort')),
-      settle(sb.from('jt_projects').select('slug,title,next_step,status,updated_at').eq('status', 'review')),
       settle(sb.rpc('lm_control', { p_days: 7 })),
       settle(sb.rpc('jt_pulse')),
       Promise.all(SITES.map(function (s) { return ping(s[1]); }))
-    ]).then(function (r) { drawFeed(r[0], r[1], r[2], r[3], r[4], r[5]); });
+    ]).then(function (r) { drawFeed(r[0], r[1], r[2], r[3], r[4]); });
   }
-  function drawFeed(sig, docs, rev, lm, pulse, pings) {
+  function drawFeed(sig, docs, lm, pulse, pings) {
     var items = [], now = new Date().toISOString();
     (sig.data || []).forEach(function (s) {
       items.push({ level: s.level, title: s.title, detail: [s.detail, s.due_on ? 'Due ' + day(s.due_on) : ''].filter(Boolean).join(' · '),
         link: s.link, label: s.link_label, at: s.created_at, id: s.id });
-    });
-    (rev.data || []).forEach(function (p) {
-      items.push({ level: 'ready', title: 'Ready for you: ' + p.title, detail: p.next_step || 'Waiting on your call in Projects.', link: '#projects', label: 'Open Projects', at: p.updated_at });
     });
     pings.forEach(function (p, i) {
       if (!p.ok) items.push({ level: 'alert', title: SITES[i][0] + ' didn’t answer', detail: 'Checked from your browser just now. Open it to see if it’s down for you too.', link: SITES[i][1], label: 'Open site', at: now });
@@ -76,7 +72,7 @@
       if (pulse.data.accounts_1d > 0) items.push({ level: 'info', title: pulse.data.accounts_1d + ' new account' + (pulse.data.accounts_1d > 1 ? 's' : '') + ' today', detail: 'Soulflake project, ' + pulse.data.accounts_7d + ' this week.', at: now });
     }
     numbers.push(['Sites answering', pings.filter(function (p) { return p.ok; }).length + '/' + pings.length]);
-    var D = docs.data || [], fresh = D.filter(function (x) { return Date.now() - new Date(x.updated_at) < 2 * 864e5 && !x.pinned; });
+    var D = docs.data || [], fresh = D.filter(function (x) { return Date.now() - new Date(x.updated_at) < 2 * 864e5 && !x.pinned && x.section !== 'Launch priorities' && x.section !== 'Service dispatch'; });
     if (fresh.length > 3) items.push({ level: 'info', title: fresh.length + ' lists and plans added', detail: fresh.slice(0, 4).map(function (x) { return x.title.split(':')[0]; }).join(', ') + ' and more.', link: '#lists', label: 'Open Lists', at: fresh[0].updated_at });
     else fresh.forEach(function (x) { items.push({ level: 'info', title: 'New: ' + x.title, detail: x.summary, link: '#doc/' + x.slug, label: 'Read', at: x.updated_at }); });
     items.sort(function (a, b) { return LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || String(b.at).localeCompare(String(a.at)); });
@@ -86,7 +82,7 @@
       return '<a class="pin" href="#doc/' + esc(x.slug) + '"><span class="eyebrow">Pinned · ' + esc(x.section) + '</span><b>' + esc(x.title) + '</b><span>' + esc(x.summary || '') + '</span></a>';
     }).join('');
     html += items.length ? items.map(sigCard).join('') : '<p class="empty">Nothing needs you. All quiet.</p>';
-    var errs = [sig, docs, rev].filter(function (r) { return r.error; });
+    var errs = [sig, docs].filter(function (r) { return r.error; });
     if (errs.length) html += '<p class="err">Some signals didn’t load: ' + esc(errs[0].error.message) + '</p>';
     $('#feed').innerHTML = html;
     $('#feed').querySelectorAll('[data-done]').forEach(function (b) { b.addEventListener('click', resolve); });
