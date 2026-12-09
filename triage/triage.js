@@ -49,7 +49,7 @@
       '<button type="button" class="btn primary" id="google">Sign in with Google</button>' + (msg ? '<p class="err">' + esc(msg) + '</p>' : ''));
     $('#google').addEventListener('click', function () {
       this.disabled = true; this.textContent = 'Opening Google…';
-      if (/^#(?:overview|communications|projects|library|history|prompts|feed|lists|new|doc\/[a-z0-9-]+)$/.test(location.hash)) {
+      if (/^#(?:overview|communications|projects|notes|library|history|prompts|feed|lists|new|doc\/[a-z0-9-]+)$/.test(location.hash)) {
         try { localStorage.setItem('jt-return', HOME + location.hash); } catch (e) {}
       }
       sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + HOME } }).then(function (r) {
@@ -77,7 +77,7 @@
       // admin or not. The Diary itself decides what this account may see.
       var back = null;
       try { back = localStorage.getItem('jt-return'); localStorage.removeItem('jt-return'); } catch (e) {}
-      if (back && /^\/triage\/#(?:overview|communications|projects|library|history|prompts|feed|lists|new|doc\/[a-z0-9-]+)$/.test(back)) history.replaceState(null, '', back);
+      if (back && /^\/triage\/#(?:overview|communications|projects|notes|library|history|prompts|feed|lists|new|doc\/[a-z0-9-]+)$/.test(back)) history.replaceState(null, '', back);
       if (back && /^\/(diary\/(#[a-z0-9-]*)?)?$/.test(back)) { location.replace(back); return; }
       return sb.rpc('am_i_admin').then(function (a) {
         if (a.error) return signInScreen('Couldn’t check the admin list: ' + a.error.message);
@@ -97,7 +97,7 @@
     if (!state.admin) return;
     closeFrame();
     var h = (location.hash || '').slice(1).split('/'), tab = h[0] || 'overview';
-    var on = { overview: 'overview', library: 'library', prompts: 'library', history: 'library', feed: 'library', lists: 'library', doc: 'library', communications: 'communications', new: 'new' }[tab] || 'projects';
+    var on = { overview: 'overview', notes: 'notes', library: 'library', prompts: 'library', history: 'library', feed: 'library', lists: 'library', doc: 'library', communications: 'communications', new: 'new' }[tab] || 'projects';
     menu.querySelectorAll('a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === on); });
     if (tab === 'new') return editor(null);
     if (tab === 'edit' && h[1]) return editor(decodeURIComponent(h[1]));

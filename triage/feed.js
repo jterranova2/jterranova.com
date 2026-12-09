@@ -148,13 +148,32 @@
     }).catch(function (e) { msg.textContent = 'Not loaded: ' + e.message; msg.className = 'err'; });
   }
 
+  // ---------- notes ----------
+  function notes() {
+    JT.view.innerHTML = '<div class="head"><div><h1>Notes</h1></div></div>' +
+      '<div class="cards" id="notes-list" aria-live="polite"><p class="muted">Loading.</p></div>';
+    var list = $('#notes-list');
+    sb.from('jt_docs').select('slug,title,kind,summary,link,link_label,pinned,updated_at')
+      .eq('section', 'Notes').order('sort').order('updated_at', { ascending: false }).then(function (r) {
+        if (r.error) { list.innerHTML = '<p class="err">Couldn’t load notes: ' + esc(r.error.message) + '</p>'; return; }
+        list.innerHTML = (r.data || []).map(docCard).join('') || '<p class="empty">No notes yet.</p>';
+      });
+  }
+
   // ---------- one doc ----------
   function doc(slug) {
     JT.view.innerHTML = '<p class="muted">Loading…</p>';
+    var loading = JT.view.firstElementChild;
     sb.from('jt_docs').select('*').eq('slug', slug).maybeSingle().then(function (r) {
+      if (!loading.isConnected) return;
       if (r.error || !r.data) { JT.view.innerHTML = '<p class="err">' + esc(r.error ? r.error.message : 'No such list.') + '</p><p><a href="#lists" class="muted">← Lists</a></p>'; return; }
-      var x = r.data;
-      JT.view.innerHTML = '<div class="head"><div><p class="eyebrow"><a href="#lists">← Lists</a> · ' + esc(x.section) + '</p><h1>' + esc(x.title) + '</h1>' +
+      var x = r.data, isNote = x.section === 'Notes';
+      var back = isNote ? '<a href="#notes">← Notes</a>' : '<a href="#lists">← Lists</a> · ' + esc(x.section);
+      if (isNote) {
+        $('[data-tab="library"]').classList.remove('on');
+        $('[data-tab="notes"]').classList.add('on');
+      }
+      JT.view.innerHTML = '<div class="head"><div><p class="eyebrow">' + back + '</p><h1>' + esc(x.title) + '</h1>' +
         (x.summary ? '<p>' + esc(x.summary) + '</p>' : '') + '<p class="meta">' + esc([x.source, 'Updated ' + JT.when(x.updated_at)].filter(Boolean).join(' · ')) + '</p>' +
         '<div class="actions">' + linkBtn(x.link, x.link_label, 'primary') + '</div></div></div>' +
         (x.body ? '<article class="md">' + md(x.body) + '</article>' : '');
@@ -205,5 +224,5 @@
     return out.join('');
   }
 
-  JT.routes.feed = feed; JT.routes.lists = lists; JT.routes.doc = doc;
+  JT.routes.notes = notes; JT.routes.feed = feed; JT.routes.lists = lists; JT.routes.doc = doc;
 })();
