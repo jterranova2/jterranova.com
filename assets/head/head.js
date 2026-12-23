@@ -2,7 +2,7 @@
 // The head on the homepage. It looks at the pointer and says something now and then.
 // To go back to the ring graphic, remove this script and three from index.html. '*' marks the ones that turn the eyes into spirals.
 const LINES=["You came back.","*Don't look at the spiral. Fine. Look at the spiral.","I've been told I have his nose.","This page has no buttons. You're welcome.","*You are getting slightly sleepy.","He's not here. I am.","I used to be a circle.","Closer. Not that close.","Do I look like a homepage to you?","I'm all one line. Don't pull it.","*When I count to three, you'll forget why you came here. Three.","I can see your cursor. It's fine. It's a nice cursor."];
-const POKE=["Ow.","That's my face.","People don't usually do that."],IDLE=["Hello?","*Did I do it? Are you hypnotized?","Blink if you can hear me."],FAST=["Slow down. I only have the one neck."];
+const POKE=["Ow.","That's my face.","People don't usually do that."],IDLE=["Hello?","*Did I do it? Are you hypnotized?","Blink if you can hear me."],FAST=["Slow down. I don't even have a neck."];
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 
 // ---- the sculpture: blobs melted together. y up, z forward.
@@ -26,20 +26,21 @@ function sdf(X,y,z){const x=Math.abs(X);
   d=un(d,ell(x,y,z,0,-.475,.735,.2,.05,.035),.09);
   d=un(d,ell(x,y,z,0,-.605,.725,.18,.05,.04),.09);
   d=un(d,ell(x,y,z,.7,.07,-.1,.07,.225,.13),.05);          // ear
-  d=un(d,cap(x,y,z,0,-.4,-.2,0,-1.8,-.24,.43,.48),.12);
   return d}
 const MY=-.53;
 const hairline=p=>p<.8?mix(.57,.53,(p/.8)**2):p<1.2?mix(.53,-.12,ss(.8,1.13,p)):p<1.8?mix(-.12,.1,ss(1.3,1.5,p)):mix(.1,-.5,ss(1.8,2.15,p));
-function jawW(x,y,z){const a=Math.abs(x),t=ss(.17,.42,a),m=-.51-.075*Math.sqrt(Math.max(0,1-(a/.217)**2)),h=mix(.016,.2,t),w=ss(m+h,m-h,y);return w*ss(-1.22,-.98,y)*ss(-.1,.35,z)}
-function build(R,C,F){const P=[],J=[],I=[],last=[];let neck=[],top=1.14;while(sdf(0,top,-.05)>0)top-=.002;
+function jawW(x,y,z){const a=Math.abs(x),t=ss(.17,.42,a),m=-.51-.075*Math.sqrt(Math.max(0,1-(a/.217)**2)),h=mix(.016,.2,t),w=ss(m+h,m-h,y);return w*ss(-.1,.35,z)}
+function build(R,C,F){const P=[],J=[],I=[],last=[];let rim=[],top=1.14;while(sdf(0,top,-.05)>0)top-=.002;
   for(let i=0;i<=R+F;i++)for(let j=0;j<=C;j++){let x,y,z;
-    if(i<=R){const t=i/R,u=j/C*2-1,p=Math.PI*(.5*u+.5*u**3),sx=Math.sin(p),cz=Math.cos(p);y=t<.3?top-(top-.59)*(t/.3)**2:.59-1.79*(t-.3)/.7;let r=i?Math.min(1.5,last[j]+.1):1.5;if(r<1.5&&sdf(sx*r,y,cz*r-.05)<.03)r=1.5;
+    if(i<=R){const t=i/R,u=j/C*2-1,p=Math.PI*(.5*u+.5*u**3),sx=Math.sin(p),cz=Math.cos(p);y=t<.3?top-(top-.59)*(t/.3)**2:.59-1.31*(t-.3)/.7;let r=i?Math.min(1.5,last[j]+.1):1.5;if(r<1.5&&sdf(sx*r,y,cz*r-.05)<.03)r=1.5;
       for(let s=0;s<48&&r>0;s++){const d=sdf(sx*r,y,cz*r-.05);if(d<.002)break;r-=d*.8}
       last[j]=r;r=Math.max(r,.004);const h=ss(-.03,.05,y-hairline(Math.abs(p)))*ss(.004,.2,r);
       r+=h*(.05+.03*Math.sin(p*13+y*8)*Math.sin(y*17+p*4)+.06*ss(.55,.85,y)*ss(1.5,.3,Math.abs(p)));
-      x=sx*r;z=cz*r-.05;if(i===R)neck.push([x,z])}
-    else{const q=(i-R)/F,g=q**1.7,n=neck[j];x=n[0]*(1+g*1.5);z=-.2+(n[1]+.2)*(1+g*.6);y=-1.2-.7*q}  // neck pours into shoulders
-    P.push(x,y,z);J.push(i<=R?jawW(x,y,z):0)}
+      x=sx*r;z=cz*r-.05;if(i===R)rim.push([x,y,z])}
+    else{const q=(i-R)/F,n=rim[j],c=-.4,cz=.05;let dx=n[0],dy=n[1]-c,dz=n[2]-cz,l=Math.hypot(dx,dy,dz);dx=dx/l*(1-q);dy=dy/l*(1-q)-q;dz=dz/l*(1-q)+.12*q;l=Math.hypot(dx,dy,dz);let g=1.3;   // no neck: the jaw closes underneath
+      for(let k=0;k<60;k++){const d=sdf(dx/l*g,c+dy/l*g,cz+dz/l*g);if(d<.002)break;g-=d*.8}
+      x=dx/l*g;y=c+dy/l*g;z=cz+dz/l*g}
+    P.push(x,y,z);J.push(jawW(x,y,z))}
   const W=C+1;for(let i=0;i<R+F;i++)for(let j=0;j<C;j++){const k=i*W+j;    I.push(k,k+W,k+1,k+1,k+W,k+W+1)}
   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('jw',new THREE.Float32BufferAttribute(J,1));o.setIndex(I);o.computeVertexNormals();return o}
 
@@ -69,7 +70,7 @@ float inEye=seen*step(0.,E.x)*step(E.y,0.),lidAt=mix(0.,E.x-E.y,lid);if(inEye>.5
 float mu=(mp.x-361.)/84.,mk=max(0.,1.-mu*mu);if(seen>.5&&mk>0.&&mp.y>678.+24.*pow(mk,.6)&&mp.y<679.+40.*pow(mk,.75))discard;
 float ph=atan(vo.x,vo.z+.05),p=abs(ph),a=abs(vo.x),y=vo.y,front=smoothstep(.25,.4,vo.z);
 float s=y*freq+ph/6.28318+time*.3;
-float t=.66*(.1+1.05*pow(l,1.3))*mix(.72,1.,smoothstep(-1.15,-.8,y));                                                   // skin
+float t=.66*(.1+1.05*pow(l,1.3));                                                   // skin
 t*=1.-.35*front*exp(-pow((y-.4-.02*sin(a*9.))/.007,2.))*smoothstep(.36,.2,a); // forehead creases
 t*=1.-.3*front*exp(-pow((y-.47-.015*sin(a*8.))/.006,2.))*smoothstep(.3,.15,a);
 float ec=a-.25;t*=1.-.42*front*exp(-pow((y+.075-1.6*ec*ec)/.012,2.))*smoothstep(.17,.1,abs(ec));t*=1.-.3*front*exp(-pow((y+.115-1.2*ec*ec+.25*ec)/.012,2.))*smoothstep(.13,.03,abs(ec+.05));
@@ -89,14 +90,13 @@ t=mix(t,.05+.75*l*pow(st,2.2)*(.4+.9*fine)*(.7+1.3*smoothstep(.75,1.05,y))+.1*ri
 vec3 tx=texture2D(map,mp/vec2(720.,860.)).rgb;float w=smoothstep(.12,.42,mz)*smoothstep(.1,.8,tx.g)*step(-.05,vo.z);
 float ph2=pow(clamp((tx.r-.05)/.78,0.,1.),1.2);w*=1.-.0*hair;t=mix(t,ph2*(.72+.36*l),w);s+=w*(1.-inEye)*(ph2-.45)*.9;    // his own light and dark, and it bends the lines
 if(inEye>.5){t=.42*(.4+.7*l)*smoothstep(.5,4.,lidAt-E.x);}
-float fade=smoothstep(-1.75,-1.12,y);
-t=clamp(t,0.,1.);float th=clamp(t*.47+rim*.03*(1.-hair),.02,.43)*mix(.25,1.,fade);
-vec3 under=mix(G,INK,t*.42);gl_FragColor=vec4(mix(under,INK*(.55+.45*t),line(s,th)*smoothstep(0.,.4,fade)),smoothstep(0.,.5,fade));}`;
+t=clamp(t,0.,1.);float th=clamp(t*.47+rim*.03*(1.-hair),.02,.43);
+vec3 under=mix(G,INK,t*.42);gl_FragColor=vec4(mix(under,INK*(.55+.45*t),line(s,th)),1.);}`;
 const M=(fs,x={})=>new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:fs,side:THREE.DoubleSide,extensions:{derivatives:true},...x});
 
 const ren=new THREE.WebGLRenderer({canvas:document.getElementById('head'),antialias:true});ren.autoClear=false;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,.1,50),root=new THREE.Group();scene.add(root);
-root.add(new THREE.Mesh(build(300,300,40),M(FS,{transparent:true})));
+root.add(new THREE.Mesh(build(280,300,70),M(FS,{transparent:true})));
 // eyes: a ball behind the cut-out that can turn into a spiral
 const ballM=M(`uniform float time;uniform float hyp;varying vec3 vp;varying vec3 vn;varying vec3 vo;${NOISE}void main(){${LIGHT}float a=acos(clamp(vo.z/.135,-1.,1.)),h=atan(vo.y,vo.x)/6.28318,w=fwidth(a);
 vec3 c=INK*(.55+.3*l)*(1.-.45*smoothstep(-.01,.06,vo.y));float ir=1.-smoothstep(.42-w,.42+w,a);c=mix(c,INK*.34*step(.5,fract(h*30.))*smoothstep(.22,.41,a)+G,ir);c=mix(c,G*.4,1.-smoothstep(.17-w,.17+w,a));
@@ -125,7 +125,7 @@ addEventListener('pointermove',move);
 const shift=()=>30/innerHeight;
 $('head').addEventListener('pointerdown',e=>{move(e);if(Math.hypot(st.mx*innerWidth,(st.my-shift())*innerHeight)<Math.min(innerWidth,innerHeight)*.5){st.vp-=2.2;st.blink=0;say(any(POKE))}});
 let sharp=1,slow=0;                                         // drops sharpness if a device can't keep up
-function size(){const w=innerWidth,h=innerHeight,d=cl(devicePixelRatio||1,1.5,2)*sharp;ren.setPixelRatio(d);ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(7.6,4.7/cam.aspect);cam.setViewOffset(w,h,0,h*shift()/2,w,h);
+function size(){const w=innerWidth,h=innerHeight,d=cl(devicePixelRatio||1,1.5,2)*sharp;ren.setPixelRatio(d);ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(6.7,4.5/cam.aspect);cam.setViewOffset(w,h,0,h*shift()/2,w,h);
   U.freq.value=cl(h/cam.position.z*2.17/4.1,30,84);sp.res.value.set(w*d,h*d)}
 addEventListener('resize',size);
 function step(dt){const t=st.clock+=dt;if(!calm)T.value+=dt;let mx=st.mx,my=st.my-shift();const k=n=>Math.min(1,dt*n);
@@ -140,7 +140,7 @@ function step(dt){const t=st.clock+=dt;if(!calm)T.value+=dt;let mx=st.mx,my=st.m
   U.jaw.value+=(open-U.jaw.value)*k(22);st.react+=(after-st.react)*k(7);U.smile.value=.5*st.react;         // joke lands: one eyebrow and a smirk
   U.brow.value.set(st.side?0:.055,st.side?.055:0).multiplyScalar(st.react);U.hyp.value+=(h-U.hyp.value)*k(2.2);sp.pull.value+=((st.talk?.08:0)-sp.pull.value)*k(3);
   st.blink-=dt;if(st.blink<-.16)st.blink=1.5+Math.random()*5;const lid=st.blink<0?1:cl(st.ey*.5,0,.2);
-  root.position.y=.2+(calm?0:Math.sin(t*.8)*.02);root.rotation.set(st.pit,st.yaw,calm?0:Math.sin(t*.5)*.03);
+  root.position.y=-.06+(calm?0:Math.sin(t*.8)*.045);root.rotation.set(st.pit,st.yaw,calm?0:Math.sin(t*.5)*.03);
   U.lid.value+=(lid-U.lid.value)*k(30);eyes.forEach(e=>e.b.rotation.set(st.ey,st.ex,0,'YXZ'))}
 function draw(){const d=ren.getPixelRatio();sp.ctr.value.set(innerWidth*d*(.5-st.yaw*.02),innerHeight*d*(.5+shift()/2+.04+st.pit*.02));ren.clear();ren.render(bg,bc);ren.render(scene,cam)}
 let was=0;function frame(now){const ms=now-was;if(ms<250){slow=slow*.95+ms*.05;if(slow>34&&sharp>.5){sharp*=.8;slow=16;size()}}const dt=Math.min(.04,(now-was)/1000||.016);was=now;step(dt);draw();if(ready){ready=false;document.documentElement.classList.add('has-head')}requestAnimationFrame(frame)}
