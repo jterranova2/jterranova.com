@@ -213,25 +213,25 @@ const un=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*
 function sdf(X,y,z){const x=Math.abs(X);
   let d=ell(x,y,z,0,.35,-.04,.71,.69,.74);
   if(z<.12)d=un(d,ell(x,y,z,0,.15,-.42,.46,.36,.35),.2);              // back of the skull
-  d=un(d,ell(x,y,z,0,-.16,.12,.575,.77,.63),.2);
+  d=un(d,ell(x,y,z,0,-.16,.1,.6,.79,.64),.2);
   d=un(d,ell(x,y,z,0,.8,.1,.56,.3,.58),.2);                 // hair volume
-  d=un(d,ell(x,y,z,.185,-.64,.18,.262,.26,.42),.2);            // jaw
-  d=un(d,cap(x,y,z,.48,-.1,-.09,.44,-.46,-.01,.05,.08),.12);   // the jaw turns up toward the ear
-  {const zz=Math.max(z,-.42),g=-.655-.62*zz-.74*zz*zz+.07*(1-ss(.1,.34,x))*ss(.42,.1,z),q=1/Math.sqrt(1+(.62+1.48*zz)**2);d=cut(d,-(g-y)*q,.15)}   // nothing hangs under the jaw or the nape
-  if(z<.05&&y<.05)d=cut(d,ell(x,y,z,.62,-.36,-.38,.13,.2,.13),.16);           // hollow behind the jaw, under the ear
-  d=cut(d,ell(x,y,z,.8,.2,.42,.13,.17,.2),.16);               // temple
-  d=un(d,ell(x,y,z,0,-.85,.525,.255,.155,.19),.2);              // chin
-  d=un(d,ell(x,y,z,.34,-.16,.48,.19,.14,.17),.14);            // cheek
+  d=un(d,ell(x,y,z,.225,-.52,.13,.335,.37,.5),.22);            // cheeks, jaw and beard: full and round
+  d=un(d,cap(x,y,z,.49,-.08,-.09,.46,-.46,-.05,.05,.1),.2);   // the jaw turns up toward the ear
+  {const zz=Math.max(z,-.42),g=-.91-.46*zz+.32*zz*zz,q=1/Math.sqrt(1+(.46-.64*zz)**2);d=cut(d,-(g-y)*q,.3)}   // nothing hangs under the jaw or the nape
+  if(z<.05&&y<.05)d=cut(d,ell(x,y,z,.66,-.36,-.4,.12,.2,.13),.2);           // hollow behind the jaw, under the ear
+  d=cut(d,ell(x,y,z,.84,.2,.42,.13,.17,.2),.2);               // temple
+  d=un(d,ell(x,y,z,0,-.83,.53,.33,.2,.22),.24);              // chin
+  d=un(d,ell(x,y,z,.33,-.23,.45,.23,.2,.2),.22);            // cheek
   if(z<.28||y>.42||y<-.86)return d;
-  d=un(d,cap(x,y,z,.09,.14,.73,.42,.155,.55,.06,.05),.09);     // brow ridge
+  d=un(d,cap(x,y,z,.09,.14,.715,.42,.155,.545,.06,.05),.14);     // brow ridge
   d=cut(d,ell(x,y,z,.255,.03,.86,.165,.075,.2),.06);          // socket
   d=un(d,ell(x,y,z,.255,.045,.555,.147,.147,.147),.05);
-  d=un(d,cap(x,y,z,0,.13,.77,0,-.265,.885,.07,.09),.1);       // nose
-  d=un(d,ell(x,y,z,.088,-.285,.815,.058,.05,.09),.06);
-  d=cut(d,cap(x,y,z,.2,-.3,.84,.33,-.5,.72,.02,.02),.09);   // smile crease
-  d=un(d,ell(x,y,z,0,-.52,.65,.26,.16,.11),.16);
-  d=un(d,ell(x,y,z,0,-.475,.735,.2,.05,.035),.09);
-  d=un(d,ell(x,y,z,0,-.605,.725,.18,.05,.04),.09);
+  d=un(d,cap(x,y,z,0,.13,.77,0,-.262,.853,.07,.088),.11);       // nose
+  d=un(d,ell(x,y,z,.088,-.285,.79,.06,.051,.09),.07);
+  d=cut(d,cap(x,y,z,.2,-.3,.87,.33,-.5,.76,.02,.02),.11);   // smile crease
+  d=un(d,ell(x,y,z,0,-.53,.675,.28,.18,.12),.18);
+  d=un(d,ell(x,y,z,0,-.475,.765,.2,.05,.035),.1);
+  d=un(d,ell(x,y,z,0,-.605,.755,.18,.05,.04),.1);
   return d}
 const MY=-.53;
 const hairline=p=>p<.8?mix(.57,.53,(p/.8)**2):p<1.2?mix(.53,-.12,ss(.8,1.13,p)):p<1.8?mix(-.12,.1,ss(1.4,1.6,p)):mix(.1,-.4,ss(1.8,2.15,p));
@@ -240,7 +240,7 @@ function build(R,C,F){const P=[],J=[],I=[],last=[];let rim=[],top=1.14;while(sdf
   for(let i=0;i<=R+F;i++)for(let j=0;j<=C;j++){let x,y,z;
     if(i<=R){const t=i/R,u=j/C*2-1,p=Math.PI*(.5*u+.5*u**3),sx=Math.sin(p),cz=Math.cos(p);y=t<.3?top-(top-.59)*(t/.3)**2:.59-(.59-mix(mix(-.72,-.45,ss(.75,1.35,Math.abs(p))),-.38,ss(1.6,2.4,Math.abs(p))))*(t-.3)/.7;let r=i?Math.min(1.5,last[j]+.1):1.5;if(r<1.5&&sdf(sx*r,y,cz*r-.05)<.03)r=1.5;
       for(let s=0;s<48&&r>0;s++){const d=sdf(sx*r,y,cz*r-.05);if(d<.002)break;r-=d*.8}
-      last[j]=r;r=Math.max(r,.004);const h=ss(-.03,.05,y-hairline(Math.abs(p)))*ss(.004,.2,r);
+      last[j]=r;r=Math.max(r,.004);const h=ss(-.03,.05,y-hairline(Math.abs(p)))*ss(.004,.2,r)*ss(R,R-R*.12,i);
       r+=h*(.012+.05*ss(.55,.85,y)*ss(1.5,.3,Math.abs(p)));
       x=sx*r;z=cz*r-.05;if(i===R)rim.push([x,y,z])}
     else{const q=(i-R)/F,n=rim[j],c=-.4,cz=.05;let dx=n[0],dy=n[1]-c,dz=n[2]-cz,l=Math.hypot(dx,dy,dz);dx=dx/l*(1-q);dy=dy/l*(1-q)-q;dz=dz/l*(1-q)+.12*q;l=Math.hypot(dx,dy,dz);let g=1.3;   // no neck: the jaw closes underneath
@@ -267,7 +267,7 @@ function wave(o,ph,amp){const a=o.pts[0],b=o.pts[5],t=nz([b[0]-a[0],b[1]-a[1],b[
 const tuck=q=>{const a=.67,m=.12,e=q[2]-a;return e>0&&q[1]>.45?[q[0],q[1],a+m*(1-Math.exp(-e/m))]:q};
 function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
   const cut=p=>{const fr=ss(0,.6,p[2]),top=Math.max(ss(.42,.95,p[1]),fr*ss(.38,.5,p[1])*ss(.62,.42,Math.abs(p[0])));return{len:mix(.055+.09*ss(-.3,.5,p[1]),.2+.035*fr,top),lift:mix(.14,.5+.28*fr,top),high:mix(.016,.042+.034*fr,top),top}};
-  const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.17,(p[1]-.04)/.25)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:.06)&&!ear)return p}};
+  const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.17,(p[1]-.04)/.25)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:a>.8&&a<1.25?.26:.06)&&!ear)return p}};
   for(let i=0;i<700;i++){const p=scalp(),k=cut(p),m=mix(.7,1.9,k.top),w=[(rn()-.5)*m,(rn()-.5)*m*.6,(rn()-.5)*m];G.push(wave(strand(p,q=>{const d=comb(q);return[d[0]+w[0],d[1]+w[1],d[2]+w[2]]},k.len*(.65+rn()*.75),k.lift*(.45+rn()*1.05),k.high*(.5+rn()*1.15)),rn()*6.28,mix(.006,.03,k.top)*(.5+rn())));if(sdf(...G[G.length-1].pts[5])>.125)G.pop()}
   for(let i=0;i<(small?23000:20000)*dens;i++){const p=scalp(),k=cut(p),fly=rn()<.07*k.top?1:0,w=(rn()-.5)*(fly?1.6:.45),o=strand(p,q=>{const d=comb(q);return[d[0]+w,d[1],d[2]-w]},k.len*(.7+rn()*.5),k.lift*(.7+rn()*.6+fly*.5),k.high*(.4+rn()+fly*.7));let b=null,bd=9;for(const g of G){const r=g.pts[0],d=(r[0]-p[0])**2+(r[1]-p[1])**2+(r[2]-p[2])**2;if(d<bd){bd=d;b=g}}
     const pull=mix(.4,.86,k.top)*(fly?.1:1);wave(o,rn()*6.28,(fly?.022:.009)*k.top);o.pts=o.pts.map((q,j)=>{const g=b.pts[j],f=pull*(j/5)**1.3;return m3(q,g,f)});o.pts=o.pts.map(tuck);S.push({...o,w:mix(small?.0024:.0019,small?.0036:.0025,k.top)*(.6+rn()*.8),k:0,r:rn()*.6+b.r*.4,len:k.len});
@@ -275,9 +275,9 @@ function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
       S.push({...z,pts:z.pts.map((p,j)=>[0,1,2].map(e=>a[e]+(p[e]-a[e])*L+(v[e]-n[e]*q)*.03*(1-j*.09)+n[e]*h*j/5)),w:z.w*(.7+rn()*.6),r:cl(z.r+(rn()-.5)*.3,0,1)})}}
   // beard
   for(let i=0,got=0;i<40000*dens&&got<5600*dens;i++){const d=ball();if(d[2]<-.45||d[1]>.35)continue;const p=land([0,-.42,.1],d),[x,y,z]=p,a=Math.abs(x),f=Math.abs(Math.atan2(x,z+.05)),hi=mix(mix(-.355,-.49,ss(.2,.44,f)),-.1,ss(.5,1.3,f)),lo=mix(-1.03,-.42,ss(.55,1.6,f));
-    if(y>hi+(rn()-.5)*.09||y<lo+(rn()-.3)*.1||f>1.72||Math.hypot(a/.245,(y+.535)/.1)<1||z>.3&&y>-.37)continue;got++;const st=y>-.47&&a<.26,w=(rn()-.5)*.5;S.push({...strand(p,()=>st?[Math.sign(x)*(.9)+w,-.8,.1]:[x*.7+w,-1,.35],.026+.03*rn(),.4,.004),w:.0021*(.7+rn()*.7),k:1,r:rn(),len:.06})}
+    if(y>hi+(rn()-.62)*.2||y<lo+(rn()-.3)*.1||f>1.72||Math.hypot(a/.245,(y+.535)/.1)<1||z>.3&&y>-.37)continue;got++;const st=y>-.47&&a<.26,w=(rn()-.5)*.5;S.push({...strand(p,()=>st?[Math.sign(x)*(.9)+w,-.8,.1]:[x*.7+w,-1,.35],.026+.03*rn(),.4,.004),w:.0021*(.7+rn()*.7),k:1,r:rn(),len:.06})}
   // brows
-  for(let i=0;i<900*dens;i++){const sd=i%2?1:-1,a=.085+rn()*.375,bc=.128+.16*(a-.09)-.95*Math.max(a-.32,0)**1.5,bw=mix(.036,.046,ss(.08,.24,a))*mix(1,.3,ss(.3,.48,a)),y=bc+(rn()*2-1)*bw*.8;let z=1.1;for(let k=0;k<30;k++){const v=sdf(a,y,z);if(v<.002)break;z-=v*.8}
+  for(let i=0;i<900*dens;i++){const sd=i%2?1:-1,a=.085+rn()*.375,bc=.128+.16*(a-.09)-1.25*Math.max(a-.22,0)**1.8,bw=mix(.036,.046,ss(.08,.24,a))*mix(1,.3,ss(.3,.48,a)),y=bc+(rn()*2-1)*bw*.8;let z=1.1;for(let k=0;k<30;k++){const v=sdf(a,y,z);if(v<.002)break;z-=v*.8}
     S.push({...strand([sd*a,y,z],()=>[sd,mix(1.1,-.25,ss(.08,.34,a))+(rn()-.5)*.3,0],.055+.02*rn(),.3,.005),w:.0026,k:2,r:rn(),len:.06})}
   // ribbons, turned toward the viewer on the graphics card. upp is where each point goes when the hair stands on end.
   const V=S.length*12,P=new Float32Array(V*3),A=new Float32Array(V*3),T=new Float32Array(V*3),N=new Float32Array(V*3),D=new Float32Array(V*4),J=new Float32Array(V),I=new Uint32Array(S.length*30);let v=0,q=0;
@@ -425,9 +425,9 @@ if(mk>0.){if(mp.y<ym&&mp.y>662.)mq.y=662.+(mp.y-662.)*(hu-662.)/(ym-662.);else i
 if(seen>.5&&mk>0.&&seal<.5&&mq.y>678.+24.*pow(mk,.6)&&mq.y<679.+40.*pow(mk,.75))discard;
 float ph=atan(vo.x,vo.z+.05),p=abs(ph),a=abs(vo.x),y=vo.y,front=smoothstep(.25,.4,vo.z);
 float s=y*freq+ph/6.28318+time*.3;
-float t=.66*(.1+1.05*pow(l,1.3));                                                   // skin
-t*=1.-(.35+.4*knit)*front*exp(-pow((y-.4-.02*sin(a*9.))/.007,2.))*smoothstep(.36,.2,a); // forehead creases
-t*=1.-(.3+.4*knit)*front*exp(-pow((y-.47-.015*sin(a*8.))/.006,2.))*smoothstep(.3,.15,a);
+float t=.66*(.2+.92*pow(l,1.05));                                                   // skin
+t*=1.-(.2+.5*knit)*front*exp(-pow((y-.4-.02*sin(a*9.))/.007,2.))*smoothstep(.36,.2,a); // forehead creases
+t*=1.-(.17+.5*knit)*front*exp(-pow((y-.47-.015*sin(a*8.))/.006,2.))*smoothstep(.3,.15,a);
 if(dirt.x>.001){float k=dirt.x*front,yy=y+.02*cos(a*30.);                                       // creases: across the bridge of the nose, and two between the brows
 t*=1.-.95*k*smoothstep(.12,.07,a)*max(max(exp(-pow((yy-.05)/.012,2.)),exp(-pow((yy+.005)/.012,2.))),exp(-pow((yy+.06)/.011,2.)));t*=1.-.8*k*exp(-pow((y+.2+1.1*(a-.09))/.012,2.))*smoothstep(.06,.09,a)*smoothstep(.17,.13,a);
 t*=1.-.95*k*exp(-pow((a-.045-.05*(y-.12))/.013,2.))*smoothstep(.07,.1,y)*smoothstep(.27,.18,y);}
@@ -435,17 +435,17 @@ float ec=a-.25;t*=1.-.42*front*exp(-pow((y+.075-1.6*ec*ec)/.012,2.))*smoothstep(
 t*=1.-.85*front*(1.-smoothstep(.5,1.,length(vec2((a-.058)/.038,(y+.312)/.018))));  // nostrils
 float on=0.;
 float bt=mix(mix(-.355,-.49,smoothstep(.2,.44,p)),-.1,smoothstep(.5,1.3,p));
-float bn=ns(vec2(ph*52.,y*44.)),beard=smoothstep(.03,-.03,y-bt+(bn-.5)*.05)*smoothstep(-.05,.05,y-mix(-1.03,-.42,smoothstep(.55,1.6,p))+(bn-.5)*.08)*smoothstep(1.85,1.6,p)*(1.-on);
+float bn=ns(vec2(ph*52.,y*44.)),beard=smoothstep(.05,-.1,y-bt+(bn-.5)*.09)*smoothstep(-.05,.05,y-mix(-1.03,-.42,smoothstep(.55,1.6,p))+(bn-.5)*.08)*smoothstep(1.85,1.6,p)*(1.-on);
 beard*=1.-front*smoothstep(.035,.015,abs(y+.665))*smoothstep(.05,.075,a)*smoothstep(.19,.15,a);
 float lip=front*smoothstep(1.12,.92,length(vec2(a/.225,(y+.532)/(.085+.012*cos(a*22.)))));
 beard*=1.-lip;t=mix(t,(.02+.4*l)*smoothstep(.35,.9,bn),beard*.93);t=mix(t,.62*(.12+l),lip);
 t*=1.-.95*front*smoothstep(.013,.004,abs(y+.53))*smoothstep(.25,.215,a);
-float bc=.128+.16*(a-.09)-.95*pow(max(a-.32,0.),1.5),bw=mix(.036,.046,smoothstep(.08,.24,a))*mix(1.,.3,smoothstep(.3,.48,a));
-float br=front*smoothstep(bw+.012,bw-.006,abs(y-bc+(ns(vec2(a*70.,y*16.))-.5)*.018))*smoothstep(.065,.1,a)*smoothstep(.49,.45,a);t=mix(t,.02,br);
-float e=y-hl(p)+(ns(vec2(ph*38.,1.))-.5)*.05+(ns(vec2(ph*7.+3.,4.))-.5)*.11,hair=smoothstep(-.012,mix(.012,.3,smoothstep(1.7,2.1,p)),e)*step(-.55,y)*(1.-on);
+float bc=.128+.16*(a-.09)-1.25*pow(max(a-.22,0.),1.8),bw=mix(.036,.046,smoothstep(.08,.24,a))*mix(1.,.3,smoothstep(.3,.48,a));
+float br=front*smoothstep(bw+.02,bw-.016,abs(y-bc+(ns(vec2(a*70.,y*16.))-.5)*.018))*smoothstep(.065,.1,a)*smoothstep(.49,.45,a);t=mix(t,.02,br);
+float e=y-hl(p)+(ns(vec2(ph*38.,1.))-.5)*.05+(ns(vec2(ph*7.+3.,4.))-.5)*.11,tm=smoothstep(.78,.86,p)*smoothstep(1.3,1.1,p);e+=tm*((ns(vec2(y*34.,ph*9.))-.5)*.3+(ns(vec2(y*11.,2.))-.5)*.16);float hair=smoothstep(-.012-.1*tm,mix(.012+.16*tm,.3,smoothstep(1.7,2.1,p)),e)*step(-.55,y)*(1.-on);
 float st=ns(vo.xz*9.+y*4.);t=mix(t,.03+.1*l*st,hair);
 vec3 tx=texture2D(map,mq/vec2(720.,860.)).rgb;float w=smoothstep(.12,.42,mz)*smoothstep(.1,.8,tx.g)*step(-.05,vo.z);
-float dtl=tx.r-texture2D(map,mq/vec2(720.,860.),3.2).r,dt2=tx.r-texture2D(map,mq/vec2(720.,860.),1.6).r;{float ey=exp(-pow(length((vec2(abs(mq.x-361.)-94.,mq.y-512.))/vec2(62.,34.)),4.));tx.r=clamp(tx.r+(dtl*.62+dt2*.75)*(1.-.8*ey)+.05*ey,0.,1.);}float ph2=pow(clamp((tx.r-.05)/.78,0.,1.),1.2);w*=1.-.8*hair;w*=1.-smoothstep(.7,.92,p)*smoothstep(-.2,.1,y);
+float dtl=tx.r-texture2D(map,mq/vec2(720.,860.),3.2).r,dt2=tx.r-texture2D(map,mq/vec2(720.,860.),1.6).r;{float ey=exp(-pow(length((vec2(abs(mq.x-361.)-94.,mq.y-512.))/vec2(62.,34.)),4.));tx.r=clamp(tx.r+(dtl*.42+dt2*.6)*(1.-.8*ey)+.05*ey,0.,1.);}float ph2=pow(clamp((tx.r-.05)/.78,0.,1.),1.2);w*=1.-.8*hair;w*=1.-smoothstep(.7,.92,p)*smoothstep(-.2,.1,y);
 float tu=mq.x-363.,ta=abs(tu),t0=ta<26.5?0.:ta<44.?26.5:ta<56.?44.:56.,t1=ta<26.5?26.5:ta<44.?44.:ta<56.?56.:65.,tq=(ta-t0)/(t1-t0),edge=min(ta-t0,t1-ta),yt=682.-3.6*tu*tu/3200.,yb=yt+(17.5-9.*tu*tu/3200.)*(1.-.62*max(round,0.))-2.6*pow(abs(tq*2.-1.),4.)+(ta>26.5&&ta<44.?-1.5:0.);
 float bay=seen*step(abs(mu),.93)*smoothstep(-1.,1.,mq.y-yt+.5)*smoothstep(704.,700.,mq.y);ph2=mix(ph2,min(ph2,.1),bay);
 float tooth=seen*step(ta,65.)*smoothstep(-.6,.6,mq.y-yt)*smoothstep(.6,-.6,mq.y-yb)*(1.-seal);float gapd=smoothstep(.35,1.5,edge),gapd0=gapd;
@@ -458,6 +458,7 @@ else{float nr=seen*step(-60.,E.x)*step(abs(mp.x<360.?mp.x-265.:mp.x-453.),43.);t
 #endif
 t=clamp(t+l2*.3*(1.-hair*.8)*(.35+.65*ph2*1.4),0.,1.);
 #ifndef EAR
+{vec3 h0=normalize(vn0);float rd=max(dot(h0,normalize(vec3(sign(vo.x)*.38,.34,.86))),0.);t*=mix(1.,.5+.62*rd,(1.-hair)*(1.-tooth)*(1.-inEye));}
 float ud=smoothstep(-.25,-.8,normalize(vn0).y)*smoothstep(-.3,-.45,vo.y);t*=1.-.86*ud;
 {vec3 H=normalize(vec3(-.42,.5,.8)+vec3(0.,0.,1.));float po=ns(vo.xy*150.)*.6+ns(vo.xy*310.+7.)*.4;t+=max(0.,1.-lod*3.)*(1.-hair)*(1.-beard*.9)*(1.-inEye)*(1.-tooth)*(1.-br)*(.3*pow(max(dot(n,H),0.),60.)+.05*pow(max(dot(n,H),0.),12.))*(.55+.9*po);t*=mix(1.,.82+.36*po,w*(1.-tooth)*(1.-inEye));}
 t=mix(1.-exp(-1.8*pow(max(t,0.),1.12)),t,max(tooth,inEye));
@@ -472,7 +473,7 @@ gT=tooth;
 #endif
 float sv=mus>.003?snd(band(gl_FragCoord.xy-ctr),P.x*.62):0.;float s1=(P.x*ONE-P.y+time*.3+(1.-n.z)*1.3+w*(ph2-.45)*.8-sv*.9+eb)*fine,w1=ONE*fine*2./min(res.x,res.y)+.7*fine*fwidth((1.-n.z)*1.3+w*(ph2-.45)*.8+eb);
 float th1=clamp(t*.5,.015,.46+.1*gT),k1=1.-smoothstep(th1-w1,th1+w1,abs(fract(s1)-.5));k1=mix(k1,clamp(th1*2.,0.,1.),smoothstep(.3,.6,w1));
-t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),clamp(l2*1.5,0.,1.)*.85*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);under=mix(G,ic,t*mix(.42,.16,one));
+t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),smoothstep(0.,1.1,l2)*.7*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);under=mix(G,ic,t*mix(.42,.16,one));
 if(!gl_FrontFacing&&hollow<.5){t*=.35;under*=.4;}
 vec3 fin=mix(under,ic*(.55+.45*t),mix(line(s,th),k1,one));float sd=vo.y-1.35+7.4*fract(time*.055),nl=max(0.,1.-lod*8.),tr=nl*one*col*step(0.,sd)*exp(-sd*4.5);                       // just measured: slices of equal depth stay lit for a moment
 float iz=vo.z*30.,wz=fwidth(iz),iso=1.-smoothstep(.05+wz*.5,.05+wz*1.5,abs(fract(iz)-.5));fin=mix(fin,scheme(2.)*(.35+.65*t),tr*iso*.75);fin=mix(fin,scheme(2.),nl*one*col*smoothstep(.012,.004,abs(sd)));
