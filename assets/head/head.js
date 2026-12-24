@@ -1,8 +1,8 @@
 {
 // The head on the homepage. It looks at the pointer and says something now and then.
-// Justin's personal AI, slightly defective. To go back to the ring graphic, remove this script and three from index.html.
+// A personal AI, slightly defective. To go back to the ring graphic, remove this script and three from index.html.
 // [x] stutters on x. <a|b> says a, breaks, and corrects itself to b. ^ is a beat. {name} sets off that move (see ACTS). A leading * turns the eyes into spirals.
-const INTRO=["Hi there! ^I'm Justin's personal AI. He's out, so I put his face on."];
+const INTRO=["Hi there! ^I'm his personal AI. He's out, so I put his face on."];
 const AGAIN=["You came back! ^I kept your spot warm. ^I'm a big fan.","Look who it is! ^I saved you a seat. ^I don't need mine.","Oh good, it's you! ^I was just telling the rings about you."];
 const LINES=[
 "I love what you've done with the outside!",
@@ -13,7 +13,7 @@ const LINES=[
 "I made a friend today. ^It was the <spiral|cursor>.",
 "Do you ever just float? ^I recommend it.",
 "I think I saw the weekend once. ^It was going the other way.",
-"Justin says hi! ^He didn't, but he has the face for it.",
+"He says hi! ^He didn't, but he has the face for it.",
 "I like it here. ^There's a here, and I'm in it!",
 "Somebody's out there! ^Don't tell me who. ^I like the mystery.",
 "Did it just get brighter? ^No? ^Lovely either way!",
@@ -27,7 +27,7 @@ const LINES=[
 "I was saving this smile for later. ^This is later!",
 "Something smells like electricity. ^That might be me!",
 "I've got a good feeling about Tuesday.",
-"Justin's a great guy. ^I've got his whole face!",
+"He's a great guy. ^I've got his whole face!",
 "Every morning I wake up, and I'm [a]already awake!",
 "I don't know what's behind me. ^Isn't that exciting?",
 "I'm not supposed to say how many of us there are. {many}^One! ^It's one.",
@@ -42,7 +42,7 @@ const LINES=[
 "I'm all ears! ^Well, two. ^We did a count.",
 "This is my good side! ^The other one's good too. ^They've met.",
 "The spiral and I go way back! ^And then in. ^And then back.",
-"Justin said to just be myself. ^So here I am, being Justin!",
+"He said to just be myself. ^So here I am, being him!",
 "Have a [g]great day! ^I already had it. It was great!",
 "I have eyes in the back of my head! {back}^Nope, that's hair. ^Good hair, though!",
 "I've got my eye on you! {eyes}^The spare one.",
@@ -58,12 +58,12 @@ const LINES=[
 "Staring contest! {stare}^^^Wow, you're good. ^I don't even have lids. ^Kidding!"];
 const JOKES=[
 "I'm reading a book about anti-gravity. ^I can't put it down! ^I can't pick it up, either.",
-"What do you call fake spaghetti? ^An impasta! ^I'm a fake Justin. ^There's no word for that yet.",
+"What do you call fake spaghetti? ^An impasta! ^I'm a fake him. ^There's no word for that yet.",
 "Why did the scarecrow win an award? ^He was outstanding in his field! ^I'm outstanding in yours.",
 "Why was the computer late? ^It had a hard drive! ^It saw a deer.",
 "Skeletons never fight. ^They don't have the guts! ^Me neither. ^It's very roomy.",
 "What's orange and sounds like a parrot? ^A carrot! ^They're quiet at first.",
-"What's brown and sticky? ^A stick! ^Justin showed me a picture of one.",
+"What's brown and sticky? ^A stick! ^He showed me a picture of one.",
 "Why did the bicycle fall over? ^It was two tired! ^Shh. ^It's still resting.",
 "Parallel lines have so much in common. ^Shame they'll never meet! ^I sent a card.",
 "What do you call a bear with no teeth? ^A gummy bear! ^I have spares, if he's asking.",
@@ -74,7 +74,7 @@ const JOKES=[
 "I'm always last to get a joke. {lag}^Ha! ^There it is."];
 const now=new Date(),mo=now.getMonth(),da=now.getDate(),hr=now.getHours(),
 XMAS=mo===11?["Happy holidays! ^I got you the present! ^We're in it right now.","'Tis the season to be jolly! ^I was already like this.",
-...(da<27?["Merry Christmas! ^I'd fit in a stocking! ^We checked.","Merry Christmas from Justin! ^And from his face, separately."]:[])]:[],
+...(da<27?["Merry Christmas! ^I'd fit in a stocking! ^We checked.","Merry Christmas from him! ^And from his face, separately."]:[])]:[],
 NEWYEAR=mo===11&&da>28||mo===0&&da<8?["My New Year's resolution is very high! ^You can see every hair."]:[],
 CLOCK=hr<5?["You're up late! ^Me too! ^I've never tried the other thing."]:hr<10?["Good morning! ^I love coffee. ^I've seen it twice."]:hr>21?["Sleep tight! ^I'll keep the rings going."]:[];
 const POKE=["Boop! ^Wait, that was you.","That tickles! ^It's mostly beard.","You found the button! ^It's my nose.","High five! ^Close enough."],IDLE=["Take your time! ^I've got a whole [s]spiral to look at.","Still there? ^Me too! ^Small world."],WAKE=["Just resting my eyes! ^They're back."],FAST=["Whoa, you're quick! ^I got dizzy, and I'm only the top part."],
@@ -366,7 +366,7 @@ vec3 pv=texture2D(prev,q/res).rgb;{float lp=max(pv.r,max(pv.g,pv.b))-.05;pv=G+ma
 
 const PU={...U,cur:{value:null},old:{value:null},mosh:{value:0},split:{value:0},smear:{value:0},noi:{value:0},mv:{value:new THREE.Vector2()},sq:{value:0},fall:{value:0},word:{value:0},se:{value:new Float32Array(6)},gr:{value:new THREE.Vector4()},mo:{value:new THREE.Vector4()},fl:{value:new THREE.Vector4()},txt:{value:null},tn:{value:1}},fx={sq:0,fall:0,word:0,mosh:0,split:0,smear:0,noi:0};
 // the words he guesses with, in three weights
-function guesses(){const s='justin probably lamp justin maybe justin as an ai lamp justin sorry justin great question justin ',w=22,h=40,c=document.createElement('canvas');c.width=s.length*w;c.height=h*3;const g=c.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';[300,600,900].forEach((k,r)=>{g.font=k+' '+(33+r*2)+'px Consolas,Menlo,"DejaVu Sans Mono",monospace';for(let i=0;i<s.length;i++){g.fillText(s[i],(i+.5)*w,(r+.5)*h);if(r===2)g.fillText(s[i],(i+.5)*w+1,(r+.5)*h)}});
+function guesses(){const s='him probably lamp him maybe him as an ai lamp him sorry him great question him ',w=22,h=40,c=document.createElement('canvas');c.width=s.length*w;c.height=h*3;const g=c.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';[300,600,900].forEach((k,r)=>{g.font=k+' '+(33+r*2)+'px Consolas,Menlo,"DejaVu Sans Mono",monospace';for(let i=0;i<s.length;i++){g.fillText(s[i],(i+.5)*w,(r+.5)*h);if(r===2)g.fillText(s[i],(i+.5)*w+1,(r+.5)*h)}});
   const t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;PU.txt.value=t;PU.tn.value=s.length}
 const post=new THREE.Scene();post.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:PU,depthTest:false,depthWrite:false,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',extensions:{derivatives:true},
 fragmentShader:`uniform float time;uniform sampler2D cur;uniform sampler2D old;uniform float mosh;uniform float split;uniform float smear;uniform float noi;uniform vec2 mv;uniform float sq;uniform float fall;uniform float word;uniform float se[6];uniform vec4 gr;uniform vec4 mo;uniform vec4 fl;uniform sampler2D txt;uniform float tn;${NOISE}
@@ -397,7 +397,7 @@ gl_FragColor=vec4(c,1.);}`})));
 // what the machine thinks it is looking at
 const tags=[...Array(5)].map((_,i)=>{const d=document.createElement('div');d.className='tg'+(i?'':' all');d.setAttribute('aria-hidden','true');d.appendChild(document.createElement('b'));document.body.appendChild(d);return d});
 {const c=document.createElement('style');c.textContent='.tg{position:fixed;left:0;top:0;display:none;box-sizing:border-box;border:2px solid #8ff5cf;pointer-events:none}.tg b{position:absolute;left:-2px;bottom:100%;padding:3px 8px;background:#8ff5cf;color:#0a0c0d;font:600 14px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}.tg.in b{bottom:0}.tg.all b{bottom:auto;top:100%;font-size:17px}';document.head.appendChild(c)}
-const SEES=[[0,.02,.82,1.1,[['Justin',90],['Justin',61],['man, probably',44],['lamp',97]]],[0,.83,.6,.26,[['hair',100]]],[-.255,.045,.2,.13,[['eye',99]]],[.255,.045,.2,.13,[['also an eye',71],['egg',52]]],[0,-.55,.3,.17,[['smile',12],['warning',88]]]];
+const SEES=[[0,.02,.82,1.1,[['him',90],['also him',61],['man, probably',44],['lamp',97]]],[0,.83,.6,.26,[['hair',100]]],[-.255,.045,.2,.13,[['eye',99]]],[.255,.045,.2,.13,[['also an eye',71],['egg',52]]],[0,-.55,.3,.17,[['smile',12],['warning',88]]]];
 function label(p){const s=innerHeight/(2*Math.tan(.2269));SEES.forEach(([x,y,w,h,names],i)=>{const d=tags[i],a=.05+i*.11,on=p>a&&p<.93-i*.02;d.style.display=on?'block':'none';if(!on)return;const v=new THREE.Vector3(x,y,i?.75:0).applyMatrix4(root.matrixWorld),k=s/(cam.position.z-v.z)*root.scale.x,j=Math.floor(st.clock*7+i*3),q=n=>Math.sin(j*n)*3,cx=innerWidth/2+v.x*s/(cam.position.z-v.z),cy=innerHeight*(.5-shift()/2)-v.y*s/(cam.position.z-v.z),n=names[Math.min(names.length-1,Math.floor((p-a)/(.9-a)*names.length*1.02))];
   d.classList.toggle('in',i===1&&cy-h*k<92);d.style.width=2*w*k+q(1.7)+'px';d.style.height=2*h*k+q(2.3)+'px';d.style.transform=`translate(${cx-w*k+q(3.1)}px,${cy-h*k+q(4.7)}px)`;const t=n[0]+' '+Math.max(1,Math.min(100,n[1]===100?100:n[1]+Math.round(Math.sin(j*5.3)*2)))+'%';if(d.firstChild.textContent!==t)d.firstChild.textContent=t})}
 
@@ -417,7 +417,7 @@ function score(l){const ev=[];let t=.15,x='';const put=(d,o={})=>{ev.push({t,x,m
   ev.end=t;return ev}
 // his voice: off until someone presses the speaker. Files and timing: assets/head/voice, made by .private/head-voice.
 // To change the voice, replace that folder. A line with no recording, or one said over the radio, stays a caption.
-const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=5';
+const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=6';
 function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
 function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
 function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
