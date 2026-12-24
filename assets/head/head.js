@@ -211,22 +211,22 @@ const ell=(x,y,z,cx,cy,cz,a,b,c)=>{x-=cx;y-=cy;z-=cz;const k=hy3(x/a,y/b,z/c),g=
 const cap=(x,y,z,ax,ay,az,bx,by,bz,ra,rb)=>{const dx=bx-ax,dy=by-ay,dz=bz-az,t=cl(((x-ax)*dx+(y-ay)*dy+(z-az)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return hy3(x-ax-dx*t,y-ay-dy*t,z-az-dz*t)-mix(ra,rb,t)};
 const un=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k/4},cut=(a,b,k)=>-un(-a,b,k);
 function sdf(X,y,z){const x=Math.abs(X);
-  let d=ell(x,y,z,0,.35,-.1,.71,.69,.8);
-  if(z<.12)d=un(d,ell(x,y,z,0,.13,-.5,.44,.34,.37),.2);              // back of the skull
+  let d=ell(x,y,z,0,.35,-.04,.71,.69,.74);
+  if(z<.12)d=un(d,ell(x,y,z,0,.15,-.42,.46,.36,.35),.2);              // back of the skull
   d=un(d,ell(x,y,z,0,-.16,.12,.575,.77,.63),.2);
   d=un(d,ell(x,y,z,0,.8,.12,.56,.3,.6),.2);                 // hair volume
-  d=un(d,ell(x,y,z,.17,-.64,.18,.25,.26,.42),.2);            // jaw
-  d=un(d,cap(x,y,z,.47,-.1,-.02,.41,-.44,.05,.05,.07),.12);   // the jaw turns up toward the ear
-  {const zz=Math.max(z,-.42),g=-.62-.62*zz-.74*zz*zz+.07*(1-ss(.1,.34,x))*ss(.42,.1,z),q=1/Math.sqrt(1+(.62+1.48*zz)**2);d=cut(d,-(g-y)*q,.15)}   // nothing hangs under the jaw or the nape
-  if(z<.05&&y<.05)d=cut(d,ell(x,y,z,.62,-.36,-.3,.13,.2,.13),.16);           // hollow behind the jaw, under the ear
+  d=un(d,ell(x,y,z,.185,-.64,.18,.262,.26,.42),.2);            // jaw
+  d=un(d,cap(x,y,z,.48,-.1,-.09,.44,-.46,-.01,.05,.08),.12);   // the jaw turns up toward the ear
+  {const zz=Math.max(z,-.42),g=-.655-.62*zz-.74*zz*zz+.07*(1-ss(.1,.34,x))*ss(.42,.1,z),q=1/Math.sqrt(1+(.62+1.48*zz)**2);d=cut(d,-(g-y)*q,.15)}   // nothing hangs under the jaw or the nape
+  if(z<.05&&y<.05)d=cut(d,ell(x,y,z,.62,-.36,-.38,.13,.2,.13),.16);           // hollow behind the jaw, under the ear
   d=cut(d,ell(x,y,z,.8,.2,.42,.13,.17,.2),.16);               // temple
-  d=un(d,ell(x,y,z,0,-.85,.47,.23,.15,.19),.2);              // chin
+  d=un(d,ell(x,y,z,0,-.85,.525,.255,.155,.19),.2);              // chin
   d=un(d,ell(x,y,z,.34,-.16,.48,.19,.14,.17),.14);            // cheek
   if(z<.28||y>.42||y<-.86)return d;
   d=un(d,cap(x,y,z,.09,.14,.73,.42,.155,.55,.06,.05),.09);     // brow ridge
   d=cut(d,ell(x,y,z,.255,.03,.86,.165,.075,.2),.06);          // socket
   d=un(d,ell(x,y,z,.255,.045,.555,.147,.147,.147),.05);
-  d=un(d,cap(x,y,z,0,.11,.71,0,-.265,.9,.072,.09),.1);       // nose
+  d=un(d,cap(x,y,z,0,.13,.77,0,-.265,.885,.07,.09),.1);       // nose
   d=un(d,ell(x,y,z,.088,-.285,.815,.058,.05,.09),.06);
   d=cut(d,cap(x,y,z,.2,-.3,.84,.33,-.5,.72,.02,.02),.09);   // smile crease
   d=un(d,ell(x,y,z,0,-.52,.65,.26,.16,.11),.16);
@@ -234,7 +234,7 @@ function sdf(X,y,z){const x=Math.abs(X);
   d=un(d,ell(x,y,z,0,-.605,.725,.18,.05,.04),.09);
   return d}
 const MY=-.53;
-const hairline=p=>p<.8?mix(.57,.53,(p/.8)**2):p<1.2?mix(.53,-.12,ss(.8,1.13,p)):p<1.8?mix(-.12,.1,ss(1.3,1.5,p)):mix(.1,-.4,ss(1.8,2.15,p));
+const hairline=p=>p<.8?mix(.57,.53,(p/.8)**2):p<1.2?mix(.53,-.12,ss(.8,1.13,p)):p<1.8?mix(-.12,.1,ss(1.4,1.6,p)):mix(.1,-.4,ss(1.8,2.15,p));
 function jawW(x,y,z){const a=Math.abs(x),t=ss(.17,.42,a),m=-.51-.075*Math.sqrt(Math.max(0,1-(a/.217)**2)),h=mix(mix(.26,.016,ss(.38,.52,z)),.2,t),w=ss(m+h,m-h,y);return w*ss(-.1,.35,z)}
 function build(R,C,F){const P=[],J=[],I=[],last=[];let rim=[],top=1.14;while(sdf(0,top,-.05)>0)top-=.002;
   for(let i=0;i<=R+F;i++)for(let j=0;j<=C;j++){let x,y,z;
@@ -265,7 +265,7 @@ function strand(p,dir,len,lift,high){const n0=grad(...p),pts=[p];let q=p,l=lift;
 function wave(o,ph,amp){const a=o.pts[0],b=o.pts[5],t=nz([b[0]-a[0],b[1]-a[1],b[2]-a[2]]),n=o.n,s=nz([n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]);o.pts=o.pts.map((q,j)=>{const u=j/5,k=amp*u*Math.sin(ph+u*6.5)*1.4,c=-amp*1.1*u**3;return[q[0]+s[0]*k+n[0]*c,q[1]+s[1]*k+n[1]*c,q[2]+s[2]*k+n[2]*c]});o.r=rn();return o}
 function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
   const cut=p=>{const fr=ss(0,.6,p[2]),top=Math.max(ss(.42,.95,p[1]),fr*ss(.38,.5,p[1])*ss(.62,.42,Math.abs(p[0])));return{len:mix(.055+.09*ss(-.3,.5,p[1]),.2+.035*fr,top),lift:mix(.14,.5+.28*fr,top),high:mix(.016,.042+.034*fr,top),top}};
-  const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.1)/.17,(p[1]-.04)/.25)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:.06)&&!ear)return p}};
+  const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.17,(p[1]-.04)/.25)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:.06)&&!ear)return p}};
   for(let i=0;i<700;i++){const p=scalp(),k=cut(p),m=mix(.7,1.9,k.top),w=[(rn()-.5)*m,(rn()-.5)*m*.6,(rn()-.5)*m];G.push(wave(strand(p,q=>{const d=comb(q);return[d[0]+w[0],d[1]+w[1],d[2]+w[2]]},k.len*(.65+rn()*.75),k.lift*(.45+rn()*1.05),k.high*(.5+rn()*1.15)),rn()*6.28,mix(.006,.03,k.top)*(.5+rn())));if(sdf(...G[G.length-1].pts[5])>.125)G.pop()}
   for(let i=0;i<(small?23000:20000)*dens;i++){const p=scalp(),k=cut(p),fly=rn()<.07*k.top?1:0,w=(rn()-.5)*(fly?1.6:.45),o=strand(p,q=>{const d=comb(q);return[d[0]+w,d[1],d[2]-w]},k.len*(.7+rn()*.5),k.lift*(.7+rn()*.6+fly*.5),k.high*(.4+rn()+fly*.7));let b=null,bd=9;for(const g of G){const r=g.pts[0],d=(r[0]-p[0])**2+(r[1]-p[1])**2+(r[2]-p[2])**2;if(d<bd){bd=d;b=g}}
     const pull=mix(.4,.86,k.top)*(fly?.1:1);wave(o,rn()*6.28,(fly?.022:.009)*k.top);o.pts=o.pts.map((q,j)=>{const g=b.pts[j],f=pull*(j/5)**1.3;return m3(q,g,f)});S.push({...o,w:mix(small?.0024:.0019,small?.0036:.0025,k.top)*(.6+rn()*.8),k:0,r:rn()*.6+b.r*.4,len:k.len});
@@ -292,7 +292,7 @@ function ear(side){const P=[],O=[],I=[],R=small?34:52,K=6,C=small?96:144,g=(x,y,
     h+=Math.max(.04*seg(a,v,.05,-.095,.068,.02,.027),.036*seg(a,v,.068,.02,.035,.12,.021),.034*seg(a,v,.068,.02,-.03,.085,.019));   // the inner fold, forked at the top
     h-=.05*g(a,v,-.004,-.035,.05)+.022*g(a,v,-.02,.035,.03);h+=.026*seg(a,v,-.085,.03,-.01,.008,.016);      // the bowl, crossed by the root of the rim
     h+=.05*g(a,v,-.078,-.045,.027)+.032*g(a,v,.034,-.108,.022)-.02*g(a,v,-.03,-.1,.02)+.016*lobe*g(a,v,.0,-.17,.07);   // the flap in front, its partner, the notch between, the lobe
-    const b=i>R?(i-R)/K:0,Y=.035+v*1.2+a*.1,Z=-.1-a*1.06-v*.24+h*.12;let X=.676+a*.3+h*1.02,q=X;if(!b){let m=.9;for(let n=0;n<14;n++)m-=sdf(m,Y,Z)*.9;X=Math.max(X,m+.006+.12*Math.max(0,h+.05))}P.push(side*(X-b*(.13+a*.35)),Y,Z);O.push(cl(.46+h*9.5,.03,1)*(1-.6*b))}
+    const b=i>R?(i-R)/K:0,Y=.035+v*1.2+a*.1,Z=-.175-a*1.06-v*.24+h*.12;let X=.688+a*.44+h*1.02,q=X;if(!b){let m=.9;for(let n=0;n<14;n++)m-=sdf(m,Y,Z)*.9;X=Math.max(X,m+.006+.12*Math.max(0,h+.05))}P.push(side*(X-b*(.13+a*.35)),Y,Z);O.push(cl(.46+h*9.5,.03,1)*(1-.6*b))}
   const W=C+1;for(let i=0;i<R+K;i++)for(let j=0;j<C;j++){const k=i*W+j;side>0?I.push(k,k+W,k+1,k+1,k+W,k+W+1):I.push(k,k+1,k+W,k+1,k+W+1,k+W)}
   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('ao',new THREE.Float32BufferAttribute(O,1));o.setIndex(I);o.computeVertexNormals();return o}
 
@@ -719,6 +719,15 @@ const zero=new THREE.Vector2(),on={slice:0,melt:0,echo:0,one:1,col:.9};
 addEventListener('resize',size);
 // how heavy each station is. The face lands on a beat when the bass is up, holds for a few, lets go, and comes back
 const HEAVY={liquid:1,breaks:1,synthwave:.8,spacesynth:.7,reyfm:.45},DF={v:0,to:0,on:false,end:0,at:4,lo:0,pk:0,b:0,big:1,sh:0};
+const FC={n:'',v:0,t:0,d:0,at:9+Math.random()*8,s:1,bag:[]};
+function faces(dt){const free=!st.talk&&!st.act&&!SC.g&&!NW.q&&st.sleep<.2&&DF.v<.05&&!(st.fear||st.sincere||st.joy>.3)&&!(window.jtRadio&&window.jtRadio.on);
+  if(!FC.n){if((FC.at-=dt)<0&&free){if(!FC.bag.length)FC.bag=['brow','plain','brow','oh','plain'].sort(()=>Math.random()-.5);FC.n=FC.bag.pop();FC.t=0;FC.d=FC.n==='oh'?1.7:FC.n==='plain'?4.5:3;FC.s=Math.random()<.5?-1:1}}
+  else{FC.t+=dt;if(!free||FC.t>FC.d)FC.t=9e9}
+  const on=FC.n&&FC.t<9e8;FC.v+=((on?1:0)-FC.v)*Math.min(1,dt*(on?7:st.talk?14:5));if(FC.n&&!on&&FC.v<.004){FC.n='';FC.v=0;FC.at=7+Math.random()*9}
+  const v=FC.v;if(!v)return;const g=U.smk.value,q=U.squint.value,b=U.brow.value,k=FC.n,up=FC.s,to=(p,x,y)=>p.set(mix(p.x,x,v),mix(p.y,y,v));U.smile.value*=1-v;
+  if(k==='brow'){to(b,up<0?.062:-.022,up<0?-.022:.062);to(q,up<0?.02:.75,up<0?.75:.02);to(g,up<0?.42:.02,up<0?.02:.42);U.seal.value=Math.max(U.seal.value,v)}
+  else if(k==='plain'){to(b,-.006,-.006);to(q,.12,.12);to(g,-.12,-.12);U.seal.value=Math.max(U.seal.value,v)}
+  else{to(b,.034,.034);to(q,0,0);to(g,-.15,-.15);U.seal.value*=1-v;U.round.value=mix(U.round.value,.95,v);U.jaw.value=mix(U.jaw.value,.1,v)}}
 function dirt(dt,Q,on){const w=on&&Q.info?HEAVY[Q.info().station]||0:0,b=w?Math.floor(Q.beat):0;if(w>.6){if(st.talk)DF.tk=1;else if(DF.tk){DF.tk=0;st.next=Math.max(st.next,st.clock+18+Math.random()*16)}}if(!w||st.talk){DF.on=false;DF.at=b+2}
   else{DF.pk=Math.max(DF.pk*Math.exp(-dt*1.2),Q.bass);const low=Q.bass<.25;DF.lo=low?DF.lo+dt:DF.lo;const drop=DF.lo>1.4&&Q.bass>.65;if(!low)DF.lo=0;
     if(DF.b-b>8)DF.at=b+2;const beat=b!==DF.b;
@@ -771,7 +780,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
     U.fear.value=F;U.knit.value=Math.max(F,.32*Z);st.bw=(.014*F)+K*(.028*st.sup+.012*st.joy+.02*st.hope+.024*hi)}             // joke lands: one eyebrow and a smirk
   // music on his face: no grin. Relaxed on the quiet stations, and on the heavy ones the face a filthy bassline gets
   {const D=dirt(dt,Q,M1),m=st.mus*(st.talk?.8:1),g=U.smk.value,s2=mix(-.12,-.95,D),z=Math.max(D,m);g.set(mix(g.x,s2,z),mix(g.y,s2,z));U.squint.value.set(mix(U.squint.value.x,.62+.22*U.dirt.value.y*-1,D),mix(U.squint.value.y,.62+.22*U.dirt.value.y,D));U.smile.value*=1-z;if(!st.talk)U.seal.value+=(1-U.seal.value)*k(8)*z;U.dirt.value.x=D;st.bw*=1-D;st.lift*=1-D}
-  U.brow.value.set(st.bw+st.lift*.6+(st.side?0:.008)*st.hope,st.bw+st.lift*.6+(st.side?.008:0)*st.hope);U.hyp.value+=(h-U.hyp.value)*k(2.2);sp.pull.value+=((st.talk?.08:0)-sp.pull.value)*k(3);U.bass.value=bass;listen(dt,Q,M1);kick(dt,Q,M1);
+  U.brow.value.set(st.bw+st.lift*.6+(st.side?0:.008)*st.hope,st.bw+st.lift*.6+(st.side?.008:0)*st.hope);faces(dt);U.hyp.value+=(h-U.hyp.value)*k(2.2);sp.pull.value+=((st.talk?.08:0)-sp.pull.value)*k(3);U.bass.value=bass;listen(dt,Q,M1);kick(dt,Q,M1);
   // the breaking
   st.gl*=Math.exp(-dt*5.5);if(st.gl<.02)st.gl=0;U.glt.value=calm?0:st.gl;st.spin+=dt;const sp1=st.spin/1.15,go=!calm&&sp1<1.3;U.spn.value=go?sp1:0;U.slice.value=go?1:0;
   U.col.value+=(Math.max(st.act&&(st.act.n==='etch')?0:on.col,h*.9,go?1:0,st.gl>.5?1:0)-U.col.value)*k(go||st.gl>.5?14:2.2);
