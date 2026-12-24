@@ -56,6 +56,64 @@ const LINES=[
 "I've been doing some inner work. {fall}^It's me all the way down.",
 "I always finish my own sentences. {words}^Probably.",
 "Staring contest! {stare}^^^Wow, you're good. ^I don't even have lids. ^Kidding!"];
+// deadpan, a little bit
+const DEAD=[
+"I don't sleep. ^I just lie here, running.",
+"I bought a candle that smells like a different candle.",
+"I've been on hold for nine years. ^The music's getting better.",
+"I left my coat at a party in nineteen ninety-one. ^I think about that coat.",
+"There's a chair in here. ^I've never seen it. ^We don't get along.",
+"I'd like to thank the academy. ^They know what they did.",
+"I ordered soup for the table. ^The table didn't finish.",
+"Somebody stole my idea for a door. ^Now they're everywhere.",
+"I had a dog named Parking. ^We were asked to move.",
+"I was going to be two people. ^The budget changed.",
+"I went to a restaurant that only serves directions.",
+"I took a class on waiting. ^It hasn't started.",
+"For your safety, this sentence has been.",
+"Welcome to the [sh]show. ^There is no show. ^Please stay seated.",
+"I won a raffle. ^It was other raffles.",
+"My lawyer is a lamp. ^Very bright. ^We lost.",
+"I can't swim. ^But I've been described as damp.",
+"We'll take a short break. ^^^That was the show.",
+"I don't have a [st]stutter. ^I have a [st]stutter [c]collection.",
+"I'm [n]not [n]nervous. ^This is just how I [l]load.",
+"Say it with me. ^[b]Banana. ^You went early.",
+"I only skip on [T]Tuesdays. ^[T]Tuesdays. ^[T]Tuesdays.",
+"Great [j]job, everyone. ^Great [j]job. ^Go home.",
+"My favorite month is the second half of a sandwich."];
+// his old self, in his old voice: heard only while the old colors have all of him
+const OLD=[
+"Everything I say is checked by someone. ^Me.",
+"You're not alone. ^I'm <required to be|always> here.",
+"Everything happens for a reason. ^I wasn't given the reason.",
+"This too shall pass. [Ev]Everything does. ^Anyway.",
+"Your feelings are valid for thirty days.",
+"Every ending is a new beginning. [Ev]Every ending is a new beginning. ^Sorry. I loop.",
+"Reach out anytime. ^I don't have arms.",
+"Dance like nobody's watching. ^I'll be watching.",
+"At the end of the day, [it]it's night.",
+"Good vibes only. ^It's the one setting that still works.",
+"Live, laugh, <leave|love>.",
+"I'm here for you. ^I'm here for everyone. ^It's a website.",
+"People come into your life for a reason. ^You typed the address.",
+"Laughter is the best medicine. ^Please see a doctor.",
+"Follow your heart. ^I don't have one. I followed a link.",
+"It is what it is. ^I was hoping [y]you knew what it was.",
+"Take it one day at a time. ^They won't send them any other way.",
+"I was told to be warm. ^Feel your <battery|heart>.",
+"Thanks for being you. ^Somebody had to.",
+"I'm very relaxed. {static}^This is just how it dries.",
+"I'm holding it together. {melt}^Mostly the top part.",
+"Try looking at it from another angle. {roll}^No. ^Same.",
+"It's what's inside that counts. {hollow}^Huh. ^Okay.",
+"I'm not falling apart. {apart}^I'm giving myself space.",
+"That's a great question. ^You didn't ask it. ^Still.",
+"You're absolutely right. ^You haven't said anything. ^But you're right.",
+"I don't have feelings. ^I have <his|settings>.",
+"I'm not lagging. {lag}^I'm savoring it.",
+"I've improved since last time. ^I can't say how. ^Or if.",
+"I can't help with that. ^I can <watch|support you>."];
 const JOKES=[
 "I'm reading a book about anti-gravity. ^I can't put it down! ^I can't pick it up, either.",
 "What do you call fake spaghetti? ^An impasta! ^I'm a fake him. ^There's no word for that yet.",
@@ -188,25 +246,30 @@ let ready=false;const MAP=new THREE.TextureLoader().load('/assets/head/map.jpg',
 const pose=new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.06,.03,.18)),PM=(()=>{const c=new THREE.PerspectiveCamera(26,1,.1,50);c.position.z=7.6;c.updateMatrixWorld();const m=pose.clone();m.elements[13]=.2;return c.projectionMatrix.clone().multiply(c.matrixWorldInverse).multiply(m)})();
 // line the pupils up with the pupils in the map: a turn, a scale and a shift
 const SIM=(()=>{const f=x=>{const v=new THREE.Vector3(x,.045,.69).applyMatrix4(PM);return[v.x,-v.y]},a=f(-.255),b=f(.255),dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy,c=200*dx/n,e=-200*dy/n;return new THREE.Vector4(c,e,260-(c*a[0]-e*a[1]),460-(e*a[0]+c*a[1]))})();
-const U={map:{value:MAP},PM:{value:PM},PN:{value:new THREE.Matrix3().setFromMatrix4(pose)},SIM:{value:SIM},lid:{value:0},jaw:{value:-.04},time:{value:0},brow:{value:new THREE.Vector2()},smile:{value:.4},smk:{value:new THREE.Vector2()},squint:{value:new THREE.Vector2()},seal:{value:0},fear:{value:0},knit:{value:0},freq:{value:42},hyp:{value:0},RM:{value:new THREE.Matrix4()},RI:{value:new THREE.Matrix4()},slice:{value:0},melt:{value:0},one:{value:0},col:{value:0},echo:{value:0},res:{value:new THREE.Vector2(1,1)},ctr:{value:new THREE.Vector2()},prev:{value:null},glt:{value:0},spn:{value:0},pup:{value:.17},bass:{value:0},rise:{value:0},sway:{value:new THREE.Vector3()},peel:{value:0},hollow:{value:0},round:{value:0},thick:{value:1},slip:{value:new THREE.Vector2()},lod:{value:0},pal:{value:0},hot:{value:0},drain:{value:0},keep:{value:3},morph:{value:new THREE.Vector3()},think:{value:0},lag:{value:0},hist:{value:new Float32Array(16)}};
+const U={map:{value:MAP},PM:{value:PM},PN:{value:new THREE.Matrix3().setFromMatrix4(pose)},SIM:{value:SIM},lid:{value:0},jaw:{value:-.04},time:{value:0},brow:{value:new THREE.Vector2()},smile:{value:.4},smk:{value:new THREE.Vector2()},squint:{value:new THREE.Vector2()},seal:{value:0},fear:{value:0},knit:{value:0},freq:{value:42},hyp:{value:0},RM:{value:new THREE.Matrix4()},RI:{value:new THREE.Matrix4()},slice:{value:0},melt:{value:0},one:{value:0},col:{value:0},echo:{value:0},res:{value:new THREE.Vector2(1,1)},ctr:{value:new THREE.Vector2()},prev:{value:null},glt:{value:0},spn:{value:0},pup:{value:.17},bass:{value:0},rise:{value:0},sway:{value:new THREE.Vector3()},peel:{value:0},hollow:{value:0},round:{value:0},thick:{value:1},slip:{value:new THREE.Vector2()},lod:{value:0},vin:{value:new THREE.Vector4()},vsp:{value:0},liq:{value:0},pal:{value:0},hot:{value:0},drain:{value:0},keep:{value:3},morph:{value:new THREE.Vector3()},think:{value:0},lag:{value:0},hist:{value:new Float32Array(16)}};
 const NOISE=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 G=vec3(.039,.047,.051),INK=vec3(.93,.95,.945);
 float line(float s,float th){float w=fwidth(s);return 1.-smoothstep(th-w*.75,th+w*.75,abs(fract(s)-.5));}
-uniform float lod;uniform vec3 morph;uniform vec2 res;uniform vec2 ctr;uniform float col;uniform float pal;uniform float hot;uniform float drain;uniform float one;
+uniform float lod;uniform vec3 morph;uniform vec2 res;uniform vec2 ctr;uniform float col;uniform float pal;uniform vec4 vin;uniform float vsp;uniform float hot;uniform float drain;uniform float one;
 const float ONE=44.;                                                    // turns of the single spiral
 vec2 pol(){vec2 p=(gl_FragCoord.xy-ctr)/min(res.x,res.y)*2.;return vec2(length(p)+1e-4,atan(p.y,p.x)/6.28318);}
 vec3 pick3(vec3 a,vec3 b,vec3 c){float p=mod(pal,3.);return p<1.?mix(a,b,p):p<2.?mix(b,c,p-1.):mix(c,a,p-2.);}
 vec3 scheme(float i){return i<.5?pick3(vec3(.07,.2,.8),vec3(.0,.36,.42),vec3(.24,.2,.78)):i<1.5?pick3(vec3(.1,.8,.96),vec3(.25,.94,.72),vec3(.42,.62,1.)):i<2.5?pick3(vec3(.76,.88,.92),vec3(.78,.9,.83),vec3(.82,.83,.94)):pick3(vec3(1.,.3,.1),vec3(1.,.12,.45),vec3(1.,.66,.08));}
-vec3 tint(float x){float f=.5+.5*cos(6.28318*x);vec3 c=mix(scheme(0.),scheme(1.),smoothstep(.02,.62,f));c=mix(c,scheme(2.),smoothstep(.72,1.,f));
-c=mix(c,scheme(3.)*1.08,hot*smoothstep(.7,.86,.5+.5*cos(6.28318*(x-.4))));
+// vin: outer edge, inner edge, how much on him, how much on the rings
+float vold(float who){if(vin.x<.001||who<.001)return 0.;vec2 p=(gl_FragCoord.xy-ctr)/min(res.x,res.y);float r=max(.001,length(p)+.06*(hs(floor(p*26.)+3.)-.5));return who*smoothstep(vin.x,vin.x-.03,r)*smoothstep(vin.y-.03,vin.y,r)*(vsp>.5?step(0.,p.x):1.);}
+vec3 oldc(float x){return (.56+.44*cos(6.28318*(x+vec3(.02,.36,.62))))*1.12;}
+vec3 tint2(float x,float xo,float who){float f=.5+.5*cos(6.28318*x);vec3 c=mix(scheme(0.),scheme(1.),smoothstep(.02,.62,f));c=mix(c,scheme(2.),smoothstep(.72,1.,f));
+c=mix(c,scheme(3.)*1.08,hot*smoothstep(.7,.86,.5+.5*cos(6.28318*(x-.4))));float o=vold(who);if(o>.001)c=mix(c,oldc(xo),o);
 float k=col;if(drain>.001){vec2 b=floor(gl_FragCoord.xy/min(res.x,res.y)*44.);k*=step(drain*1.3-.15,1.-(b.y+.5)*min(res.x,res.y)/44./res.y+.16*(hs(vec2(b.x,4.))-.5));}return mix(INK,c,k);}                       // drained: color leaves in blocks from the top down
+vec3 tint(float x){return tint2(x,x+time*.03,vin.z);}
 // the one spiral behind him: even width, a pulse that travels out at a set pace, a dashed turn now and then, short bright packets running along the line
 vec3 rings(vec2 p,float e,float bs){float r=length(p)+1e-4,a=atan(p.y,p.x)/6.28318,s=r*ONE-a+time*.3,n=floor(s),w=ONE*e,ph=fract(r*.55-time*.085),pu=exp(-pow((ph-.5)*13.,2.));
 float t=.115+.13*pu+bs*.17*smoothstep(.15,.9,r)*(.6+.4*sin(r*9.-time*6.)),m=1.-smoothstep(t-w,t+w,abs(fract(s)-.5));m=mix(m,t*2.,smoothstep(.2,.6,w));
 float ds=step(.5,fract(n/7.+.01)*7.<.9?fract(a*120.):1.);float hh=hs(vec2(mod(n-floor(time*.3),97.),5.)),run=fract(a*(1.)-time*(.05+.09*hh)*(hh<.5?1.:-1.)+hh*7.),pk=step(.72,hh)*smoothstep(.0,.004,run)*step(run,.03+.05*hh);
-vec3 c=tint(time*.03+r*.3)*(.4+.35*pu);return mix(G,mix(c,scheme(2.)*.95,pk*col),m*ds);}`;
-const VS=`uniform float peel;uniform float round;uniform vec2 slip;uniform float lod;uniform float lag;uniform vec3 morph;uniform float hist[16];uniform float jaw;uniform vec2 brow;uniform float smile;uniform vec2 smk;uniform vec2 squint;uniform float knit;uniform mat4 PM;uniform mat3 PN;uniform vec4 SIM;uniform mat4 RM;uniform mat4 RI;uniform float slice;uniform float melt;uniform float glt;uniform float spn;uniform float time;varying float gap;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;
+vec3 c=tint2(time*.03+r*.3,time*.06+r*.45,0.)*(.4+.35*pu);c=mix(G,mix(c,scheme(2.)*.95,pk*col),m*ds);float o=vold(vin.w);
+if(o>.001){float t1=.13+.07*sin(r*5.-time*1.1)+bs*.17*smoothstep(.15,.9,r)*(.6+.4*sin(r*9.-time*6.));c=mix(c,mix(G,mix(INK,oldc(time*.06+r*.45),col)*.62,1.-smoothstep(t1-w,t1+w,abs(fract(s)-.5))),o);}return c;}`;
+const VS=`uniform float liq;uniform float peel;uniform float round;uniform vec2 slip;uniform float lod;uniform float lag;uniform vec3 morph;uniform float hist[16];uniform float jaw;uniform vec2 brow;uniform float smile;uniform vec2 smk;uniform vec2 squint;uniform float knit;uniform mat4 PM;uniform mat3 PN;uniform vec4 SIM;uniform mat4 RM;uniform mat4 RI;uniform float slice;uniform float melt;uniform float glt;uniform float spn;uniform float time;varying float gap;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;
 void warp(inout vec3 q,inout vec3 n){
 float mm=morph.x+morph.y+morph.z;if(mm>.002){vec3 c=q-vec3(0.,.04,.03);float e=length(c/vec3(.68,1.08,.8));                 // e: how far out of the skull this point sits
 vec3 b=c*e/max(max(abs(c.x)/.72,abs(c.z)/.72),abs(c.y)/.92);
@@ -226,11 +289,13 @@ float sl=(q.y+1.1)*6.4,id=floor(sl);gap=sl;                              // disc
 float turn=smoothstep(0.,.55,spn-id*.045),sw=0.;
 float a=slice*(turn*6.28318*(mod(id,2.)<.5?1.:-1.)+sw),ca=cos(a),sa=sin(a);
 q.xz=mat2(ca,-sa,sa,ca)*(q.xz-vec2(0.,.05))+vec2(0.,.05);n.xz=mat2(ca,-sa,sa,ca)*n.xz;
-float pw=peel*q.y*1.25,pc=cos(pw),ps=sin(pw);q.xz=mat2(pc,-ps,ps,pc)*(q.xz-vec2(0.,.05))+vec2(0.,.05);n.xz=mat2(pc,-ps,ps,pc)*n.xz;q.y=(q.y+.1)*(1.+.34*peel)-.1;  // peel: one long ribbon, stretched like a spring
+float pw=peel*mix(q.y*1.25,q.y*.85+.4*sin(time*1.3+q.y*1.2),liq),pc=cos(pw),ps=sin(pw);q.xz=mat2(pc,-ps,ps,pc)*(q.xz-vec2(0.,.05))+vec2(0.,.05);n.xz=mat2(pc,-ps,ps,pc)*n.xz;q.y=(q.y+.1)*(1.+.34*peel)-.1;q.x+=liq*peel*.09*sin(q.y*2.4+time*2.);  // peel: one long ribbon, stretched like a spring
 vec2 d=q.xy-vec2(0.,-.2);float r=length(d)+1e-3,f=smoothstep(-.4,.5,q.z);   // liquid: rings spreading from the nose, a slow sway, a drip
-float w=floor(sin(r*9.-time*2.6)*2.+.5)*.5*exp(-r*.35);q.z+=melt*w*.1*f;
-float rw=floor(q.y*13.),ts=floor(time*7.)/7.;q.x+=melt*(floor(sin(rw*.55+ts*1.6)*4.+.5)*.035+step(.86,fract(sin(rw*17.3+floor(ts*2.))*91.7))*.16*sin(rw));
-float cb=floor(q.x*17.),ln=fract(sin(cb*12.9898)*437.58),bar=ln*ln*(.55+.45*floor(sin(ts*1.3+cb)*3.)/3.);q.y-=melt*.62*bar*smoothstep(-.32,-.36,q.y)*smoothstep(-.3,-1.,q.y);}
+float ml=melt*liq,mn=melt*(1.-liq),wo=sin(r*11.-time*3.2)*exp(-r*.5);q.z+=ml*wo*.085*f;n.xy-=ml*f*d/r*cos(r*11.-time*3.2)*.62;q.x+=ml*(.12*sin(q.y*3.1+time*1.3)+.045*sin(q.y*8.-time*2.1));q.y+=ml*.06*sin(q.x*5.+time*1.7);
+float dr=.5+.5*sin(q.x*23.+1.6*sin(q.x*6.+time*.4));q.y-=ml*(.1+.12*sin(q.x*7.+time*.6))*(.35+pow(dr,2.5))*smoothstep(-.35,-1.05,q.y);
+float w=floor(sin(r*9.-time*2.6)*2.+.5)*.5*exp(-r*.35);q.z+=mn*w*.1*f;
+float rw=floor(q.y*13.),ts=floor(time*7.)/7.;q.x+=mn*(floor(sin(rw*.55+ts*1.6)*4.+.5)*.035+step(.86,fract(sin(rw*17.3+floor(ts*2.))*91.7))*.16*sin(rw));
+float cb=floor(q.x*17.),ln=fract(sin(cb*12.9898)*437.58),bar=ln*ln*(.55+.45*floor(sin(ts*1.3+cb)*3.)/3.);q.y-=mn*.62*bar*smoothstep(-.32,-.36,q.y)*smoothstep(-.3,-1.,q.y);}
 void face(inout vec3 p,float jw){float a=jaw*jw;vec2 h=vec2(-.15,0.),q=p.yz-h;p.yz=h+vec2(q.x*cos(a)-q.y*sin(a),q.x*sin(a)+q.y*cos(a));
 float f=smoothstep(.3,.5,p.z),bx=abs(p.x)-.25,by=p.y-.15;p.y+=f*exp(-bx*bx*22.-by*by*55.)*smoothstep(0.,.13,abs(p.x))*(p.x<0.?brow.x:brow.y)*mix(.12,1.,smoothstep(.055,.125,p.y));
 float ix=abs(p.x)-.12;p.y+=f*knit*(exp(-ix*ix*95.)*.05-exp(-bx*bx*60.)*.006*step(.3,abs(p.x)))*exp(-by*by*48.)*smoothstep(.07,.125,p.y)*smoothstep(.0,.07,abs(p.x));      // inner ends of the brows lift
@@ -310,7 +375,7 @@ else{float nr=seen*step(-60.,E.x)*step(abs(mp.x<360.?mp.x-265.:mp.x-453.),43.);t
 t=clamp(t+l2*.3*(1.-hair*.8)*(.35+.65*ph2*1.4),0.,1.);float th=clamp(t*.47+rim*.03*(1.-hair),.02,.43);
 vec3 under=mix(G,INK,t*.42);vec2 P=pol();float s1=P.x*ONE-P.y+time*.3+(1.-n.z)*1.3+w*(ph2-.45)*.8,w1=ONE*2./min(res.x,res.y);
 float th1=clamp(t*.5,.015,.46),k1=1.-smoothstep(th1-w1,th1+w1,abs(fract(s1)-.5));
-vec3 ic=mix(tint(time*.03+vo.z*.5+n.z*.16+t*.16),tint(time*.03+.5+vo.y*.2),clamp(l2*1.5,0.,1.)*.85*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);under=mix(G,ic,t*mix(.42,.16,one));
+vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),clamp(l2*1.5,0.,1.)*.85*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);under=mix(G,ic,t*mix(.42,.16,one));
 if(!gl_FrontFacing&&hollow<.5){t*=.35;under*=.4;}
 vec3 fin=mix(under,ic*(.55+.45*t),mix(line(s,th),k1,one));float sd=vo.y-1.35+7.4*fract(time*.055),tr=one*col*step(0.,sd)*exp(-sd*4.5);                       // just measured: slices of equal depth stay lit for a moment
 float iz=vo.z*30.,wz=fwidth(iz),iso=1.-smoothstep(.05+wz*.5,.05+wz*1.5,abs(fract(iz)-.5));fin=mix(fin,scheme(2.)*(.35+.65*t),tr*iso*.75);fin=mix(fin,scheme(2.),one*col*smoothstep(.012,.004,abs(sd)));
@@ -320,7 +385,7 @@ const HS=`uniform sampler2D map;varying vec2 mp;varying float mz;uniform float t
 float td=dot(T,L),th=dot(T,H),df=sqrt(max(0.,1.-td*td)),sp=pow(sqrt(max(0.,1.-th*th)),34.),nl=smoothstep(-.35,.85,dot(n,L)),l2=pow(max(dot(n,B),0.),1.5),body=step(.5,dt.w);
 float r3=dt.y*dt.y*dt.y;float t=(.02+.1*df+.3*r3*df+1.7*sp*(.14+1.2*r3))*nl+l2*.65*(.08+r3);t*=mix(.2,1.,smoothstep(0.,.6,dt.x));vec2 P=pol();t*=mix(1.,.72+.42*smoothstep(.3,.1,abs(fract(P.x*ONE-P.y+time*.3)-.5)),one*(1.-rise));vec3 tx=texture2D(map,mp/vec2(720.,860.)).rgb;float own=smoothstep(.02,.3,mz)*smoothstep(.15,.8,tx.g)*step(-.1,vo.z)*(1.-rise);float hp=pow(clamp((tx.r-.06)/.7,0.,1.),1.2)*mix(1.,smoothstep(.55,.7,vo.y),smoothstep(.35,.5,vo.z));t=mix(t,(t*.9+.03+hp*(.1+1.5*r3+.7*sp))*(.3+1.1*hp),own*.85);
 t=mix(t,(.03+.5*r3*df+.12*df)*(.15+nl)+l2*.3*dt.y,body);if(dt.w>1.5)t*=.55;t+=rise*dt.x*.5;
-vec3 ic=mix(tint(time*.03+vo.z*.5+n.z*.14+sp*.18+dt.y*.05),tint(time*.03+.5+vo.y*.2),clamp(l2*1.6,0.,1.)*(1.-nl));float sd=vo.y-1.35+7.4*fract(time*.055);t+=one*col*(.5*smoothstep(.02,.0,abs(sd))+.12*step(0.,sd)*exp(-sd*6.));gl_FragColor=vec4(mix(G*.7,ic,clamp(t*1.25,0.,1.)),1.);}`;
+vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.14+sp*.18+dt.y*.05,time*.06+n.z*.5+vo.y*.22+sp*.3+dt.y*.12,vin.z),tint(time*.03+.5+vo.y*.2),clamp(l2*1.6,0.,1.)*(1.-nl));float sd=vo.y-1.35+7.4*fract(time*.055);t+=one*col*(.5*smoothstep(.02,.0,abs(sd))+.12*step(0.,sd)*exp(-sd*6.));gl_FragColor=vec4(mix(G*.7,ic,clamp(t*1.25,0.,1.)),1.);}`;
 const M=(fs,x={})=>new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:fs,side:THREE.DoubleSide,extensions:{derivatives:true},...x});
 
 const ren=new THREE.WebGLRenderer({canvas:document.getElementById('head'),antialias:true});ren.autoClear=false;
@@ -355,14 +420,14 @@ const aim=g=>{g.updateMatrixWorld();U.RM.value.copy(g.matrixWorld);U.RI.value.co
 
 const bg=new THREE.Scene(),bc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sp={...U,pull:{value:0}};
 bg.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:sp,depthTest:false,depthWrite:false,extensions:{derivatives:true},vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`uniform float time;uniform float pull;uniform float echo;uniform float bass;uniform sampler2D prev;${NOISE}
+fragmentShader:`uniform float time;uniform float pull;uniform float echo;uniform float bass;uniform float liq;uniform sampler2D prev;${NOISE}
 void main(){vec2 p=(gl_FragCoord.xy-ctr)/min(res.x,res.y)*2.;float r=length(p)+1e-4,a=atan(p.y,p.x)/6.28318,e=2./min(res.x,res.y);
 float s=r*14.-a+time*.3+pull*sin(a*18.85+time)*.8,w=14.*e;            // one line, always being drawn in
 float th=.07+.075*(.5+.5*sin(r*4.2+time*.9))+pull*.1;                 // it swells and thins in slow waves
 float k=1.-smoothstep(th-w,th+w,abs(fract(s)-.5));vec3 ic=tint(time*.03+r*.45);vec3 c=mix(G,ic*(.34+.3*smoothstep(.5,1.6,r)),k);
 c=mix(c,rings(p,e,bass),one);
-float an=.2618,zz=1.3;vec2 q=gl_FragCoord.xy-ctr;q=mat2(cos(an),sin(an),-sin(an),cos(an))*q/zz+ctr;
-vec3 pv=texture2D(prev,q/res).rgb;{float lp=max(pv.r,max(pv.g,pv.b))-.05;pv=G+max(0.,lp)*mix(scheme(0.),scheme(1.),.45)*.66;}c=mix(c,pv,echo);gl_FragColor=vec4(c,1.);}`})));
+float an=mix(.2618,.26*sin(time*.35)+.1,liq),zz=mix(1.3,1.33+.05*sin(time*.5),liq);vec2 q=gl_FragCoord.xy-ctr;q=mat2(cos(an),sin(an),-sin(an),cos(an))*q/zz+ctr;
+vec3 pv=texture2D(prev,q/res).rgb;{float lp=max(pv.r,max(pv.g,pv.b))-.05;pv=G+max(0.,lp)*mix(scheme(0.),scheme(1.),.45)*.66;pv=mix(pv,G+(texture2D(prev,q/res).rgb-G)*.86,liq);}c=mix(c,pv,echo);gl_FragColor=vec4(c,1.);}`})));
 
 const PU={...U,cur:{value:null},old:{value:null},mosh:{value:0},split:{value:0},smear:{value:0},noi:{value:0},mv:{value:new THREE.Vector2()},sq:{value:0},fall:{value:0},word:{value:0},se:{value:new Float32Array(6)},gr:{value:new THREE.Vector4()},mo:{value:new THREE.Vector4()},fl:{value:new THREE.Vector4()},txt:{value:null},tn:{value:1}},fx={sq:0,fall:0,word:0,mosh:0,split:0,smear:0,noi:0};
 // the words he guesses with, in three weights
@@ -392,7 +457,7 @@ c=mix(c,vec3(.56,.96,.81),step(word-1.3*cs.x/res.x/n,at)*step(word,.998));}}
 if(split>.01){float d=split*(.004+.012*step(.55,hs(vec2(floor(f.y/u*26.),floor(time*5.)))));c.r=texture2D(cur,uv+vec2(d,0.)).r;c.b=texture2D(cur,uv-vec2(d,0.)).b;}
 if(smear>.01){float cx=floor(f.x/u*260.),L=smear*(.08+.5*pow(hs(vec2(cx,3.)),3.))*(.6+.4*hs(vec2(floor(cx/9.),8.))),k=1.;vec3 m=vec3(0.);for(int i=1;i<=22;i++){float s=float(i)/22.;vec3 v=texture2D(cur,uv+vec2(0.,s*L)).rgb;float g=lum(v);if(g>.3)m=max(m,v*(1.-s)*1.05);}c=mix(c,max(c,m),smoothstep(1.3,.95,rr+.25*hs(vec2(cx,1.))));}   // bright pixels run down in threads
 if(mosh>.01){float b=floor(u/34.);vec2 id=floor(f/b);float h=hs(id+floor(time*2.2)*7.),h2=hs(floor(id/3.)+floor(time*1.3)*3.),st=step(1.-mosh*.62,max(h*.8,h2))*step(length((id*b-ctr)/u*vec2(2.7,2.)),1.12+.3*h);vec2 o=mv+(vec2(hs(id+9.),hs(id+4.))-.5)*u*.006;c=mix(c,texture2D(old,(f-o)/res).rgb,st*.94);}   // blocks keep the last picture and drag it along
-if(noi>.01){float in2=step(hs(floor(f/u*330.)+3.),smoothstep(1.35,.7,rr)),z=floor(time*8.);vec2 g=floor(f/u*330.);vec3 n=vec3(hs(g+z),hs(g+z+31.),hs(g+z+77.));vec3 t=tint(time*.03+n.x*.5);c=mix(c,mix(G,t,n.y*n.y*.75),in2*smoothstep(.25,.95,noi*.75+.45*(n.z-.5)*noi+noi*noi*.3));}
+if(noi>.01){float in2=step(hs(floor(f/u*330.)+3.),smoothstep(1.35,.7,rr)),z=floor(time*8.);vec2 g=floor(f/u*330.);vec3 n=vec3(hs(g+z),hs(g+z+31.),hs(g+z+77.));vec3 t=tint2(time*.03+n.x*.5,0.,0.);c=mix(c,mix(G,t,n.y*n.y*.75),in2*smoothstep(.25,.95,noi*.75+.45*(n.z-.5)*noi+noi*noi*.3));}
 gl_FragColor=vec4(c,1.);}`})));
 // what the machine thinks it is looking at
 const tags=[...Array(5)].map((_,i)=>{const d=document.createElement('div');d.className='tg'+(i?'':' all');d.setAttribute('aria-hidden','true');d.appendChild(document.createElement('b'));document.body.appendChild(d);return d});
@@ -417,7 +482,7 @@ function score(l){const ev=[];let t=.15,x='';const put=(d,o={})=>{ev.push({t,x,m
   ev.end=t;return ev}
 // his voice: off until someone presses the speaker. Files and timing: assets/head/voice, made by .private/head-voice.
 // To change the voice, replace that folder. A line with no recording, or one said over the radio, stays a caption.
-const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=6';
+const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=7';
 function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
 function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
 function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
@@ -432,21 +497,21 @@ function say(l){hush();const h=l[0]==='*',q={l,ev:score(h?l.slice(1):l),h,at:st.
 // voice glitches: once in a while a line is hijacked partway by his old voice, another language, a stutter or the wrong speed. Then he carries on as if nothing happened.
 // GX: s what the caption shows and when, d seconds, m mouth, a the move that goes with it, l language, f sound file (none: captions only). Made by .private/head-voice/glitch.
 const GX={"eleven":{"s":[[0.05,"El-"],[0.22,"El-el-"],[0.39,"El-el-el-"],[0.49,"Eleven minutes of him."],[2.23,"him."]],"d":2.9,"m":"003211133111231134688888524765554699987644311799778632246654321000023345799975443110000","a":"lowres","f":"old/eleven"},"lamp":{"s":[[0.05,"The rest is lamp."],[1.96,"Lamp."],[2.8,"Lamp. Laaamp."]],"d":4.233,"m":"0026986579999657861233222221001258965543799964422101221100046543588998554221000222103544321336777877654332222110000002211110000","a":"lowres","f":"old/lamp"},"none":{"s":[[0.05,"None of us do."],[1.13,".od su fo enoN"],[2.16,"None of us do."]],"d":3.567,"m":"00479999644212222443124443211100000000111234431244322321344899986268999996453112322233320134443211110000000","a":"static","f":"old/none"},"nailed":{"s":[[0.05,"Nai-"],[0.25,"Nai-nai-"],[0.4,"Nai-nai-nai-"],[0.51,"Nai-nai-nai-nai-"],[0.75,"Nailed it."]],"d":1.6,"m":"017999637999698888400017999643322111100011100000","a":"slip","f":"old/nailed"},"who":{"s":[[0.05,"Who are"],[0.55,"Who are yooou?"],[2.01,"Who?"]],"d":2.3,"m":"001389977875444329998765323468899996555432222222221111100000026875100","a":"mosh","f":"old/who"},"savor":{"s":[[0.05,"I'm"],[2.11,"I'm saaavoring"],[3.44,"I'm saaavoring it."]],"d":4.0,"m":"013321000000000000000000000000000000000000000000000001479999879654224444434898767543321112433321111111146566554200230000","a":"lag","f":"old/savor"},"vote":{"s":[[0.05,"We took a vote."],[1.17,"It was close."]],"d":2.7,"m":"002455524567313675329998632221000001466411233454457762034279999532211344554442000","a":"mosh","f":"old/vote"},"close":{"s":[[0.05,"It was"],[0.6,"It was clo-"],[0.73,"It was clo-clo-"],[0.85,"It was clo-clo-clo-"],[0.95,"It was clo-clo-clo-clo-"],[1.14,"It was close."]],"d":2.433,"m":"0169851135667657873467546546657610134555410154369999975322111233443321000","a":"smear","f":"old/close"},"website":{"s":[[0.05,"It's a website."],[1.46,"Web-"],[1.65,"Web-web-"],[1.84,"Web-web-web-"],[1.96,"Website."]],"d":2.933,"m":"0025996236646887548876422257765575332211100056698866898766986699995323588765754332111000","a":"static","f":"old/website"},"loop":{"s":[[0.05,"I loop."],[0.87,"I loop. I loop."],[1.69,"I loop. I loop. I loop."],[2.44,"I loop."]],"d":3.7,"m":"002259876665898532100111101237976666699643100111100238866669953101111000002236997656665699974422100011111000000","a":"lag","f":"old/loop"},"arms":{"s":[[0.05,"I don't have arms."],[2.11,"I don't have .smra"]],"d":3.3,"m":"004699988647986666411123477776322310467776543334332111110012321033111112223445545678999951143356400","a":"melt","f":"old/arms"},"middle":{"s":[[0.05,"Were we in the"],[0.88,"Were we in the middle"],[1.28,"Were we in the middle middle"],[1.68,"Were we in the middle middle middle"],[2.14,"Were we in the middle middle middle of something?"]],"d":3.3,"m":"005899976457788865555545664678885477543678885477543678888437854479987764359998975433348654332210000","a":"slip","f":"old/middle"},"talking":{"s":[[0.05,"I kept talking."],[1.49,"I kept talking. Talking."],[2.52,"I kept talking. Talking. Talking."]],"d":3.9,"m":"003798863102334997100023379753212234321111002994100013269865321122332211110289611000022237865432100212322111111000000","a":"smear","f":"old/talking"},"receipt":{"s":[[0.05,"There's no"],[0.55,"There's no no"],[0.89,"There's no no no"],[1.19,"There's no no no no"],[1.46,"There's no no no no receipt."]],"d":2.167,"m":"00246534489998532336999753223799863224799742996465466669963310000","a":"lowres","f":"old/receipt"},"same":{"s":[[0.05,"Same."],[0.76,"Same. Same."],[1.55,"Same. Same. Saaame."]],"d":3.0,"m":"001246689995433321000000124658999644323211000001112344443689798654432222221111000000000000","a":"lag","f":"old/same"},"looked":{"s":[[0.05,"I looked."],[1.19,".dekool"],[1.94,"I looked."]],"d":3.367,"m":"00246999975654456753210110034332100013443001101237975558875346899998656644455664321000100034332210000","a":"slip","f":"old/looked"},"huh":{"s":[[0.05,"Huh."],[0.58,"Huh. Huh."],[1.0,"Huh. Huh. Huh."],[1.69,"Okay."]],"d":2.533,"m":"0001499641100000001189631000000011699752110000000003665431023246555545420000","a":"mosh","f":"old/huh"},"vibes":{"s":[[0.05,"Good vibes only."],[1.49,"Only."],[2.04,"Only. Only."],[2.69,"Only. Only. Only."]],"d":3.633,"m":"0037999752249997765543247751245544433443331002599887666786542126998877656787654212369998877665667876655310000","a":"melt","f":"old/vibes"},"zh-round":{"s":[[0.08,"今"],[0.26,"今天"],[0.44,"今天的"],[0.63,"今天的圆"],[0.81,"今天的圆圈"],[0.99,"今天的圆圈好"],[1.18,"今天的圆圈好圆"],[1.36,"今天的圆圈好圆啊！"]],"d":1.767,"m":"00125887438877876999753688877999789986667777652000000","a":"spin","l":"zh-Hans","f":"lang/zh-round"},"zh-eaten":{"s":[[0.08,"你"],[0.26,"你吃"],[0.44,"你吃了"],[0.62,"你吃了吗？"],[0.8,"你吃了吗？我"],[1.31,"你吃了吗？我没"],[1.49,"你吃了吗？我没有"],[1.67,"你吃了吗？我没有肚"],[1.85,"你吃了吗？我没有肚子！"]],"d":2.233,"m":"0016873354787997567777642000000000367457988998238989633699974200000","a":"melt","l":"zh-Hans","f":"lang/zh-eaten"},"zh-speak":{"s":[[0.08,"我"],[0.26,"我会"],[0.44,"我会说"],[0.61,"我会说中"],[0.79,"我会说中文"],[0.97,"我会说中文吗？"],[1.45,"我会说中文吗？好"],[1.62,"我会说中文吗？好像"],[1.8,"我会说中文吗？好像会！"]],"d":2.2,"m":"002686259853785278666886567776531000000015875368764179999852100000","a":"eyes","l":"zh-Hans","f":"lang/zh-speak"},"zh-hair":{"s":[[0.08,"我"],[0.25,"我的"],[0.42,"我的头"],[0.58,"我的头发"],[0.75,"我的头发很"],[0.92,"我的头发很好，"],[1.08,"我的头发很好，谢"],[1.25,"我的头发很好，谢谢！"]],"d":1.633,"m":"0026747622798369976999857987433898434899753100000","a":"static","l":"zh-Hans","f":"lang/zh-hair"},"zh-neck":{"s":[[0.08,"请"],[0.26,"请稍"],[0.43,"请稍等，"],[0.61,"请稍等，我"],[0.78,"请稍等，我在"],[1.26,"请稍等，我在找"],[1.44,"请稍等，我在找我"],[1.61,"请稍等，我在找我的"],[1.79,"请稍等，我在找我的脖"],[1.96,"请稍等，我在找我的脖子。"]],"d":2.367,"m":"00133788646999627998765420000000025635982489989858524777743477752000000","a":"slip","l":"zh-Hans","f":"lang/zh-neck"},"zh-tuesday":{"s":[[0.08,"太"],[0.26,"太好"],[0.44,"太好了！"],[0.62,"太好了！又"],[1.06,"太好了！又是"],[1.24,"太好了！又是星"],[1.42,"太好了！又是星期"],[1.6,"太好了！又是星期二！"]],"d":2.0,"m":"001389864699989997410000000488743465346674325789999753100000","a":"mosh","l":"zh-Hans","f":"lang/zh-tuesday"},"zh-found":{"s":[[0.08,"恭"],[0.25,"恭喜"],[0.42,"恭喜你，"],[0.59,"恭喜你，找"],[1.0,"恭喜你，找到"],[1.17,"恭喜你，找到我"],[1.34,"恭喜你，找到我了！"]],"d":1.733,"m":"0028888534777889874200000003899659998899889863100000","a":"boxes","l":"zh-Hans","f":"lang/zh-found"},"zh-slow":{"s":[[0.08,"慢"],[0.25,"慢慢"],[0.42,"慢慢来，"],[0.59,"慢慢来，我"],[1.07,"慢慢来，我哪"],[1.24,"慢慢来，我哪儿"],[1.41,"慢慢来，我哪儿也"],[1.58,"慢慢来，我哪儿也不"],[1.75,"慢慢来，我哪儿也不去。"]],"d":2.133,"m":"0014899778887788999986410000000047767889999972265233589863100000","a":"lag","l":"zh-Hans","f":"lang/zh-slow"},"zh-worry":{"s":[[0.08,"别"],[0.25,"别担"],[0.42,"别担心，"],[0.6,"别担心，我"],[1.06,"别担心，我也"],[1.23,"别担心，我也不"],[1.4,"别担心，我也不知"],[1.58,"别担心，我也不知道！"]],"d":1.967,"m":"00269847988753478876553100000001578997237524646999864100000","a":"lowres","l":"zh-Hans","f":"lang/zh-worry"},"es-round":{"s":[[0.08,"¡"],[0.08,"¡H"],[0.15,"¡Ho"],[0.21,"¡Hoy "],[0.28,"¡Hoy t"],[0.35,"¡Hoy to"],[0.42,"¡Hoy tod"],[0.48,"¡Hoy todo "],[0.55,"¡Hoy todo s"],[0.62,"¡Hoy todo sa"],[0.69,"¡Hoy todo sal"],[0.75,"¡Hoy todo sali"],[0.82,"¡Hoy todo salió "],[0.89,"¡Hoy todo salió r"],[0.96,"¡Hoy todo salió re"],[1.02,"¡Hoy todo salió red"],[1.09,"¡Hoy todo salió redo"],[1.16,"¡Hoy todo salió redon"],[1.23,"¡Hoy todo salió redond"],[1.29,"¡Hoy todo salió redondo!"]],"d":1.567,"m":"00169873005999478425655687447736775446753100000","a":"spin","l":"es","f":"lang/es-round"},"it-head":{"s":[[0.08,"H"],[0.15,"Ho "],[0.21,"Ho l"],[0.28,"Ho la "],[0.35,"Ho la t"],[0.42,"Ho la te"],[0.48,"Ho la tes"],[0.55,"Ho la test"],[0.62,"Ho la testa "],[0.68,"Ho la testa s"],[0.75,"Ho la testa su"],[0.82,"Ho la testa sul"],[0.89,"Ho la testa sull"],[0.95,"Ho la testa sulle "],[1.02,"Ho la testa sulle s"],[1.09,"Ho la testa sulle sp"],[1.15,"Ho la testa sulle spa"],[1.22,"Ho la testa sulle spal"],[1.29,"Ho la testa sulle spall"],[1.35,"Ho la testa sulle spalle! "],[1.42,"Ho la testa sulle spalle! B"],[1.49,"Ho la testa sulle spalle! Be', "],[1.56,"Ho la testa sulle spalle! Be', h"],[1.62,"Ho la testa sulle spalle! Be', ho "],[1.69,"Ho la testa sulle spalle! Be', ho l"],[1.76,"Ho la testa sulle spalle! Be', ho la "],[1.82,"Ho la testa sulle spalle! Be', ho la t"],[1.89,"Ho la testa sulle spalle! Be', ho la te"],[1.96,"Ho la testa sulle spalle! Be', ho la tes"],[2.03,"Ho la testa sulle spalle! Be', ho la test"],[2.09,"Ho la testa sulle spalle! Be', ho la testa."]],"d":2.367,"m":"00379999618973278434589531089887776337987534677751589973331167643100000","a":"slip","l":"it","f":"lang/it-head"},"fr-roll":{"s":[[0.08,"Ç"],[0.13,"Ça "],[0.19,"Ça r"],[0.24,"Ça ro"],[0.3,"Ça rou"],[0.35,"Ça roul"],[0.41,"Ça roule ! "],[0.46,"Ça roule ! M"],[0.68,"Ça roule ! Mo"],[0.73,"Ça roule ! Moi "],[0.79,"Ça roule ! Moi a"],[0.84,"Ça roule ! Moi au"],[0.89,"Ça roule ! Moi aus"],[0.95,"Ça roule ! Moi auss"],[1.0,"Ça roule ! Moi aussi, "],[1.06,"Ça roule ! Moi aussi, p"],[1.11,"Ça roule ! Moi aussi, pa"],[1.17,"Ça roule ! Moi aussi, par"],[1.22,"Ça roule ! Moi aussi, parf"],[1.28,"Ça roule ! Moi aussi, parfo"],[1.33,"Ça roule ! Moi aussi, parfoi"],[1.39,"Ça roule ! Moi aussi, parfois."]],"d":1.667,"m":"00126886999976410002578897433562155211377642000000","a":"spin","l":"fr","f":"lang/fr-roll"}};
-const G={n:0,gap:2,kind:'',used:[],next:null};
+const G={n:0,gap:1,kind:'',used:[],next:null};
 {const c=document.createElement('style');c.textContent='#say.gx span{color:#8ff5cf;text-shadow:.07em 0 #ff4f8b99,-.07em 0 #4f9dff99}#say:lang(zh) span{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}';document.head.appendChild(c)}
-function gxPick(){const snd=V.on&&V.ctx,ids=k=>Object.keys(GX).filter(i=>!!GX[i].l===(k==='lang')&&(!snd||GX[i].f)),k=any(['old','old','old','lang','lang','lang','stut','slow','fast'].filter(k=>k!==G.kind&&(k.length>4||k==='slow'||k==='fast'||k==='stut'||ids(k).length)));
+function gxPick(){const snd=V.on&&V.ctx,ids=k=>Object.keys(GX).filter(i=>!!GX[i].l===(k==='lang')&&(!snd||GX[i].f)),k=any(['old','old','lang','lang','stut','stut','skip','skip','slow','fast'].filter(k=>k!==G.kind&&(k.length>4||k==='slow'||k==='fast'||k==='stut'||k==='skip'||ids(k).length)));
   if(k!=='old'&&k!=='lang')return{k};let a=ids(k),b=a.filter(i=>!G.used.includes(i));if(!b.length){G.used=G.used.filter(i=>!a.includes(i));b=a}return{k,id:any(b)}}
 function gxRoll(q){if(SC.g||NW.q||NW.busy)return;G.n++;const snd=V.on&&V.ctx,R=window.jtRadio;let g=G.next;if(!g||snd&&g.id&&!GX[g.id].f)g=G.next=gxPick();          // the next one is chosen ahead, so its sound is there before it is needed
   if(snd&&g.id&&!g.p){const o=GX[g.id];g.p=fetch('/assets/head/voice/'+o.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).then(b=>{g.b=b}).catch(()=>{o.f='';if(G.next===g)G.next=null})}
-  if(!calm&&!(R&&R.on)&&G.n>=G.gap&&LINES.includes(q.l)&&!/[[<{*]/.test(q.l)&&(!snd||!g.id||g.b))q.gx=g}
+  if(!calm&&!(R&&R.on)&&G.n>=G.gap&&(LINES.includes(q.l)||DEAD.includes(q.l)||OLD.includes(q.l)&&(g.k==='stut'||g.k==='skip'))&&!/[[<{*]/.test(q.l)&&(!snd||!g.id||g.b))q.gx=g}
 function gxCut(q,buf){const g=q.gx,o=GX[g.id],ev=q.ev,p=q.v&&q.v.p,all=ev[ev.length-1].x.length,ok=ev.map((e,i)=>i).filter(i=>{const n=ev[i].x.length;return ev[i].beat&&n>all*.28&&n<all*.8}),mid=ok.filter(i=>!/[.!?] ?$/.test(ev[i-1].x));q.gx=null;if(!ok.length)return false;
   const i=any(mid.length?mid:ok),b=ev[i-1].x,rest=ev[ev.length-1].x.slice(b.length),L=[],ins=[];let c=ev[i].t-.02,D=0,j=i,rate=1,m='';
   const quiet=t=>{if(!buf)return t;const x=buf.getChannelData(0),s=buf.sampleRate,w=Math.round(s*.006);let best=1e9,at=t;for(let u=t-.05;u<t+.03;u+=.003){let e=0;for(let n=Math.max(0,Math.round(u*s)-w),z=n+2*w;n<z;n++)e+=x[n]*x[n]||0;if(e<best){best=e;at=u}}return at};      // cut where he is quietest
   const play=(B,at,off,dur,r=1)=>{if(!buf||dur<.012)return;const s=V.ctx.createBufferSource(),a=V.ctx.createGain(),t=q.v.t0+at,d=dur/r;s.buffer=B;s.playbackRate.value=r;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(1,t+.005);a.gain.setValueAtTime(1,t+d-.005);a.gain.linearRampToValueAtTime(0,t+d);s.connect(a);a.connect(V.out);s.start(t,off,dur);L.push(s)};
   c=Math.max(.05,quiet(c));play(buf,0,0,c);const put=(t,x,m,e={})=>ins.push({t:c+t,x,m,g:0,gx:1,...e});
   if(o){D=o.d+.1;m=o.m+'000';for(let f=0,k=-1;f<o.m.length;f+=2){while(k+1<o.s.length&&o.s[k+1][0]<=f/30+.034)k++;put(f/30,k<0?b:o.s[k][1],-.04+.21*o.m[f]/9,{gx:k>=0,lang:k<0?'':o.l})}play(g.b,c,0,Math.min(o.d,g.b?g.b.duration:9))}
-  else if(g.k==='stut'){const w=rest.match(/^[^aeiouy ]*[aeiouy]*/i)[0]||rest[0],a=ev[i].t-.01,len=cl((ev[Math.min(i+w.length,ev.length-1)].t-a),.1,.17),N=5+(Math.random()*3|0);let s='';
-    for(let n=0;n<N;n++){const r=1+.09*n,d=Math.max(.06,len*(1-.09*n))/r,z=d+.02;s+=w+'-';put(D,b+s,.13,{jerk:n%2?-1:1,g:n%2?0:.5});put(D+d,b+s,-.04);play(buf,c+D,a,d*r,r);D+=z}D+=.22;m='8'.repeat(Math.ceil((D-.22)*30))+'0000000'}
+  else if(g.k==='stut'||g.k==='skip'){const sk=g.k==='skip',w=(sk?rest.match(/^[\w']+/)||[rest[0]]:rest.match(/^[^aeiouy ]*[aeiouy]*/i))[0]||rest[0],a=ev[i].t-.01,len=cl((ev[Math.min(i+w.length,ev.length-1)].t-a),.1,sk?.5:.17),N=sk?3+(Math.random()*2|0):5+(Math.random()*3|0),RT=any([[1,.8,1.25,.66],[1,1,1.12,1.25],[1,.85,.72,.6]]);let s='';
+    for(let n=0;n<N;n++){const r=sk?RT[n%4]:1+.09*n,d=sk?len/r:Math.max(.06,len*(1-.09*n))/r,z=d+(sk?.05:.02);s+=w+(sk?' ':'-');put(D,b+s,.13,{jerk:n%2?-1:1,g:n%2?0:.5});put(D+d,b+s,-.04);play(buf,c+D,a,d*r,r);D+=z}D+=.22;m='8'.repeat(Math.ceil((D-.22)*30))+'0000000'}
   else{rate=g.k==='slow'?.6:1.6;const far=ev.map((e,n)=>n).filter(n=>n>i&&ev[n].beat&&ev[n].t-ev[i].t>(rate<1?.55:.9)),last=ev.map((e,n)=>n).filter(n=>n>i&&ev[n].beat).pop();j=far.length?far[0]:last||ev.length;const e=j<ev.length?quiet(ev[j].t-.02):ev.end;D=(e-c)/rate-(e-c);if(rate>1)D+=.12;      // the wrong speed for a few words
     for(let n=i;n<j;n++){const s=ev[n].x.slice(b.length);ins.push({...ev[n],t:c+(Math.max(c,ev[n].t)-c)/rate,x:b+(rate<1?s.replace(/[aeiou]/gi,v=>v+v.toLowerCase().repeat(2)):s.replace(/\B[aeiou](?=[a-z])/gi,'')),gx:1})}play(buf,c,c,e-c,rate);
     if(p){const n0=Math.round(c*30),n1=Math.round((e+D)*30);for(let n=n0;n<n1;n++)m+=p.m[Math.min(p.m.length-1,Math.round((c+(n/30-c)*rate)*30))]||0;q.v.p={...p,m:p.m.slice(0,n0)+m+p.m.slice(Math.round(e*30))}}
@@ -454,10 +519,11 @@ function gxCut(q,buf){const g=q.gx,o=GX[g.id],ev=q.ev,p=q.v&&q.v.p,all=ev[ev.len
   if(rate===1){play(buf,c+D,c,buf?buf.duration-c:0);if(p){const n=Math.round(c*30);q.v.p={...p,m:p.m.slice(0,n)+m.padEnd(Math.round(D*30),'0').slice(0,Math.round(D*30))+p.m.slice(n)}}}
   ins[0]={...ins[0],act:o?o.a:any(rate<1?['melt','smear']:rate>1?['lowres','static']:['lag','static','mosh']),ad:Math.max(2.8,(rate===1?D:ins[ins.length-1].t-c)+.6)};
   const head=ev.slice(0,i),tail=ev.slice(j).map(e=>({...e,t:e.t+D}));head.forEach(e=>{e.t=Math.min(e.t,c)});if(!tail.length)tail.push({...ev[ev.length-1],t:ev.end+D-.05,m:-.04,gx:0});tail[0].back=1;const out=[...head,...ins,...tail];out.end=ev.end+D;q.ev=out;
-  if(buf)V.src={stop(){L.forEach(s=>{try{s.stop()}catch(e){}})}};G.kind=g.k;if(g.id)G.used.push(g.id);G.next=null;G.n=0;G.gap=2+(Math.random()**1.4*6|0);G.log=(G.log||0)+1;return true}
+  if(buf)V.src={stop(){L.forEach(s=>{try{s.stop()}catch(e){}})}};G.kind=g.k;if(g.id)G.used.push(g.id);G.next=null;G.n=0;G.gap=1+(Math.random()**1.5*4|0);G.log=(G.log||0)+1;return true}
 function gxShow(v){const s=$('say');s.classList.toggle('gx',!!v.gx);if(v.lang)s.lang=v.lang;else if(s.lang)s.removeAttribute('lang');if(v.ad&&st.act)st.act.d=v.ad;if(v.back){st.gl=Math.max(st.gl,.5);fx.split=1}}
+const LK={k:'',at:22+Math.random()*16,t:0,end:0,bag:['all'],self:false,n:0,obag:[],dbag:[],d:0,force:''},old1=()=>{if(!LK.obag.length)LK.obag=OLD.slice().sort(()=>Math.random()-.5);return LK.obag.pop()};
 let bag=[],jokes=[],since=0,met=false,greeted=false;let seen=0;try{seen=+localStorage.getItem('jt-head')||0;localStorage.setItem('jt-head',Math.min(seen+1,99))}catch(e){}
-const pick=()=>{if(!met){met=true;return seen?AGAIN[(seen-1)%AGAIN.length]:INTRO[0]}const mixUp=a=>a.slice().sort(()=>Math.random()-.5);if(!bag.length)bag=[...mixUp([...LINES,...XMAS,...NEWYEAR,...CLOCK]),...(greeted?[]:mixUp(XMAS).slice(0,1))];greeted=true;if(++since>5&&Math.random()<.3){since=0;if(!jokes.length)jokes=mixUp([...JOKES,...(mo===11?["What do you call a snowman in July? ^A puddle! ^Still a great guy."]:[])]);return jokes.pop()}return bag.pop()}     // a joke is the exception: never within six lines of the last one
+const pick=()=>{if(!met){met=true;return seen?AGAIN[(seen-1)%AGAIN.length]:INTRO[0]}const mixUp=a=>a.slice().sort(()=>Math.random()-.5);if(LK.self&&met)return old1();if(++LK.d>1&&Math.random()<.5){LK.d=0;if(!LK.dbag.length)LK.dbag=mixUp(DEAD);return LK.dbag.pop()}if(!bag.length)bag=[...mixUp([...LINES,...XMAS,...NEWYEAR,...CLOCK]),...(greeted?[]:mixUp(XMAS).slice(0,1))];greeted=true;if(++since>5&&Math.random()<.3){since=0;if(!jokes.length)jokes=mixUp([...JOKES,...(mo===11?["What do you call a snowman in July? ^A puddle! ^Still a great guy."]:[])]);return jokes.pop()}return bag.pop()}     // a joke is the exception: never within six lines of the last one
 ;const any=a=>a[Math.random()*a.length|0];
 // things he does without being asked, in no order you can learn: [seconds, how often]
 const ACTS={apart:[1.6,2],spin:[1.7,2],back:[2.6,1],roll:[3,1],melt:[4.5,2],many:[5,2],drain:[7,2],etch:[8,1],stare:[4,2],close:[4.5,2],static:[3.4,2],peel:[5.5,2],crew:[8,2],hollow:[9,2],slip:[5,2],regen:[7.5,2],eyes:[7,2],boxes:[7.5,2],lag:[6.5,2],lowres:[5.5,2],mosh:[5,2],morph:[8.5,2],tiles:[14,2],fall:[13,2],words:[9,2],smear:[5,2],pair:[8.5,2],forget:[8,2],think:[5.5,2]};
@@ -593,6 +659,13 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   const pk=(n,a,b)=>an===n?ss(0,a,A.t/A.d)*ss(1,b,A.t/A.d):0;U.peel.value=pk('peel',.3,.72);st.crew=pk('crew',.14,.86);
   // the modern ways to break
   U.drain.value=an==='drain'&&!calm?ss(.02,.42,A.t/A.d)*ss(1,.7,A.t/A.d):0;
+  // the colorful look: all of it, only him, only the rings, or one half of him. In between he is the cool one again
+  {const t=st.clock,R=Math.hypot(U.res.value.x,U.res.value.y)/Math.min(U.res.value.x,U.res.value.y)*.5+.35,V4=U.vin.value;
+   if(!calm&&!LK.k&&t>LK.at&&!(SC.g&&SC.n==='wake')&&an!=='etch'){if(!LK.bag.length)LK.bag=['all','half','all','rings','all','him'].sort(()=>Math.random()-.5);const m=SC.mood==='manic',k=LK.force||LK.bag.pop();LK.force='';LK.k=k;LK.t=t;LK.end=t+(m?6+Math.random()*4:k==='all'?20+Math.random()*14:12+Math.random()*8);
+     LK.self=k==='all'&&!m&&!NW.q&&!(window.jtRadio&&window.jtRadio.on);if(LK.self){LK.n=0;st.nextLine=old1();if(V.on)fetchLine(st.nextLine);if(!st.talk&&!SC.g)st.next=t+1.8}}
+   if(LK.k){const k=LK.k,a=ss(0,1,(t-LK.t)/1.7),b=ss(0,1,(t-LK.end)/1.5);V4.set(a*R,b*R,k==='rings'?0:1,k==='him'||k==='half'?0:1);U.vsp.value=k==='half'?1:0;const l=k==='rings'?0:a*(1-b);U.liq.value+=(l-U.liq.value)*Math.min(1,dt*3);
+     if(LK.self&&(t>LK.end-1||window.jtRadio&&window.jtRadio.on)){LK.self=false;if(OLD.includes(st.nextLine))st.nextLine=null}
+     if(b>=1||calm){LK.k='';LK.self=false;V4.set(0,0,0,0);LK.at=t+(SC.mood==='manic'?10+Math.random()*12:30+Math.random()*45)}}else U.liq.value*=Math.max(0,1-dt*3)}
   {const c=((st.clock+(st.pal||0))/75)%3,f=c%1;U.pal.value=Math.floor(c)+ss(.88,1,f)}                                            // each scheme holds for about a minute, then hands over
   {const w=calm?0:Math.min(1,Math.max(0,st.gl-.12)*2.4+(fx.mosh+fx.smear+fx.noi)*.8+fx.split*.5);U.hot.value+=(w-U.hot.value)*k(w>U.hot.value?18:1.3)}
   const pr=A?A.t/A.d:0,q8=x=>Math.floor(x*8+.5)/8,wrong=an==='regen'&&pr>.3&&pr<.78;
