@@ -289,7 +289,7 @@ let ready=false;const MAP=new THREE.TextureLoader().load('/assets/head/map.jpg',
 const pose=new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.06,.03,.18)),PM=(()=>{const c=new THREE.PerspectiveCamera(26,1,.1,50);c.position.z=7.6;c.updateMatrixWorld();const m=pose.clone();m.elements[13]=.2;return c.projectionMatrix.clone().multiply(c.matrixWorldInverse).multiply(m)})();
 // line the pupils up with the pupils in the map: a turn, a scale and a shift
 const SIM=(()=>{const f=x=>{const v=new THREE.Vector3(x,.045,.69).applyMatrix4(PM);return[v.x,-v.y]},a=f(-.255),b=f(.255),dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy,c=200*dx/n,e=-200*dy/n;return new THREE.Vector4(c,e,260-(c*a[0]-e*a[1]),460-(e*a[0]+c*a[1]))})();
-const U={map:{value:MAP},PM:{value:PM},PN:{value:new THREE.Matrix3().setFromMatrix4(pose)},SIM:{value:SIM},lid:{value:0},jaw:{value:-.04},time:{value:0},brow:{value:new THREE.Vector2()},smile:{value:.4},smk:{value:new THREE.Vector2()},squint:{value:new THREE.Vector2()},seal:{value:0},fear:{value:0},knit:{value:0},freq:{value:42},hyp:{value:0},RM:{value:new THREE.Matrix4()},RI:{value:new THREE.Matrix4()},slice:{value:0},melt:{value:0},one:{value:0},col:{value:0},echo:{value:0},res:{value:new THREE.Vector2(1,1)},ctr:{value:new THREE.Vector2()},prev:{value:null},glt:{value:0},spn:{value:0},pup:{value:.17},bass:{value:0},rise:{value:0},sway:{value:new THREE.Vector3()},peel:{value:0},hollow:{value:0},round:{value:0},thick:{value:1},slip:{value:new THREE.Vector2()},lod:{value:0},vin:{value:new THREE.Vector4()},vsp:{value:0},liq:{value:0},pal:{value:0},hot:{value:0},drain:{value:0},keep:{value:3},morph:{value:new THREE.Vector3()},think:{value:0},lag:{value:0},hist:{value:new Float32Array(16)}};
+const U={map:{value:MAP},PM:{value:PM},PN:{value:new THREE.Matrix3().setFromMatrix4(pose)},SIM:{value:SIM},lid:{value:0},jaw:{value:-.04},time:{value:0},brow:{value:new THREE.Vector2()},smile:{value:.4},smk:{value:new THREE.Vector2()},squint:{value:new THREE.Vector2()},seal:{value:0},fear:{value:0},knit:{value:0},dirt:{value:new THREE.Vector2(0,1)},freq:{value:42},hyp:{value:0},RM:{value:new THREE.Matrix4()},RI:{value:new THREE.Matrix4()},slice:{value:0},melt:{value:0},one:{value:0},col:{value:0},echo:{value:0},res:{value:new THREE.Vector2(1,1)},ctr:{value:new THREE.Vector2()},prev:{value:null},glt:{value:0},spn:{value:0},pup:{value:.17},bass:{value:0},rise:{value:0},sway:{value:new THREE.Vector3()},peel:{value:0},hollow:{value:0},round:{value:0},thick:{value:1},slip:{value:new THREE.Vector2()},lod:{value:0},vin:{value:new THREE.Vector4()},vsp:{value:0},liq:{value:0},pal:{value:0},hot:{value:0},drain:{value:0},keep:{value:3},morph:{value:new THREE.Vector3()},think:{value:0},lag:{value:0},hist:{value:new Float32Array(16)}};
 const NOISE=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 G=vec3(.039,.047,.051),INK=vec3(.93,.95,.945);
@@ -312,7 +312,7 @@ float t=.115+.13*pu+bs*.17*smoothstep(.15,.9,r)*(.6+.4*sin(r*9.-time*6.)),m=1.-s
 float ds=step(.5,fract(n/7.+.01)*7.<.9?fract(a*120.):1.);float hh=hs(vec2(mod(n-floor(time*.3),97.),5.)),run=fract(a*(1.)-time*(.05+.09*hh)*(hh<.5?1.:-1.)+hh*7.),pk=step(.72,hh)*smoothstep(.0,.004,run)*step(run,.03+.05*hh);
 vec3 c=tint2(time*.03+r*.3,time*.06+r*.45,0.)*(.4+.35*pu);c=mix(G,mix(c,scheme(2.)*.95,pk*col),m*ds);float o=vold(vin.w);
 if(o>.001){float t1=.13+.07*sin(r*5.-time*1.1)+bs*.17*smoothstep(.15,.9,r)*(.6+.4*sin(r*9.-time*6.));c=mix(c,mix(G,mix(INK,oldc(time*.06+r*.45),col)*.62,1.-smoothstep(t1-w,t1+w,abs(fract(s)-.5))),o);}return c;}`;
-const VS=`uniform float liq;uniform float peel;uniform float round;uniform vec2 slip;uniform float lod;uniform float lag;uniform vec3 morph;uniform float hist[16];uniform float jaw;uniform vec2 brow;uniform float smile;uniform vec2 smk;uniform vec2 squint;uniform float knit;uniform mat4 PM;uniform mat3 PN;uniform vec4 SIM;uniform mat4 RM;uniform mat4 RI;uniform float slice;uniform float melt;uniform float glt;uniform float spn;uniform float time;varying float gap;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;
+const VS=`uniform vec2 dirt;uniform float liq;uniform float peel;uniform float round;uniform vec2 slip;uniform float lod;uniform float lag;uniform vec3 morph;uniform float hist[16];uniform float jaw;uniform vec2 brow;uniform float smile;uniform vec2 smk;uniform vec2 squint;uniform float knit;uniform mat4 PM;uniform mat3 PN;uniform vec4 SIM;uniform mat4 RM;uniform mat4 RI;uniform float slice;uniform float melt;uniform float glt;uniform float spn;uniform float time;varying float gap;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;
 void warp(inout vec3 q,inout vec3 n){
 float mm=morph.x+morph.y+morph.z;if(mm>.002){vec3 c=q-vec3(0.,.04,.03);float e=length(c/vec3(.68,1.08,.8));                 // e: how far out of the skull this point sits
 vec3 b=c*e/max(max(abs(c.x)/.72,abs(c.z)/.72),abs(c.y)/.92);
@@ -346,6 +346,11 @@ float mx=abs(p.x)-.21,my=p.y+.53;float m=f*exp(-mx*mx*70.-my*my*60.)*(smile*mix(
 float cx=abs(p.x)-.33,cy=p.y+.15,ck=f*exp(-cx*cx*34.-cy*cy*46.)*(p.x<0.?smk.x+squint.x*.7:smk.y+squint.y*.7);p.y+=ck*.035;p.z+=ck*.022;   // the cheek pushes up
 p.y+=max(jaw,0.)*jw*.78*pow(smoothstep(.03,.225,abs(p.x)),2.4)*smoothstep(.34,.2,abs(p.x))*exp(-pow(max(-.6-p.y,0.)/.15,2.));      // the lower lip hangs between its corners
 
+if(dirt.x>.001){float k=dirt.x*f,a=abs(p.x),g=sign(p.x),sd=1.+.55*dirt.y*g*smoothstep(0.,.1,a);      // the face a filthy bassline gets: brows down and in, nose wrinkled, lip curled
+float bi=exp(-pow((a-.13)/.11,2.))*exp(-by*by*34.)*smoothstep(.05,.125,p.y);p.y-=k*(.066-.026*dirt.y*g)*bi;p.x-=g*k*.034*bi*smoothstep(0.,.07,a);
+float nw=exp(-pow(a/.12,2.))*exp(-pow((p.y+.27)/.1,2.));p.y+=k*.055*nw;p.x+=g*k*.034*nw*smoothstep(0.,.05,a);
+float ul=exp(-pow((a-.1)/.11,2.))*smoothstep(-.55,-.49,p.y)*smoothstep(-.31,-.42,p.y);p.y+=k*.02*ul*sd+k*.034*exp(-pow((a-.13)/.07,2.))*exp(-pow((p.y+.48)/.05,2.))*step(0.,g*dirt.y)*smoothstep(.02,.1,a);float cr=exp(-pow((a-.2)/.075,2.))*exp(-pow((p.y+.55)/.09,2.));p.y-=k*.045*cr*(1.-.5*dirt.y*g);
+float lp=exp(-a*a*22.)*exp(-pow((p.y+.56)/.11,2.));p.z+=k*.075*lp;p.y+=k*.045*exp(-a*a*16.)*exp(-pow((p.y+.7)/.12,2.));}
 float o=f*exp(-p.x*p.x*14.-my*my*38.);p.x*=1.-.42*round*o;p.z+=.05*round*o;}
 #ifdef HAIR
 attribute vec3 upp;attribute vec3 tng;attribute vec4 dat;attribute float jw;uniform float rise;uniform float thick;uniform vec3 sway;varying vec4 dt;varying vec3 vt;
@@ -370,7 +375,7 @@ mat4 L=RI*modelMatrix;vec3 q3=(L*vec4(p,1.)).xyz,nn=mat3(L)*normal;warp(q3,nn);v
 #endif`;
 const LIGHT=`vec3 n=normalize(vn);if(lod>.3)n=normalize(cross(dFdx(vp),dFdy(vp)));float mw=morph.x+morph.y+morph.z;if(mw>.02){vec3 fn=normalize(cross(dFdx(vp),dFdy(vp)));n=normalize(mix(n,fn*sign(dot(fn,-vp)+1e-5)*(gl_FrontFacing?1.:-1.),min(.75,mw)));}if(!gl_FrontFacing)n=-n;if(dot(n,-normalize(vp))<0.)n=-n;float l=max(dot(n,normalize(vec3(-.42,.5,.8))),0.),rim=pow(1.-max(n.z,0.),2.5),l2=pow(max(dot(n,normalize(vec3(.95,.12,.12))),0.),1.6);`;
 const CUT=`uniform float keep;uniform float slice;uniform float peel;uniform float hollow;varying float gap;void gone(){if(keep<2.){float b=floor(atan(vo.x,vo.z+.05)*7.),y=vo.y+.16*(fract(sin(b*12.9)*437.5)-.5)*smoothstep(-.5,-.1,keep);if(y>keep||keep<-.3&&(vo.y<-.86||vo.z<.05&&vo.y<9.))discard;}float ge=abs(fract(gap)-.5);if(slice>.02&&ge>.5-.045*slice)discard;if(hollow>.5&&vo.z<.12)discard;float pr=abs(fract(vo.y*5.+atan(vo.x,vo.z+.05)/6.28318)-.5);if(peel>.01&&pr>.5-.17*peel)discard;}`;
-const FS=`uniform float time;uniform float freq;uniform float lid;uniform float jaw;uniform float round;uniform float seal;uniform vec2 smk;uniform vec2 squint;uniform float fear;uniform float knit;uniform sampler2D map;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;${NOISE}${CUT}
+const FS=`uniform vec2 dirt;uniform float time;uniform float freq;uniform float lid;uniform float jaw;uniform float round;uniform float seal;uniform vec2 smk;uniform vec2 squint;uniform float fear;uniform float knit;uniform sampler2D map;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;${NOISE}${CUT}
 float hl(float p){return p<.8?mix(.57,.53,p*p/.64):p<1.2?mix(.53,-.12,smoothstep(.8,1.13,p)):p<1.8?mix(-.12,.1,smoothstep(1.3,1.5,p)):mix(.1,-.5,smoothstep(1.8,2.15,p));}
 // eye opening in map pixels: x is height under the upper lid, y is width across
 vec2 eye(vec2 c,float hw,float tilt,float up,float dn){vec2 q=mp-c;float u=q.x/hw,b=q.y-tilt*q.x,k=pow(max(0.,1.-u*u),.75);return vec2(b+up*k,b-dn*k);}
@@ -390,6 +395,9 @@ float s=y*freq+ph/6.28318+time*.3;
 float t=.66*(.1+1.05*pow(l,1.3));                                                   // skin
 t*=1.-(.35+.4*knit)*front*exp(-pow((y-.4-.02*sin(a*9.))/.007,2.))*smoothstep(.36,.2,a); // forehead creases
 t*=1.-(.3+.4*knit)*front*exp(-pow((y-.47-.015*sin(a*8.))/.006,2.))*smoothstep(.3,.15,a);
+if(dirt.x>.001){float k=dirt.x*front,yy=y+.02*cos(a*30.);                                       // creases: across the bridge of the nose, and two between the brows
+t*=1.-.95*k*smoothstep(.12,.07,a)*max(max(exp(-pow((yy-.05)/.012,2.)),exp(-pow((yy+.005)/.012,2.))),exp(-pow((yy+.06)/.011,2.)));t*=1.-.8*k*exp(-pow((y+.2+1.1*(a-.09))/.012,2.))*smoothstep(.06,.09,a)*smoothstep(.17,.13,a);
+t*=1.-.95*k*exp(-pow((a-.045-.05*(y-.12))/.013,2.))*smoothstep(.07,.1,y)*smoothstep(.27,.18,y);}
 float ec=a-.25;t*=1.-.42*front*exp(-pow((y+.075-1.6*ec*ec)/.012,2.))*smoothstep(.17,.1,abs(ec));t*=1.-.3*front*exp(-pow((y+.115-1.2*ec*ec+.25*ec)/.012,2.))*smoothstep(.13,.03,abs(ec+.05));
 t*=1.-.85*front*(1.-smoothstep(.5,1.,length(vec2((a-.058)/.038,(y+.312)/.018))));  // nostrils
 float on=0.;
@@ -410,7 +418,7 @@ float bay=seen*step(abs(mu),.93)*smoothstep(-1.,1.,mq.y-yt+.5)*smoothstep(704.,7
 float tooth=seen*step(ta,65.)*smoothstep(-.6,.6,mq.y-yt)*smoothstep(.6,-.6,mq.y-yb)*(1.-seal);float gapd=smoothstep(.35,1.5,edge),gapd0=gapd;
 t=mix(t,ph2*(.72+.36*l),w);t=mix(t,(.94-.42*ta/65.)*mix(.2,1.,gapd)*mix(.72,1.,smoothstep(0.,5.,mq.y-yt)),tooth);
 t*=1.-.9*seal*seen*step(.02,mk)*exp(-pow((mp.y-ym)/1.9,2.));                                    // where the lips meet
-float sk=vo.x<0.?smk.x:smk.y;t*=1.-.62*front*clamp(sk*1.5,0.,1.)*exp(-pow((a-.245-.42*max(-.33-y,0.))/.016,2.))*smoothstep(-.29,-.36,y)*smoothstep(-.55,-.46,y);   // the crease a smirk leaves
+float sk=max(vo.x<0.?smk.x:smk.y,dirt.x*(.7+.3*dirt.y*sign(vo.x)));t*=1.-.62*front*clamp(sk*1.5,0.,1.)*exp(-pow((a-.245-.42*max(-.33-y,0.))/.016,2.))*smoothstep(-.29,-.36,y)*smoothstep(-.55,-.46,y);   // the crease a smirk leaves
 s+=w*(1.-inEye)*(1.-tooth)*(ph2-.45)*.9;    // his own light and dark, and it bends the lines
 if(inEye>.5){float up=step(E.x,lidAt+.01);t=mix(.6*(.45+.6*l)*smoothstep(0.,3.,lowAt+E.y),.62*(.35+.75*l)*smoothstep(0.,3.2,lidAt-E.x)*mix(1.,.6,smoothstep(3.,0.,E.x)),up);w=0.;}
 else{float nr=seen*step(-60.,E.x)*step(abs(mp.x<360.?mp.x-265.:mp.x-453.),43.);t*=1.-.93*nr*smoothstep(-4.6,-1.2,E.x)*step(E.x,0.);t*=1.-.8*nr*smoothstep(3.2,.4,E.y)*step(0.,E.y);}   // lashes above, a wet edge below
@@ -633,6 +641,14 @@ function size(){const w=innerWidth,h=innerHeight,d=cl(devicePixelRatio||1,1.5,2)
 const SC={hold:2.8};
 const zero=new THREE.Vector2(),on={slice:0,melt:0,echo:0,one:1,col:.9};
 addEventListener('resize',size);
+// how heavy each station is. The face lands on a beat when the bass is up, holds for a few, lets go, and comes back
+const HEAVY={liquid:1,breaks:1,synthwave:.8,spacesynth:.7,reyfm:.45},DF={v:0,to:0,on:false,end:0,at:4,lo:0,pk:0,b:0,big:1,sh:0};
+function dirt(dt,Q,on){const w=on&&Q.info?HEAVY[Q.info().station]||0:0,b=w?Math.floor(Q.beat):0;if(w>.6){if(st.talk)DF.tk=1;else if(DF.tk){DF.tk=0;st.next=Math.max(st.next,st.clock+18+Math.random()*16)}}if(!w||st.talk){DF.on=false;DF.at=b+2}
+  else{DF.pk=Math.max(DF.pk*Math.exp(-dt*1.2),Q.bass);const low=Q.bass<.25;DF.lo=low?DF.lo+dt:DF.lo;const drop=DF.lo>1.4&&Q.bass>.65;if(!low)DF.lo=0;
+    if(DF.b-b>8)DF.at=b+2;const beat=b!==DF.b;
+    if(!DF.on&&(drop||beat&&b>=DF.at&&DF.pk>.42)){DF.on=true;DF.big=drop?1:.78+.22*Math.random();DF.sh=drop||Math.random()<.35?1:0;DF.end=b+(w>.6?6+(Math.random()*9|0):4+(Math.random()*3|0));U.dirt.value.y=Math.random()<.5?-1:1}
+    else if(DF.on&&beat&&b>=DF.end){DF.on=false;DF.at=b+(w>.6?3+(Math.random()*6|0):12+(Math.random()*16|0))}}
+  DF.b=b;const to=DF.on?DF.big*(w>.6?1:.6)*(calm?.9:.86+.14*Q.bass):0;DF.v+=(to-DF.v)*Math.min(1,dt*(to>DF.v?9:2.6));if(DF.v<.003)DF.v=0;return DF.v}
 function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!calm)T.value+=dt;let mx=st.mx,my=st.my-shift();
   // what he is looking at: you, the pointer, or nothing much
   if(away>6){mx=Math.sin(t*.4)*.5+Math.sin(t*.93)*.15;my=Math.sin(t*.27)*.25}
@@ -677,6 +693,8 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
     if(K<.995){const s2=mix(mix(sm,.1,Z),-.3,F);U.smk.value.set(s2,s2);U.squint.value.multiplyScalar(K);U.smile.value*=K;st.pn*=K;if(!q||after)U.seal.value+=(1-U.seal.value)*k(9)*(1-K);
       if(F>.3&&!calm&&st.sac>.45)st.sac=.14+Math.random()*.3;st.lift*=K}
     U.fear.value=F;U.knit.value=Math.max(F,.32*Z);st.bw=(.014*F)+K*(.028*st.sup+.012*st.joy+.02*st.hope+.024*hi)}             // joke lands: one eyebrow and a smirk
+  // music on his face: no grin. Relaxed on the quiet stations, and on the heavy ones the face a filthy bassline gets
+  {const D=dirt(dt,Q,M1),m=st.mus*(st.talk?.8:1),g=U.smk.value,s2=mix(-.12,-.95,D),z=Math.max(D,m);g.set(mix(g.x,s2,z),mix(g.y,s2,z));U.squint.value.set(mix(U.squint.value.x,.62+.22*U.dirt.value.y*-1,D),mix(U.squint.value.y,.62+.22*U.dirt.value.y,D));U.smile.value*=1-z;if(!st.talk)U.seal.value+=(1-U.seal.value)*k(8)*z;U.dirt.value.x=D;st.bw*=1-D;st.lift*=1-D}
   U.brow.value.set(st.bw+st.lift*.6+(st.side?0:.008)*st.hope,st.bw+st.lift*.6+(st.side?.008:0)*st.hope);U.hyp.value+=(h-U.hyp.value)*k(2.2);sp.pull.value+=((st.talk?.08:0)-sp.pull.value)*k(3);U.bass.value=bass;
   // the breaking
   st.gl*=Math.exp(-dt*5.5);if(st.gl<.02)st.gl=0;U.glt.value=calm?0:st.gl;st.spin+=dt;const sp1=st.spin/1.15,go=!calm&&sp1<1.3;U.spn.value=go?sp1:0;U.slice.value=go?1:0;
@@ -686,7 +704,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   let np=0,nr=0,ny=0,nb=0,nz=0;if(st.mus>.01&&Q&&!calm){const ev=N.every||1,b=Q.beat/ev-(N.lag||0),fl=Math.floor(b),f=b-fl,side=fl%2?1:-1,hump=x=>Math.pow(.5+.5*Math.cos(6.28319*x),N.sharp||1.5),live=.55+.75*Q.bass;let d=hump(f);
     if(N.broken){const pat=[1,0,.45,1.1,.2,1,0,.7][((fl%8)+8)%8];d*=pat;if(Q.hit>.75&&Math.random()<.25)st.gl=Math.max(st.gl,.5)}
     np=(N.p||0)*d*live+(N.chin||0);nr=(N.r||0)*Math.sin(Math.PI*b);ny=(N.y||0)*(N.robot?[-1,0,1,0][((fl%4)+4)%4]:N.circle?Math.sin(6.28319*b):Math.sin(Math.PI*b));
-    if(N.circle)np=N.p*Math.cos(6.28319*b);nb=-(N.bob||0)*d;nz=(N.near||0)*ss(.15,.6,Q.level);if(N.stare)st.you=.3}
+    if(N.circle)np=N.p*Math.cos(6.28319*b);if(DF.v&&!N.circle){np=np*(1+.35*DF.v)-.13*DF.v;nr+=.075*DF.v*U.dirt.value.y;if(DF.sh)ny+=.13*DF.v*Math.sin(Math.PI*b)}nb=-(N.bob||0)*d;nz=(N.near||0)*ss(.15,.6,Q.level);if(N.stare)st.you=.3}
   const nk=k(N.robot||N.sharp>2.5?26:11);st.np+=(np*st.mus-st.np)*nk;st.nr+=(nr*st.mus-st.nr)*nk;st.ny+=(ny*st.mus-st.ny)*nk;
   // the surprise in progress, if any
   const A=st.act,an=A?A.n:'';let tx=0,tz=0,ry=0,rz=0;
@@ -738,7 +756,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   const wy=cl((yawAll-st.py)/dt,-9,9),wp=cl((st.pit-st.pp)/dt,-6,6);st.py=yawAll;st.pp=st.pit;st.hv+=((-wy*.035-st.hx)*130-st.hv*9)*dt;st.hx=cl(st.hx+st.hv*dt,-.16,.16);st.hw+=((-wp*.03-st.hy)*130-st.hw*9)*dt;st.hy=cl(st.hy+st.hw*dt,-.1,.1);
   U.sway.value.set(calm?0:st.hx,calm?0:Math.abs(st.hy)*.4,calm?0:st.hy);const up=calm?0:Math.max(an==='static'&&A.t<A.d*.72?1:0,an==='static'?0:Math.min(.32,Math.max(0,Math.abs(wy)-2)*.06),st.gl>.55?.22:0);U.rise.value+=(up-U.rise.value)*k(up>U.rise.value?11:3.2);if(an==='static'&&A.t<A.d*.7&&Math.random()<dt*3)st.gl=Math.max(st.gl,.4);
   st.blink-=dt;if(st.blink<-.15)st.blink=Math.random()<.18?.12:1.2+Math.random()*4.5;const near=ss(.9,.1,Math.hypot(st.mx,st.my));
-  U.pup.value+=(mix(away<6?.15+.07*near:.17,.095,st.fr||0)-U.pup.value)*k(3);const lid=st.blink<0?1:Math.max(cl(st.ey*.5,0,.2),st.talk?0:(N.lids||0)*st.mus,st.sleep*.86);
+  U.pup.value+=(mix(away<6?.15+.07*near:.17,.095,st.fr||0)-U.pup.value)*k(3);const lid=st.blink<0?1:Math.max(cl(st.ey*.5,0,.2),st.talk?0:(N.lids||0)*st.mus,.16*DF.v,st.sleep*.86);
   const br=calm?0:Math.sin(t*1.25);root.position.y=-.06+br*.03+(calm?0:Math.sin(t*.43)*.03)-st.sleep*.06;root.scale.set(1+br*.006,1+br*.009,1+br*.012);root.position.z=tz+nz*st.mus;root.position.y+=nb*st.mus;root.scale.multiplyScalar(1+bass*.035);eyes.forEach(e=>{e.w.visible=e.b.visible&&!inn});if(st.fr>.01&&!calm){const b=Math.sin(t*10.5),z=st.fr;root.position.y+=.007*b*z;root.scale.y*=1+.007*b*z;root.scale.z*=1+.009*b*z;U.jaw.value+=st.talk?0:.0025*(1+b)*z}root.rotation.set(st.pit+st.np+st.pn,yawAll,st.roll+rz+st.nr);
   if(st.crew>0){root.scale.multiplyScalar(1-(cam.aspect<1?.52:.4)*st.crew);root.position.y+=.02*st.crew}
   U.lid.value+=(lid-U.lid.value)*k(30);eyes.forEach(e=>e.b.rotation.set(st.ey,st.ex+(inn?Math.PI:0),0,'YXZ'))}
