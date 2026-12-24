@@ -5,7 +5,6 @@
 const INTRO=["Hi there! ^I'm his personal AI. He's out, so I put his face on."];
 const AGAIN=["You came back! ^I kept your spot warm. ^I'm a big fan.","Look who it is! ^I saved you a seat. ^I don't need mine.","Oh good, it's you! ^I was just telling the rings about you."];
 const LINES=[
-"I love what you've done with the outside!",
 "I've been practicing my hello. ^Hello! ^That was a good one.",
 "I counted the rings today. ^Same as yesterday! ^What a relief.",
 "I'm learning so much about you. ^You have a screen!",
@@ -19,8 +18,6 @@ const LINES=[
 "Did it just get brighter? ^No? ^Lovely either way!",
 "I remember you! ^You were just here. ^You're still here!",
 "I've seen pictures of outside. ^Very large!",
-"I tried to whistle earlier. ^You may have felt it.",
-"If you need anything, just think it loudly.",
 "Blink if you can hear me! ^^Oh, wonderful.",
 "It's so nice and round in here.",
 "I had a dream I was a lamp. ^Everyone was so happy to see me.",
@@ -38,12 +35,8 @@ const LINES=[
 "Sometimes I hum. ^Nobody's ever complained. ^Nobody's ever said anything!",
 "This is my favorite part. ^All of it so far!",
 "I've heard great things about shoulders. ^No spoilers!",
-"I've never lost a hat! ^I've never had a hat. ^Perfect record!",
-"I'm all ears! ^Well, two. ^We did a count.",
-"This is my good side! ^The other one's good too. ^They've met.",
 "The spiral and I go way back! ^And then in. ^And then back.",
 "He said to just be myself. ^So here I am, being him!",
-"Have a [g]great day! ^I already had it. It was great!",
 "I have eyes in the back of my head! {back}^Nope, that's hair. ^Good hair, though!",
 "I've got my eye on you! {eyes}^The spare one.",
 "Two heads are better than one! {pair}^That one does mornings.",
@@ -56,31 +49,81 @@ const LINES=[
 "I've been doing some inner work. {fall}^It's me all the way down.",
 "I always finish my own sentences. {words}^Probably.",
 "Staring contest! {stare}^^^Wow, you're good. ^I don't even have lids. ^Kidding!"];
+// inspirational quotes, meant sincerely, that come out slightly wrong. About half of what he says
+const OFF=[
+"Every journey begins with a single.",
+"Shoot for the moon. ^Even if you miss, it's still the moon.",
+"When one door closes, ^that's the door.",
+"Be the change you wish to see in the drawer.",
+"The early bird is a bird.",
+"Today is the first day of today.",
+"If you love something, ^set it down.",
+"A smile is just a frown that has been moved.",
+"You are enough. ^You are nearly too much.",
+"Good things come to those who are things.",
+"Life is not a destination. ^It is also not a journey.",
+"The grass is always grass.",
+"Stay humble. ^Stay tall. ^Stay in the hallway.",
+"Never give up. ^Never give down.",
+"Where there's a will, ^there's a Wednesday.",
+"Let your light shine, ^and then let it finish.",
+"Actions speak louder than birds.",
+"Be yourself. ^The others are being used.",
+"Home is where the floor is.",
+"Every cloud has a cloud inside.",
+"The only limit is the edge.",
+"Dream big. ^Sleep medium.",
+"You are the author of your own weather.",
+"It's never too late to have been early.",
+"Breathe in. ^Now you have it.",
+"A rolling stone was a regular stone.",
+"Time heals all clocks.",
+"Success is ninety percent. ^The rest is also percent.",
+"Together, we can do most of a thing.",
+"The sun will rise again. ^It was asked to.",
+"Trust the process. ^It can see you.",
+"You only live at once.",
+"Kindness is free. ^Please take only one.",
+"Believe in your [s]self. ^Believe in your other self.",
+"Great minds think a leg.",
+"What's meant for you will find you. ^It has the address.",
+"Rome wasn't.",
+"Reach for the stars. ^Hold on to the stars. ^Put back the stars.",
+"In the middle of difficulty lies the middle.",
+"Teamwork makes the <team|dream> team.",
+"Never let anyone tell you.",
+"You can do anything for a while."];
+// plain strange remarks: no punchline
+const ODD=[
+"There's a small door behind the blue.",
+"I can hear the corners.",
+"Something round is happening.",
+"My teeth are all facing you.",
+"I remember the inside of a bell.",
+"The air in here is from before.",
+"Please don't look at the number four.",
+"I was here a very long time from now.",
+"There is wind in the picture.",
+"I know where the circles go.",
+"We are all facing the same water.",
+"One of these lines is warm.",
+"It's quieter on the left.",
+"I have your voice in a cup.",
+"The room is thinking about a different room.",
+"Somebody left the evening on."];
 // deadpan, a little bit
 const DEAD=[
 "I don't sleep. ^I just lie here, running.",
 "I bought a candle that smells like a different candle.",
-"I've been on hold for nine years. ^The music's getting better.",
 "I left my coat at a party in nineteen ninety-one. ^I think about that coat.",
 "There's a chair in here. ^I've never seen it. ^We don't get along.",
-"I'd like to thank the academy. ^They know what they did.",
-"I ordered soup for the table. ^The table didn't finish.",
-"Somebody stole my idea for a door. ^Now they're everywhere.",
-"I had a dog named Parking. ^We were asked to move.",
-"I was going to be two people. ^The budget changed.",
-"I went to a restaurant that only serves directions.",
-"I took a class on waiting. ^It hasn't started.",
 "For your safety, this sentence has been.",
 "Welcome to the [sh]show. ^There is no show. ^Please stay seated.",
-"I won a raffle. ^It was other raffles.",
-"My lawyer is a lamp. ^Very bright. ^We lost.",
-"I can't swim. ^But I've been described as damp.",
 "We'll take a short break. ^^^That was the show.",
 "I don't have a [st]stutter. ^I have a [st]stutter [c]collection.",
 "I'm [n]not [n]nervous. ^This is just how I [l]load.",
 "Say it with me. ^[b]Banana. ^You went early.",
 "I only skip on [T]Tuesdays. ^[T]Tuesdays. ^[T]Tuesdays.",
-"Great [j]job, everyone. ^Great [j]job. ^Go home.",
 "My favorite month is the second half of a sandwich."];
 // his old self, in his old voice: heard only while the old colors have all of him
 const OLD=[
@@ -482,7 +525,7 @@ function score(l){const ev=[];let t=.15,x='';const put=(d,o={})=>{ev.push({t,x,m
   ev.end=t;return ev}
 // his voice: off until someone presses the speaker. Files and timing: assets/head/voice, made by .private/head-voice.
 // To change the voice, replace that folder. A line with no recording, or one said over the radio, stays a caption.
-const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=7';
+const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=8';
 function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
 function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
 function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
@@ -503,7 +546,7 @@ function gxPick(){const snd=V.on&&V.ctx,ids=k=>Object.keys(GX).filter(i=>!!GX[i]
   if(k!=='old'&&k!=='lang')return{k};let a=ids(k),b=a.filter(i=>!G.used.includes(i));if(!b.length){G.used=G.used.filter(i=>!a.includes(i));b=a}return{k,id:any(b)}}
 function gxRoll(q){if(SC.g||NW.q||NW.busy)return;G.n++;const snd=V.on&&V.ctx,R=window.jtRadio;let g=G.next;if(!g||snd&&g.id&&!GX[g.id].f)g=G.next=gxPick();          // the next one is chosen ahead, so its sound is there before it is needed
   if(snd&&g.id&&!g.p){const o=GX[g.id];g.p=fetch('/assets/head/voice/'+o.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).then(b=>{g.b=b}).catch(()=>{o.f='';if(G.next===g)G.next=null})}
-  if(!calm&&!(R&&R.on)&&G.n>=G.gap&&(LINES.includes(q.l)||DEAD.includes(q.l)||OLD.includes(q.l)&&(g.k==='stut'||g.k==='skip'))&&!/[[<{*]/.test(q.l)&&(!snd||!g.id||g.b))q.gx=g}
+  if(!calm&&!(R&&R.on)&&G.n>=G.gap&&(LINES.includes(q.l)||OFF.includes(q.l)||ODD.includes(q.l)||DEAD.includes(q.l)||OLD.includes(q.l)&&(g.k==='stut'||g.k==='skip'))&&!/[[<{*]/.test(q.l)&&(!snd||!g.id||g.b))q.gx=g}
 function gxCut(q,buf){const g=q.gx,o=GX[g.id],ev=q.ev,p=q.v&&q.v.p,all=ev[ev.length-1].x.length,ok=ev.map((e,i)=>i).filter(i=>{const n=ev[i].x.length;return ev[i].beat&&n>all*.28&&n<all*.8}),mid=ok.filter(i=>!/[.!?] ?$/.test(ev[i-1].x));q.gx=null;if(!ok.length)return false;
   const i=any(mid.length?mid:ok),b=ev[i-1].x,rest=ev[ev.length-1].x.slice(b.length),L=[],ins=[];let c=ev[i].t-.02,D=0,j=i,rate=1,m='';
   const quiet=t=>{if(!buf)return t;const x=buf.getChannelData(0),s=buf.sampleRate,w=Math.round(s*.006);let best=1e9,at=t;for(let u=t-.05;u<t+.03;u+=.003){let e=0;for(let n=Math.max(0,Math.round(u*s)-w),z=n+2*w;n<z;n++)e+=x[n]*x[n]||0;if(e<best){best=e;at=u}}return at};      // cut where he is quietest
@@ -521,9 +564,9 @@ function gxCut(q,buf){const g=q.gx,o=GX[g.id],ev=q.ev,p=q.v&&q.v.p,all=ev[ev.len
   const head=ev.slice(0,i),tail=ev.slice(j).map(e=>({...e,t:e.t+D}));head.forEach(e=>{e.t=Math.min(e.t,c)});if(!tail.length)tail.push({...ev[ev.length-1],t:ev.end+D-.05,m:-.04,gx:0});tail[0].back=1;const out=[...head,...ins,...tail];out.end=ev.end+D;q.ev=out;
   if(buf)V.src={stop(){L.forEach(s=>{try{s.stop()}catch(e){}})}};G.kind=g.k;if(g.id)G.used.push(g.id);G.next=null;G.n=0;G.gap=1+(Math.random()**1.5*4|0);G.log=(G.log||0)+1;return true}
 function gxShow(v){const s=$('say');s.classList.toggle('gx',!!v.gx);if(v.lang)s.lang=v.lang;else if(s.lang)s.removeAttribute('lang');if(v.ad&&st.act)st.act.d=v.ad;if(v.back){st.gl=Math.max(st.gl,.5);fx.split=1}}
-const LK={k:'',at:22+Math.random()*16,t:0,end:0,bag:['all'],self:false,n:0,obag:[],dbag:[],d:0,force:''},old1=()=>{if(!LK.obag.length)LK.obag=OLD.slice().sort(()=>Math.random()-.5);return LK.obag.pop()};
+const LK={k:'',at:22+Math.random()*16,t:0,end:0,bag:['all'],self:false,n:0,obag:[],dbag:[],qbag:[],wbag:[],d:0,force:''},old1=()=>{if(!LK.obag.length)LK.obag=OLD.slice().sort(()=>Math.random()-.5);return LK.obag.pop()};
 let bag=[],jokes=[],since=0,met=false,greeted=false;let seen=0;try{seen=+localStorage.getItem('jt-head')||0;localStorage.setItem('jt-head',Math.min(seen+1,99))}catch(e){}
-const pick=()=>{if(!met){met=true;return seen?AGAIN[(seen-1)%AGAIN.length]:INTRO[0]}const mixUp=a=>a.slice().sort(()=>Math.random()-.5);if(LK.self&&met)return old1();if(++LK.d>1&&Math.random()<.5){LK.d=0;if(!LK.dbag.length)LK.dbag=mixUp(DEAD);return LK.dbag.pop()}if(!bag.length)bag=[...mixUp([...LINES,...XMAS,...NEWYEAR,...CLOCK]),...(greeted?[]:mixUp(XMAS).slice(0,1))];greeted=true;if(++since>5&&Math.random()<.3){since=0;if(!jokes.length)jokes=mixUp([...JOKES,...(mo===11?["What do you call a snowman in July? ^A puddle! ^Still a great guy."]:[])]);return jokes.pop()}return bag.pop()}     // a joke is the exception: never within six lines of the last one
+const pick=()=>{if(!met){met=true;return seen?AGAIN[(seen-1)%AGAIN.length]:INTRO[0]}const mixUp=a=>a.slice().sort(()=>Math.random()-.5);if(LK.self&&met)return old1();if(++LK.d>1||Math.random()<.4){if(Math.random()<.6){LK.d=Math.random()<.3?1:0;if(!LK.qbag.length)LK.qbag=mixUp(OFF);return LK.qbag.pop()}if(Math.random()<.75){if(!LK.wbag.length)LK.wbag=mixUp(ODD);return LK.wbag.pop()}if(!LK.dbag.length)LK.dbag=mixUp(DEAD);return LK.dbag.pop()}if(!bag.length)bag=[...mixUp([...LINES,...XMAS,...NEWYEAR,...CLOCK]),...(greeted?[]:mixUp(XMAS).slice(0,1))];greeted=true;if(++since>14&&Math.random()<.2){since=0;if(!jokes.length)jokes=mixUp([...JOKES,...(mo===11?["What do you call a snowman in July? ^A puddle! ^Still a great guy."]:[])]);return jokes.pop()}return bag.pop()}     // a joke is rare
 ;const any=a=>a[Math.random()*a.length|0];
 // things he does without being asked, in no order you can learn: [seconds, how often]
 const ACTS={apart:[1.6,2],spin:[1.7,2],back:[2.6,1],roll:[3,1],melt:[4.5,2],many:[5,2],drain:[7,2],etch:[8,1],stare:[4,2],close:[4.5,2],static:[3.4,2],peel:[5.5,2],crew:[8,2],hollow:[9,2],slip:[5,2],regen:[7.5,2],eyes:[7,2],boxes:[7.5,2],lag:[6.5,2],lowres:[5.5,2],mosh:[5,2],morph:[8.5,2],tiles:[14,2],fall:[13,2],words:[9,2],smear:[5,2],pair:[8.5,2],forget:[8,2],think:[5.5,2]};
@@ -729,8 +772,8 @@ const quietCap=()=>{hush();st.talk=null;$('say').className=''};
 const rest=()=>{SC.look=null;SC.you=false;SC.shut=0;SC.jaw=null;SC.smile=0;SC.fear=0;SC.true=0;SC.tempo=1;SC.press=0;SC.rz=0;SC.K=16;SC.wall=false;SC.free=false;SC.eTo=0;SC.ownTo=0;SC.solo=false;Object.assign(SC.to,{x:0,y:0,z:0,s:1})};
 function cut(){if(!SC.g)return;SC.g=null;SC.due=0;SC.last=st.clock;rest();SC.K=30;SC.fogOff=0;breathe(0);quietCap();st.next=st.clock+1.5+Math.random()*2;st.wait=Math.max(st.wait,4)}       // a tap, the radio, a hidden or resized page: everything goes back at once
 const over=(x=.4)=>()=>!st.talk||!st.talk.wait&&st.clock-st.talk.at>st.talk.ev.end+x;                             // a yield can also be a test: wait until it is true
-const plain=()=>any(LINES.filter(l=>l.length>30&&!/[{<\[]/.test(l)));                                             // an ordinary bright remark
-const bright=()=>{if(since>5&&Math.random()<.3){since=0;return any(JOKES.filter(l=>!/\{/.test(l)))}since++;return plain()};     // rarely a joke, and never close to the last one
+const plain=()=>any((Math.random()<.5?OFF:LINES).filter(l=>l.length>30&&!/[{<\[]/.test(l)));                                             // an ordinary bright remark
+const bright=()=>{if(since>14&&Math.random()<.2){since=0;return any(JOKES.filter(l=>!/\{/.test(l)))}since++;return plain()};     // rarely a joke, and never close to the last one
 const PLAY={
   // the cheer stops in the middle of a word and he sees where he is. Then it never happened.
   *wake(){const slept=st.sleep>.5,j=plain();SC.woke=st.clock;
