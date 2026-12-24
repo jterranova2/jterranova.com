@@ -267,7 +267,7 @@ function wave(o,ph,amp){const a=o.pts[0],b=o.pts[5],t=nz([b[0]-a[0],b[1]-a[1],b[
 const tuck=q=>{const a=.67,m=.12,e=q[2]-a;return e>0&&q[1]>.45?[q[0],q[1],a+m*(1-Math.exp(-e/m))]:q};
 function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
   const cut=p=>{const fr=ss(0,.6,p[2]),top=Math.max(ss(.42,.95,p[1]),fr*ss(.38,.5,p[1])*ss(.62,.42,Math.abs(p[0])));return{len:mix(.055+.09*ss(-.3,.5,p[1]),.2+.035*fr,top),lift:mix(.14,.5+.28*fr,top),high:mix(.016,.042+.034*fr,top),top}};
-  const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.17,(p[1]-.04)/.25)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:a>.8&&a<1.25?.26:.06)&&!ear)return p}};
+  const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.18,(p[1]-.03)/.272)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:a>.8&&a<1.25?.26:.06)&&!ear)return p}};
   for(let i=0;i<700;i++){const p=scalp(),k=cut(p),m=mix(.7,1.9,k.top),w=[(rn()-.5)*m,(rn()-.5)*m*.6,(rn()-.5)*m];G.push(wave(strand(p,q=>{const d=comb(q);return[d[0]+w[0],d[1]+w[1],d[2]+w[2]]},k.len*(.65+rn()*.75),k.lift*(.45+rn()*1.05),k.high*(.5+rn()*1.15)),rn()*6.28,mix(.006,.03,k.top)*(.5+rn())));if(sdf(...G[G.length-1].pts[5])>.125)G.pop()}
   for(let i=0;i<(small?23000:20000)*dens;i++){const p=scalp(),k=cut(p),fly=rn()<.07*k.top?1:0,w=(rn()-.5)*(fly?1.6:.45),o=strand(p,q=>{const d=comb(q);return[d[0]+w,d[1],d[2]-w]},k.len*(.7+rn()*.5),k.lift*(.7+rn()*.6+fly*.5),k.high*(.4+rn()+fly*.7));let b=null,bd=9;for(const g of G){const r=g.pts[0],d=(r[0]-p[0])**2+(r[1]-p[1])**2+(r[2]-p[2])**2;if(d<bd){bd=d;b=g}}
     const pull=mix(.4,.86,k.top)*(fly?.1:1);wave(o,rn()*6.28,(fly?.022:.009)*k.top);o.pts=o.pts.map((q,j)=>{const g=b.pts[j],f=pull*(j/5)**1.3;return m3(q,g,f)});o.pts=o.pts.map(tuck);S.push({...o,w:mix(small?.0024:.0019,small?.0036:.0025,k.top)*(.6+rn()*.8),k:0,r:rn()*.6+b.r*.4,len:k.len});
@@ -294,7 +294,7 @@ function ear(side){const P=[],O=[],I=[],R=small?34:52,K=6,C=small?96:144,g=(x,y,
     h+=Math.max(.04*seg(a,v,.05,-.095,.068,.02,.027),.036*seg(a,v,.068,.02,.035,.12,.021),.034*seg(a,v,.068,.02,-.03,.085,.019));   // the inner fold, forked at the top
     h-=.05*g(a,v,-.004,-.035,.05)+.022*g(a,v,-.02,.035,.03);h+=.026*seg(a,v,-.085,.03,-.01,.008,.016);      // the bowl, crossed by the root of the rim
     h+=.05*g(a,v,-.078,-.045,.027)+.032*g(a,v,.034,-.108,.022)-.02*g(a,v,-.03,-.1,.02)+.016*lobe*g(a,v,.0,-.17,.07);   // the flap in front, its partner, the notch between, the lobe
-    const b=i>R?(i-R)/K:0,Y=.035+v*1.2+a*.1,Z=-.175-a*1.06-v*.24+h*.12;let X=.688+a*.44+h*1.02,q=X;if(!b){let m=.9;for(let n=0;n<14;n++)m-=sdf(m,Y,Z)*.9;X=Math.max(X,m+.006+.12*Math.max(0,h+.05))}P.push(side*(X-b*(.13+a*.35)),Y,Z);O.push(cl(.46+h*9.5,.03,1)*(1-.6*b))}
+    const b=i>R?(i-R)/K:0,Y=.026+v*1.33+a*.107,Z=-.175-a*1.14-v*.266+h*.12;let X=.688+a*.44+h*1.02,q=X;if(!b){let m=.9;for(let n=0;n<14;n++)m-=sdf(m,Y,Z)*.9;X=Math.max(X,m+.006+.12*Math.max(0,h+.05))}P.push(side*(X-b*(.13+a*.35)),Y,Z);O.push(cl(.46+h*9.5,.03,1)*(1-.6*b))}
   const W=C+1;for(let i=0;i<R+K;i++)for(let j=0;j<C;j++){const k=i*W+j;side>0?I.push(k,k+W,k+1,k+1,k+W,k+W+1):I.push(k,k+1,k+W,k+1,k+W+1,k+W)}
   const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('ao',new THREE.Float32BufferAttribute(O,1));o.setIndex(I);o.computeVertexNormals();return o}
 
@@ -413,7 +413,7 @@ float hl(float p){return p<.8?mix(.57,.53,p*p/.64):p<1.2?mix(.53,-.12,smoothstep
 // eye opening in map pixels: x is height under the upper lid, y is width across
 vec2 eye(vec2 c,float hw,float tilt,float up,float dn){vec2 q=mp-c;float u=q.x/hw,b=q.y-tilt*q.x,k=pow(max(0.,1.-u*u),.75);return vec2(b+up*k,b-dn*k);}
 void main(){${LIGHT}
-gone();
+gone();float fm=1.,fa=0.;
 #ifdef EAR
 float t=(.1+.85*pow(l,1.1)+.12*rim)*(.05+1.15*mz*mz*(1.6-.6*mz)),s=vo.y*freq+vo.z*2.+time*.3,w=0.,ph2=.45,hair=0.,inEye=0.,tooth=0.,gapd0=1.;
 #else
@@ -458,7 +458,7 @@ else{float nr=seen*step(-60.,E.x)*step(abs(mp.x<360.?mp.x-265.:mp.x-453.),43.);t
 #endif
 t=clamp(t+l2*.3*(1.-hair*.8)*(.35+.65*ph2*1.4),0.,1.);
 #ifndef EAR
-{vec3 h0=normalize(vn0);float rd=max(dot(h0,normalize(vec3(sign(vo.x)*.38,.34,.86))),0.);t*=mix(1.,.5+.62*rd,(1.-hair)*(1.-tooth)*(1.-inEye));}
+{vec3 h0=normalize(vn0);float rd=max(dot(h0,normalize(vec3(sign(vo.x)*.38,.34,.86))),0.);float sf=smoothstep(.35,.85,abs(h0.x))*smoothstep(.13,.27,a),sk1=(1.-hair)*(1.-tooth)*(1.-inEye);t*=mix(1.,.5+.62*rd,sk1);vec3 cq=(vec3(a,y,vo.z)-vec3(.47,-.17,.45))/vec3(.28,.25,.29);float ap=exp(-dot(cq,cq));t*=mix(1.,(.42+.54*rd)*(1.+.36*ap),sf*sk1);fm=mix(1.,min(1.06,.4+.54*rd+.32*ap),sf*sk1);fa=ap*sf*sk1;}
 float ud=smoothstep(-.25,-.8,normalize(vn0).y)*smoothstep(-.3,-.45,vo.y);t*=1.-.86*ud;
 {vec3 H=normalize(vec3(-.42,.5,.8)+vec3(0.,0.,1.));float po=ns(vo.xy*150.)*.6+ns(vo.xy*310.+7.)*.4;t+=max(0.,1.-lod*3.)*(1.-hair)*(1.-beard*.9)*(1.-inEye)*(1.-tooth)*(1.-br)*(.3*pow(max(dot(n,H),0.),60.)+.05*pow(max(dot(n,H),0.),12.))*(.55+.9*po);t*=mix(1.,.82+.36*po,w*(1.-tooth)*(1.-inEye));}
 t=mix(1.-exp(-1.8*pow(max(t,0.),1.12)),t,max(tooth,inEye));
@@ -473,7 +473,7 @@ gT=tooth;
 #endif
 float sv=mus>.003?snd(band(gl_FragCoord.xy-ctr),P.x*.62):0.;float s1=(P.x*ONE-P.y+time*.3+(1.-n.z)*1.3+w*(ph2-.45)*.8-sv*.9+eb)*fine,w1=ONE*fine*2./min(res.x,res.y)+.7*fine*fwidth((1.-n.z)*1.3+w*(ph2-.45)*.8+eb);
 float th1=clamp(t*.5,.015,.46+.1*gT),k1=1.-smoothstep(th1-w1,th1+w1,abs(fract(s1)-.5));k1=mix(k1,clamp(th1*2.,0.,1.),smoothstep(.3,.6,w1));
-t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),smoothstep(0.,1.1,l2)*.7*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);under=mix(G,ic,t*mix(.42,.16,one));
+t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),smoothstep(0.,1.1,l2)*.7*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);ic=mix(ic*fm,INK,fa*.11);under=mix(G,ic,t*mix(.42,.16,one));
 if(!gl_FrontFacing&&hollow<.5){t*=.35;under*=.4;}
 vec3 fin=mix(under,ic*(.55+.45*t),mix(line(s,th),k1,one));float sd=vo.y-1.35+7.4*fract(time*.055),nl=max(0.,1.-lod*8.),tr=nl*one*col*step(0.,sd)*exp(-sd*4.5);                       // just measured: slices of equal depth stay lit for a moment
 float iz=vo.z*30.,wz=fwidth(iz),iso=1.-smoothstep(.05+wz*.5,.05+wz*1.5,abs(fract(iz)-.5));fin=mix(fin,scheme(2.)*(.35+.65*t),tr*iso*.75);fin=mix(fin,scheme(2.),nl*one*col*smoothstep(.012,.004,abs(sd)));
