@@ -283,7 +283,20 @@ function score(l){const ev=[];let t=.15,x='';const put=(d,o={})=>{ev.push({t,x,m
     else if(p[0]==='<'){const[a,c]=p.slice(1,-1).split('|'),b=x;type(a);put(.42,{gaze:1});for(let i=0;i<3;i++){x=b+(i%2?a:c.slice(0,2+i*2));put(.09,{g:1,jerk:i%2?-1:1,m:.08})}x=b;type(c,.045)}
     else type(p)}
   ev.end=t;return ev}
-function say(l){const h=l[0]==='*';st.talk={ev:score(h?l.slice(1):l),h,at:st.clock,i:-1};st.next=1e9;st.side=Math.random()<.5?0:1;$('say').className='on'}
+// his voice: off until someone presses the speaker. Files and timing: assets/head/voice, made by .private/head-voice.
+// To change the voice, replace that folder. A line with no recording, or one said over the radio, stays a caption.
+const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=1';
+function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
+function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
+function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||V.ctx.state!=='running'||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
+  fetchLine(l).then(b=>{if(st.talk!==q||!q.wait)return;q.wait=0;q.at=st.clock;if(!b||!V.on||document.hidden)return;const s=V.ctx.createBufferSource();s.buffer=b;s.connect(V.out);hush();V.src=s;let t=0;p.c.forEach((d,i)=>{t+=d/100;if(q.ev[i])q.ev[i].t=t});q.ev.end=p.d;q.v={p,t0:V.ctx.currentTime+.03};s.start(q.v.t0)})}
+async function voice(on,quiet){V.on=on;vb.setAttribute('aria-pressed',on);vb.classList.toggle('on',on);try{localStorage.setItem(VK,on?1:0)}catch(e){}if(!on){hush();return}
+  try{V.ctx=V.ctx||new(window.AudioContext||window.webkitAudioContext)();if(!V.out){V.out=V.ctx.createGain();V.out.gain.value=.9;V.out.connect(V.ctx.destination)}V.ctx.resume();V.pack=V.pack||await fetch('/assets/head/voice/voice.json'+VER).then(r=>r.json());if(V.on&&!quiet){st.sleep=0;st.last=st.clock;if(st.talk)say(st.talk.l);else{say(st.nextLine||pick());st.nextLine=null}}}catch(e){voice(false)}}
+const vb=document.createElement('button');vb.type='button';vb.className='vo';vb.setAttribute('aria-label','His voice');vb.setAttribute('aria-pressed','false');vb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>';
+{const c=document.createElement('style');c.textContent='.vo{position:fixed;left:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;display:none;place-items:center;padding:0;background:#0a0c0de6;border:1px solid #2f3a3e;color:#e9efed;cursor:pointer}.has-head .vo{display:grid}.vo svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.vo .w,.vo .x{fill:none}.vo .w,.vo.on .x{display:none}.vo.on .w{display:inline}.vo.on{color:#8ff5cf}.vo:focus-visible{outline:2px solid #8ff5cf;outline-offset:2px}';document.head.appendChild(c)}
+vb.addEventListener('pointerdown',e=>e.stopPropagation());vb.onclick=()=>voice(!V.on);document.body.appendChild(vb);
+try{if(localStorage.getItem(VK)==='1'){addEventListener('pointerdown',function f(e){removeEventListener('pointerdown',f,true);if(!V.on&&!vb.contains(e.target))voice(true,true)},true)}}catch(e){}       // chosen before: comes back at the first tap, because browsers won't allow it sooner
+function say(l){hush();const h=l[0]==='*',q={l,ev:score(h?l.slice(1):l),h,at:st.clock,i:-1};st.talk=q;$('say').firstChild.textContent='';speak(l,q);st.next=1e9;st.side=Math.random()<.5?0:1;$('say').className='on'}
 let bag=[],met=false,greeted=false;let seen=0;try{seen=+localStorage.getItem('jt-head')||0;localStorage.setItem('jt-head',Math.min(seen+1,99))}catch(e){}
 const pick=()=>{if(!met){met=true;return seen?AGAIN[(seen-1)%AGAIN.length]:INTRO[0]}const mixUp=a=>a.slice().sort(()=>Math.random()-.5);if(!bag.length)bag=[...mixUp([...LINES,...XMAS,...NEWYEAR,...CLOCK]),...(greeted?[]:mixUp(XMAS).slice(0,1))];greeted=true;return bag.pop()},any=a=>a[Math.random()*a.length|0];
 // things he does without being asked, in no order you can learn: [seconds, how often]
@@ -313,14 +326,16 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   const doze=away>60&&!st.talk&&!M1?1:0;st.sleep+=(doze-st.sleep)*k(doze?.35:9);
   st.speed*=Math.exp(-dt*1.6);if(st.speed>9&&!st.talk){st.speed=0;say(any(FAST))}
   if(away>26&&!st.idle&&!st.talk&&!M1){st.idle=true;say(any(IDLE))}
-  if(t>st.next&&!st.talk){if(st.line){const l=st.line;st.line='';say(l)}else if(st.sleep<.2)say(pick());else st.next=t+3}
+  if(t>st.next&&!st.talk){if(st.line){const l=st.line;st.line='';say(l)}else if(st.sleep<.2){const l=st.nextLine||pick();st.nextLine=null;say(l)}else st.next=t+3}
   if(st.hold<t){st.hold=t+9+Math.random()*16;if(!st.talk&&t>8)st.gl=Math.max(st.gl,.35)}                        // a small slip now and then
   let open=-.04+.05*st.sleep,after=0,h=0,rd=0;
-  if(st.talk){const q=st.talk,e=q.ev;h=q.h?1:0;while(q.i+1<e.length&&e[q.i+1].t<=t-q.at){const v=e[++q.i];$('say').firstChild.textContent=v.x;open=v.m;if(v.act)act(v.act);
+  if(st.talk&&st.talk.wait){if(t>st.talk.wait){st.talk.wait=0}st.talk.at=t}
+  if(st.talk){const q=st.talk,e=q.ev;h=q.h?1:0;if(q.v){if(V.src&&!(M1||document.hidden))q.at=t-(V.ctx.currentTime-q.v.t0);else{hush();q.v=null}}   // while he speaks, the sound is the clock
+   while(q.i+1<e.length&&e[q.i+1].t<=t-q.at){const v=e[++q.i];$('say').firstChild.textContent=v.x;open=v.m;if(v.act)act(v.act);
       if(v.g>st.gl)st.gl=v.g;if(v.g>=1&&st.spin>2)st.spin=0;if(v.jerk){st.yaw+=v.jerk*.07;st.roll+=v.jerk*.05}if(v.gaze)st.you=1.3;
       if(v.beat){st.vp+=.12+Math.random()*.3;st.lift=Math.random()<.3?.05:st.lift*.5;if(Math.random()<.25)st.nod=(Math.random()-.5)*.22}}
-    if(q.i>=0&&t-q.at<e.end){open=e[q.i].m;rd=e[q.i].o||0}else if(t-q.at>=e.end){after=1;st.you=Math.max(st.you,.1)}
-    if(t-q.at>e.end+2.8){$('say').className='';st.talk=null;st.next=t+4+Math.random()*6}}
+    if(q.i>=0&&t-q.at<e.end){open=e[q.i].m;rd=e[q.i].o||0;if(q.v){const m=q.v.p.m,x=(t-q.at)*30,a=+m[Math.floor(x)]||0,b=+m[Math.floor(x)+1]||0;open=-.04+.21*(a+(b-a)*(x%1))/9}}else if(t-q.at>=e.end){after=1;st.you=Math.max(st.you,.1)}
+    if(t-q.at>e.end+2.8){$('say').className='';q.v=null;V.src=null;st.talk=null;st.next=t+4+Math.random()*6;st.nextLine=pick();if(V.on)fetchLine(st.nextLine)}}
   else{st.nod*=1-k(.8);st.lift*=1-k(2)}
   // head on a spring, with a little sway so it is never quite still
   const swx=calm?0:Math.sin(t*.61)*.035+Math.sin(t*1.37)*.012,swy=calm?0:Math.sin(t*.47+1)*.022;
