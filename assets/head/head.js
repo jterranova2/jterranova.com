@@ -213,15 +213,15 @@ const un=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*
 function sdf(X,y,z){const x=Math.abs(X);
   let d=ell(x,y,z,0,.35,-.04,.71,.69,.74);
   if(z<.12)d=un(d,ell(x,y,z,0,.15,-.42,.46,.36,.35),.2);              // back of the skull
-  d=un(d,ell(x,y,z,0,-.16,.1,.6,.79,.64),.2);
+  d=un(d,ell(x,y,z,0,-.16,.1,.587,.785,.64),.2);
   d=un(d,ell(x,y,z,0,.8,.1,.56,.3,.58),.2);                 // hair volume
-  d=un(d,ell(x,y,z,.225,-.52,.13,.335,.37,.5),.22);            // cheeks, jaw and beard: full and round
-  d=un(d,cap(x,y,z,.49,-.08,-.09,.46,-.46,-.05,.05,.1),.2);   // the jaw turns up toward the ear
-  {const zz=Math.max(z,-.42),g=-.91-.46*zz+.32*zz*zz,q=1/Math.sqrt(1+(.46-.64*zz)**2);d=cut(d,-(g-y)*q,.3)}   // nothing hangs under the jaw or the nape
+  d=un(d,ell(x,y,z,.212,-.53,.14,.302,.352,.49),.21);            // cheeks, jaw and beard: full and round
+  d=un(d,cap(x,y,z,.485,-.08,-.09,.448,-.45,-.05,.05,.09),.19);   // the jaw turns up toward the ear
+  {const zz=Math.max(z,-.42),g=-.885-.5*zz+.3*zz*zz,q=1/Math.sqrt(1+(.5-.6*zz)**2);d=cut(d,-(g-y)*q,.3)}   // nothing hangs under the jaw or the nape
   if(z<.05&&y<.05)d=cut(d,ell(x,y,z,.66,-.36,-.4,.12,.2,.13),.2);           // hollow behind the jaw, under the ear
   d=cut(d,ell(x,y,z,.84,.2,.42,.13,.17,.2),.2);               // temple
-  d=un(d,ell(x,y,z,0,-.83,.53,.33,.2,.22),.24);              // chin
-  d=un(d,ell(x,y,z,.33,-.23,.45,.23,.2,.2),.22);            // cheek
+  d=un(d,ell(x,y,z,0,-.83,.535,.298,.19,.212),.23);              // chin
+  d=un(d,ell(x,y,z,.33,-.205,.455,.212,.18,.187),.2);            // cheek
   if(z<.28||y>.42||y<-.86)return d;
   d=un(d,cap(x,y,z,.09,.14,.715,.42,.155,.545,.06,.05),.14);     // brow ridge
   d=cut(d,ell(x,y,z,.255,.03,.86,.165,.075,.2),.06);          // socket
