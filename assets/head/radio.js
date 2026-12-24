@@ -1,16 +1,9 @@
-// The radio along the top: live internet stations, the same ones as Soulflake's player. Nothing loads or plays until
+// The radio along the top: live internet stations, the dancey ones from Soulflake's player. Nothing loads or plays until
 // someone presses play. While it plays, window.jtRadio tells the head where the beat is and how this station is nodded to.
 (function () {
   'use strict';
   // nod: how he moves. p nods, r tips side to side, y turns, sharp is how sudden, every is beats per move, lag is how late.
   var ST = [
-    { id: 'reyfm', name: 'LoFi', bpm: 80, url: 'https://listen.reyfm.de/lofi_128kbps.mp3', nod: { p: .13, r: .05, sharp: 1.6, lag: .1, lids: .42 }, say: 'Beats to <avoid people|relax> to.' },
-    { id: 'piano', name: 'Solo Piano', bpm: 60, url: 'https://stream.epic-piano.com/chillout-piano', nod: { p: .03, r: .1, y: .07, sharp: .8, every: 4, lids: .97 }, say: 'This one is for <nobody|you>.' },
-    { id: 'guitar', name: 'Classical Guitar', bpm: 76, url: 'https://stream.epic-classical.com/classical-guitar', nod: { p: .04, r: .12, sharp: .9, every: 2, lids: .3 }, say: "I'd play along. ^No arms." },
-    { id: 'classical', name: 'Classical', bpm: 72, url: 'https://relax.stream.publicradio.org/relax.mp3', nod: { p: .018, r: .012, sharp: 1, every: 2, chin: -.13, lids: .25 }, say: 'He plays this when people are <judging him|over>.' },
-    { id: 'cinemix', name: 'Cinematic', bpm: 70, url: 'https://kathy.torontocast.com:1825/stream', nod: { p: .02, sharp: 1, every: 4, chin: .09, near: 1.1, stare: 1 }, say: "Something is about to happen. ^It isn't." },
-    { id: 'p1920', name: 'Vintage', bpm: 110, url: 'https://streaming.positivity.radio/pr/1920/icecast.audio', nod: { p: .06, r: .15, sharp: 2, bob: .05 }, say: 'Everyone on this record is <dead|resting>.' },
-    { id: 'psychill', name: 'Psychill', bpm: 90, url: 'https://radio.paradisehunter.de/listen/chillout/radio.mp3', nod: { p: .1, y: .16, circle: 1, every: 4, sharp: 1, melt: .55, lids: .35 }, say: "*Breathe in. ^That's all I have." },
     { id: 'synthwave', name: 'Synthwave', bpm: 105, url: 'https://radiorecord.hostingradio.ru/synth96.aacp', nod: { p: .15, sharp: 3 }, say: 'I was <assembled|born> for this.' },
     { id: 'spacesynth', name: 'Spacesynth', bpm: 122, url: 'https://stream.nightride.fm/spacesynth.mp3', nod: { p: .05, y: .3, robot: 1, sharp: 5 }, say: 'This is what it sounds like in here.' },
     { id: 'liquid', name: 'Liquid Bass', bpm: 87, url: 'https://radiorecord.hostingradio.ru/liquidfunk96.aacp', nod: { p: .22, r: .04, sharp: 2.4, bob: .07 }, say: 'My neck would hurt. ^If.' },
