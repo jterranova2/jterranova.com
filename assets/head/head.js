@@ -214,7 +214,7 @@ function sdf(X,y,z){const x=Math.abs(X);
   let d=ell(x,y,z,0,.35,-.04,.71,.69,.74);
   if(z<.12)d=un(d,ell(x,y,z,0,.15,-.42,.46,.36,.35),.2);              // back of the skull
   d=un(d,ell(x,y,z,0,-.16,.12,.575,.77,.63),.2);
-  d=un(d,ell(x,y,z,0,.8,.12,.56,.3,.6),.2);                 // hair volume
+  d=un(d,ell(x,y,z,0,.8,.1,.56,.3,.58),.2);                 // hair volume
   d=un(d,ell(x,y,z,.185,-.64,.18,.262,.26,.42),.2);            // jaw
   d=un(d,cap(x,y,z,.48,-.1,-.09,.44,-.46,-.01,.05,.08),.12);   // the jaw turns up toward the ear
   {const zz=Math.max(z,-.42),g=-.655-.62*zz-.74*zz*zz+.07*(1-ss(.1,.34,x))*ss(.42,.1,z),q=1/Math.sqrt(1+(.62+1.48*zz)**2);d=cut(d,-(g-y)*q,.15)}   // nothing hangs under the jaw or the nape
@@ -263,12 +263,14 @@ function strand(p,dir,len,lift,high){const n0=grad(...p),pts=[p];let q=p,l=lift;
   return{pts,n:n0}}
 // a lock bends side to side and curls at the tip
 function wave(o,ph,amp){const a=o.pts[0],b=o.pts[5],t=nz([b[0]-a[0],b[1]-a[1],b[2]-a[2]]),n=o.n,s=nz([n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]);o.pts=o.pts.map((q,j)=>{const u=j/5,k=amp*u*Math.sin(ph+u*6.5)*1.4,c=-amp*1.1*u**3;return[q[0]+s[0]*k+n[0]*c,q[1]+s[1]*k+n[1]*c,q[2]+s[2]*k+n[2]*c]});o.r=rn();return o}
+// from the side, the front of his hair stops about level with his brow
+const tuck=q=>{const a=.67,m=.12,e=q[2]-a;return e>0&&q[1]>.45?[q[0],q[1],a+m*(1-Math.exp(-e/m))]:q};
 function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
   const cut=p=>{const fr=ss(0,.6,p[2]),top=Math.max(ss(.42,.95,p[1]),fr*ss(.38,.5,p[1])*ss(.62,.42,Math.abs(p[0])));return{len:mix(.055+.09*ss(-.3,.5,p[1]),.2+.035*fr,top),lift:mix(.14,.5+.28*fr,top),high:mix(.016,.042+.034*fr,top),top}};
   const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.17,(p[1]-.04)/.25)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:.06)&&!ear)return p}};
   for(let i=0;i<700;i++){const p=scalp(),k=cut(p),m=mix(.7,1.9,k.top),w=[(rn()-.5)*m,(rn()-.5)*m*.6,(rn()-.5)*m];G.push(wave(strand(p,q=>{const d=comb(q);return[d[0]+w[0],d[1]+w[1],d[2]+w[2]]},k.len*(.65+rn()*.75),k.lift*(.45+rn()*1.05),k.high*(.5+rn()*1.15)),rn()*6.28,mix(.006,.03,k.top)*(.5+rn())));if(sdf(...G[G.length-1].pts[5])>.125)G.pop()}
   for(let i=0;i<(small?23000:20000)*dens;i++){const p=scalp(),k=cut(p),fly=rn()<.07*k.top?1:0,w=(rn()-.5)*(fly?1.6:.45),o=strand(p,q=>{const d=comb(q);return[d[0]+w,d[1],d[2]-w]},k.len*(.7+rn()*.5),k.lift*(.7+rn()*.6+fly*.5),k.high*(.4+rn()+fly*.7));let b=null,bd=9;for(const g of G){const r=g.pts[0],d=(r[0]-p[0])**2+(r[1]-p[1])**2+(r[2]-p[2])**2;if(d<bd){bd=d;b=g}}
-    const pull=mix(.4,.86,k.top)*(fly?.1:1);wave(o,rn()*6.28,(fly?.022:.009)*k.top);o.pts=o.pts.map((q,j)=>{const g=b.pts[j],f=pull*(j/5)**1.3;return m3(q,g,f)});S.push({...o,w:mix(small?.0024:.0019,small?.0036:.0025,k.top)*(.6+rn()*.8),k:0,r:rn()*.6+b.r*.4,len:k.len});
+    const pull=mix(.4,.86,k.top)*(fly?.1:1);wave(o,rn()*6.28,(fly?.022:.009)*k.top);o.pts=o.pts.map((q,j)=>{const g=b.pts[j],f=pull*(j/5)**1.3;return m3(q,g,f)});o.pts=o.pts.map(tuck);S.push({...o,w:mix(small?.0024:.0019,small?.0036:.0025,k.top)*(.6+rn()*.8),k:0,r:rn()*.6+b.r*.4,len:k.len});
     if(!small&&i%10<8){const z=S[S.length-1],n=z.n,v=[rn()-.5,rn()-.5,rn()-.5],q=v[0]*n[0]+v[1]*n[1]+v[2]*n[2],h=rn()*.005,L=.88+rn()*.2,a=z.pts[0];                     // a close neighbour, a little different
       S.push({...z,pts:z.pts.map((p,j)=>[0,1,2].map(e=>a[e]+(p[e]-a[e])*L+(v[e]-n[e]*q)*.03*(1-j*.09)+n[e]*h*j/5)),w:z.w*(.7+rn()*.6),r:cl(z.r+(rn()-.5)*.3,0,1)})}}
   // beard
