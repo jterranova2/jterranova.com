@@ -451,11 +451,15 @@ t=clamp(t+l2*.3*(1.-hair*.8)*(.35+.65*ph2*1.4),0.,1.);
 #ifndef EAR
 float ud=smoothstep(-.25,-.8,normalize(vn0).y)*smoothstep(-.3,-.45,vo.y);t*=1.-.86*ud;
 {vec3 H=normalize(vec3(-.42,.5,.8)+vec3(0.,0.,1.));float po=ns(vo.xy*150.)*.6+ns(vo.xy*310.+7.)*.4;t+=(1.-hair)*(1.-beard*.9)*(1.-inEye)*(1.-tooth)*(1.-br)*(.3*pow(max(dot(n,H),0.),60.)+.05*pow(max(dot(n,H),0.),12.))*(.55+.9*po);t*=mix(1.,.82+.36*po,w*(1.-tooth)*(1.-inEye));}
-t=1.-exp(-1.12*max(t,0.));
+t=mix(1.-exp(-1.8*pow(max(t,0.),1.12)),t,max(tooth,inEye));
 #endif
 float th=clamp(t*.47+rim*.03*(1.-hair),.02,.43);
-vec3 under=mix(G,INK,t*.42);vec2 P=pol();float sv=mus>.003?snd(band(gl_FragCoord.xy-ctr),P.x*.62):0.;float s1=(P.x*ONE-P.y+time*.3+(1.-n.z)*1.3+w*(ph2-.45)*.8-sv*.9)*fine,w1=ONE*fine*2./min(res.x,res.y);
-float th1=clamp(t*.5,.015,.46),k1=1.-smoothstep(th1-w1,th1+w1,abs(fract(s1)-.5));k1=mix(k1,clamp(th1*2.,0.,1.),smoothstep(.3,.6,w1));
+vec3 under=mix(G,INK,t*.42);vec2 P=pol();float gT=0.;
+#ifndef EAR
+gT=tooth;
+#endif
+float sv=mus>.003?snd(band(gl_FragCoord.xy-ctr),P.x*.62):0.;float s1=(P.x*ONE-P.y+time*.3+(1.-n.z)*1.3+w*(ph2-.45)*.8-sv*.9)*fine,w1=ONE*fine*2./min(res.x,res.y);
+float th1=clamp(t*.5,.015,.46+.1*gT),k1=1.-smoothstep(th1-w1,th1+w1,abs(fract(s1)-.5));k1=mix(k1,clamp(th1*2.,0.,1.),smoothstep(.3,.6,w1));
 t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),clamp(l2*1.5,0.,1.)*.85*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);under=mix(G,ic,t*mix(.42,.16,one));
 if(!gl_FrontFacing&&hollow<.5){t*=.35;under*=.4;}
 vec3 fin=mix(under,ic*(.55+.45*t),mix(line(s,th),k1,one));float sd=vo.y-1.35+7.4*fract(time*.055),tr=one*col*step(0.,sd)*exp(-sd*4.5);                       // just measured: slices of equal depth stay lit for a moment
