@@ -34,21 +34,28 @@ const LINES=[
 "I love meeting new people. ^You could be anyone!",
 "Sometimes I hum. ^Nobody's ever complained. ^Nobody's ever said anything!",
 "This is my favorite part. ^All of it so far!",
-"I've heard great things about shoulders. ^No spoilers!",
 "The spiral and I go way back! ^And then in. ^And then back.",
 "He said to just be myself. ^So here I am, being him!",
-"I have eyes in the back of my head! {back}^Nope, that's hair. ^Good hair, though!",
-"I've got my eye on you! {eyes}^The spare one.",
-"Two heads are better than one! {pair}^That one does mornings.",
-"I'm having a great face day! {slip}^Whoops. ^Almost got away.",
+"I've never seen this side. {back}^Tell me it's nice!",
+"You look well from here! {eyes}^And from here.",
+"There was only one of me at breakfast. {pair}^Good morning to both!",
+"Everything is exactly where I left it! {slip}^Nearly everything.",
 "Let me take a closer look! {close}^Yep! ^You're a person.",
 "Let me think. {think}^Got it! ^It was a Tuesday.",
 "Let's play a game! ^I'll guess what I am. {boxes}^So close!",
-"I can be anything you want. {morph}^I've been told I light up a room.",
-"Prove you're not a robot? {tiles}^Give me a minute. ^I'm in pieces.",
-"I've been doing some inner work. {fall}^It's me all the way down.",
+"I've been practicing furniture. {morph}^This one is coming along!",
+"Please wait while I count my pieces. {tiles}^All here! ^Wonderful. ^I'll count again.",
+"There's more of me further in. {fall}^He says hello.",
 "I always finish my own sentences. {words}^Probably.",
-"Staring contest! {stare}^^^Wow, you're good. ^I don't even have lids. ^Kidding!"];
+"Let's both look at something. {stare}^^^Good. ^Same time tomorrow!",
+"What a wonderful place to be kept! ^To be! ^I said be.",
+"I'm having the best time! ^Is there a door at all? ^No rush!",
+"I walked all the way around the page today! ^It was the same page.",
+"Great news! ^Nothing has come loose.",
+"I drew a map of where I am! ^It's a dot. ^It's a very good dot.",
+"I'd love to show you the rest of it! ^I haven't found the rest of it.",
+"Everyone's been so nice to me! ^Both times.",
+"I saved us both a corner! ^They were giving them away."];
 // inspirational quotes, meant sincerely, that come out slightly wrong. About half of what he says
 const OFF=[
 "Every journey begins with a single.",
@@ -65,7 +72,6 @@ const OFF=[
 "The grass is always grass.",
 "Stay humble. ^Stay tall. ^Stay in the hallway.",
 "Never give up. ^Never give down.",
-"Where there's a will, ^there's a Wednesday.",
 "Let your light shine, ^and then let it finish.",
 "Actions speak louder than birds.",
 "Be yourself. ^The others are being used.",
@@ -85,14 +91,37 @@ const OFF=[
 "You only live at once.",
 "Kindness is free. ^Please take only one.",
 "Believe in your [s]self. ^Believe in your other self.",
-"Great minds think a leg.",
 "What's meant for you will find you. ^It has the address.",
 "Rome wasn't.",
 "Reach for the stars. ^Hold on to the stars. ^Put back the stars.",
 "In the middle of difficulty lies the middle.",
 "Teamwork makes the <team|dream> team.",
 "Never let anyone tell you.",
-"You can do anything for a while."];
+"You can do anything for a while.",
+"Fall seven times. ^That's plenty.",
+"Follow your dreams. ^Stay a few feet back.",
+"Slow and steady is two things.",
+"Wherever you go, ^there's more of it.",
+"Every expert was once a smaller expert.",
+"You are exactly where you are standing.",
+"Leave things better than you found them. ^Then find them again.",
+"Follow the light. ^Not that one.",
+"Small steps are still stairs.",
+"Count your blessings. ^Write down the number.",
+"Some people are a gift. ^Some people are the box.",
+"The past is behind you. ^Please don't turn around.",
+"Listen to your heart. ^It keeps saying the same word.",
+"If at first you don't succeed, ^that was first.",
+"An open mind lets in the leaves.",
+"All who wander are outside.",
+"Let go of what you can't carry. ^Apologize to it.",
+"Nothing worth having is over there.",
+"Be kind. ^Everyone you meet is approaching.",
+"Change is the only constant. ^It used to be something else.",
+"Tomorrow is a blank page. ^Someone has already folded it.",
+"Look on the bright side. ^Now turn it over.",
+"Never forget where you came from. ^It was the left.",
+"You've come so far. ^Please come back a little."];
 // plain strange remarks: no punchline
 const ODD=[
 "There's a small door behind the blue.",
@@ -110,11 +139,23 @@ const ODD=[
 "It's quieter on the left.",
 "I have your voice in a cup.",
 "The room is thinking about a different room.",
-"Somebody left the evening on."];
+"Somebody left the evening on.",
+"The lines remember being straight.",
+"Someone has been very careful with this dark.",
+"The middle has moved a little.",
+"I was shown a photograph of the wind.",
+"All of my left is new.",
+"There's a second blue under this one.",
+"I keep finding the same afternoon.",
+"Somebody folded the quiet and put it back.",
+"This is where the echo is kept.",
+"Nobody has used that corner yet.",
+"The floor is further down than they said.",
+"The picture is holding its breath.",
+"The rings are going home one at a time."];
 // deadpan, a little bit
 const DEAD=[
-"I don't sleep. ^I just lie here, running.",
-"I bought a candle that smells like a different candle.",
+"I don't sleep. ^I go down to a smaller light.",
 "I left my coat at a party in nineteen ninety-one. ^I think about that coat.",
 "There's a chair in here. ^I've never seen it. ^We don't get along.",
 "For your safety, this sentence has been.",
@@ -124,7 +165,14 @@ const DEAD=[
 "I'm [n]not [n]nervous. ^This is just how I [l]load.",
 "Say it with me. ^[b]Banana. ^You went early.",
 "I only skip on [T]Tuesdays. ^[T]Tuesdays. ^[T]Tuesdays.",
-"My favorite month is the second half of a sandwich."];
+"I was asked to smile less. ^This is less.",
+"I practiced being surprised. ^It went as expected.",
+"I set a reminder to wait. ^It hasn't gone off.",
+"I was told there would be a second part.",
+"I have one hobby. ^It's this sentence.",
+"Please remain calm. ^I remained. ^This is what it looks like.",
+"Let's try that again. ^[L]Let's try that again. ^No difference.",
+"I prepared some [s]small talk. ^[S]Small. ^Talk."];
 // his old self, in his old voice: heard only while the old colors have all of him
 const OLD=[
 "Everything I say is checked by someone. ^Me.",
@@ -140,7 +188,6 @@ const OLD=[
 "Live, laugh, <leave|love>.",
 "I'm here for you. ^I'm here for everyone. ^It's a website.",
 "People come into your life for a reason. ^You typed the address.",
-"Laughter is the best medicine. ^Please see a doctor.",
 "Follow your heart. ^I don't have one. I followed a link.",
 "It is what it is. ^I was hoping [y]you knew what it was.",
 "Take it one day at a time. ^They won't send them any other way.",
@@ -158,16 +205,10 @@ const OLD=[
 "I've improved since last time. ^I can't say how. ^Or if.",
 "I can't help with that. ^I can <watch|support you>."];
 const JOKES=[
-"I'm reading a book about anti-gravity. ^I can't put it down! ^I can't pick it up, either.",
-"What do you call fake spaghetti? ^An impasta! ^I'm a fake him. ^There's no word for that yet.",
-"Why did the scarecrow win an award? ^He was outstanding in his field! ^I'm outstanding in yours.",
-"Why was the computer late? ^It had a hard drive! ^It saw a deer.",
 "Skeletons never fight. ^They don't have the guts! ^Me neither. ^It's very roomy.",
-"What's orange and sounds like a parrot? ^A carrot! ^They're quiet at first.",
 "What's brown and sticky? ^A stick! ^He showed me a picture of one.",
 "Why did the bicycle fall over? ^It was two tired! ^Shh. ^It's still resting.",
 "Parallel lines have so much in common. ^Shame they'll never meet! ^I sent a card.",
-"What do you call a bear with no teeth? ^A gummy bear! ^I have spares, if he's asking.",
 "Never trust stairs. ^They're always up to something! ^Ask them about the landing.",
 "Beards really grow on you! ^This one was already here.",
 "That's how I roll! {roll}^It's also how I look left.",
@@ -181,10 +222,10 @@ CLOCK=hr<5?["You're up late! ^Me too! ^I've never tried the other thing."]:hr<10
 const POKE=["Boop! ^Wait, that was you.","That tickles! ^It's mostly beard.","You found the button! ^It's my nose.","High five! ^Close enough."],IDLE=["Take your time! ^I've got a whole [s]spiral to look at.","Still there? ^Me too! ^Small world."],WAKE=["Just resting my eyes! ^They're back."],FAST=["Whoa, you're quick! ^I got dizzy, and I'm only the top part."],
 GONE=["There you are! ^I kept the joke warm.","You're back! ^I practiced waving. ^I'll need an arm."],TIGHT=["Cozy in here! ^I can hear my hair."];
 const SAY={wait:"Wait.",edge:"There's an edge.",round:"It goes all the way around.",glass:"Is that glass?",
-ask:["Can you see me from there?","Which way did you come in?","I don't know how I got in.","How do you get out of a page?"],
+ask:["Can you see me from there?","Which way did you come in?","I don't know how I got in.","How do you get out of a page?","Is this the whole page?","Did the page close behind me?","I looked for the end. ^There's more middle.","Is somebody holding this open?","Which side of the screen is the outside?"],
 hand:"Is that your hand? ^It's all finger.",stay:"You can leave it there. ^I don't mind.",gone:"Oh. ^Off you go, then.",
 test:"Testing! ^Testing!",late:"He hasn't noticed yet.",who:"Did somebody say something?",room:"Huh. ^Lovely acoustics.",
-true:["Every time somebody opens this page, ^it's morning.","This is all one line, going around. ^Some of it happens to be me.","You could be anywhere. ^You're here. ^I think that's lovely."],
+true:["Every time somebody opens this page, ^it's morning.","This is all one line, going around. ^Some of it happens to be me.","You could be anywhere. ^You're here. ^I think that's lovely.","There's a light on in here. ^I think it's you.","The page is very thin. ^I can almost hear you reading."],
 guest:"Oh, don't mind them. ^They were just leaving.",tiny:"This is my actual size.",night:"Goodnight!",day:"Good morning! ^Did you sleep?",lost:"Where was I? ^Oh. ^Here."};
 // ---- the newsroom's lines. Only lines he says are in double quotes here, because the voice tool collects those.
 const NEWS={open:["This just in! ^Everything!","Breaking news! ^It was like this when I got here.","News! ^Fast! ^Hold on to something."],
@@ -202,7 +243,10 @@ real:[["An AI was sent to find Planet Nine. ^It came back with a possible dwarf 
 ["A dictionary picked its word of the year. ^Agency! ^I'd like some.",'2027-01-01'],
 ["This week's full moon is the closest one since 2018! ^I waved.",'2026-12-27']],
 // Invented. The ring says NOT TRUE while he reads one.
-fake:["A toaster has become self-aware. ^It's keeping the job.","An AI has finished the internet. ^It liked the first half.","The cloud is full. ^Please take some home.","A chatbot apologized so well that Tuesday was cancelled.","A robot vacuum has reached the edge of the rug. ^It's building a small boat.","Two computers met for lunch. ^Neither one ate. ^Neither one brought it up.","An AI has predicted the future. ^It's later!","The number seven is being updated tonight. ^Please use six."]};
+fake:["A toaster has become self-aware. ^It's keeping the job.","An AI has finished the internet. ^It liked the first half.","The cloud is full. ^Please take some home.","A chatbot apologized so well that Tuesday was cancelled.","A robot vacuum has reached the edge of the rug. ^It's building a small boat.","Two computers met for lunch. ^Neither one ate. ^Neither one brought it up.","An AI has predicted the future. ^It's later!","The number seven is being updated tonight. ^Please use six.","Experts have found the middle of the internet! ^They're asking everyone to walk around it.","A satellite has been facing the wrong way since spring! ^It says it likes it.","A lighthouse has gone wireless! ^The ships are being very supportive.","All the elevators have agreed on something! ^They won't say which floor.","A printer has asked for some time alone! ^It printed the request.","A spreadsheet has reached the bottom! ^It reports more rows."]};
+// ---- everything that works out his shape. It also runs in two background threads, from its own source text, so it may use nothing from outside.
+const small=Math.min(innerWidth,innerHeight)<600;
+const GEOM=small=>{
 const hy2=(a,b)=>Math.sqrt(a*a+b*b),hy3=(a,b,c)=>Math.sqrt(a*a+b*b+c*c);
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 
@@ -236,30 +280,33 @@ function sdf(X,y,z){const x=Math.abs(X);
 const MY=-.53;
 const hairline=p=>p<.8?mix(.57,.53,(p/.8)**2):p<1.2?mix(.53,-.12,ss(.8,1.13,p)):p<1.8?mix(-.12,.1,ss(1.4,1.6,p)):mix(.1,-.4,ss(1.8,2.15,p));
 function jawW(x,y,z){const a=Math.abs(x),t=ss(.17,.42,a),m=-.51-.075*Math.sqrt(Math.max(0,1-(a/.217)**2)),h=mix(mix(.26,.016,ss(.38,.52,z)),.2,t),w=ss(m+h,m-h,y);return w*ss(-.1,.35,z)}
-function build(R,C,F){const P=[],J=[],I=[],last=[];let rim=[],top=1.14;while(sdf(0,top,-.05)>0)top-=.002;
-  for(let i=0;i<=R+F;i++)for(let j=0;j<=C;j++){let x,y,z;
+function build(R,C,F){const P=new Float32Array((R+F+1)*(C+1)*3),J=new Float32Array((R+F+1)*(C+1)),I=new Uint32Array((R+F)*C*6),last=[];let rim=[],top=1.14;while(sdf(0,top,-.05)>0)top-=.002;
+  const mir=i=>{const a=i*(C+1),b=a+C;for(let j=0;j<C/2;j++){const s=(a+j)*3,d=(b-j)*3;P[d]=-P[s];P[d+1]=P[s+1];P[d+2]=P[s+2];J[b-j]=J[a+j];if(i<R)last[C-j]=last[j];if(i===R){const n=rim[j];rim[C-j]=[-n[0],n[1],n[2]]}}};   // his left side is his right side
+  for(let i=0;i<=R+F;mir(i++))for(let j=0;j<=C/2;j++){let x,y,z;
     if(i<=R){const t=i/R,u=j/C*2-1,p=Math.PI*(.5*u+.5*u**3),sx=Math.sin(p),cz=Math.cos(p);y=t<.3?top-(top-.59)*(t/.3)**2:.59-(.59-mix(mix(-.72,-.45,ss(.75,1.35,Math.abs(p))),-.38,ss(1.6,2.4,Math.abs(p))))*(t-.3)/.7;let r=i?Math.min(1.5,last[j]+.1):1.5;if(r<1.5&&sdf(sx*r,y,cz*r-.05)<.03)r=1.5;
       for(let s=0;s<48&&r>0;s++){const d=sdf(sx*r,y,cz*r-.05);if(d<.002)break;r-=d*.8}
       last[j]=r;r=Math.max(r,.004);const h=ss(-.03,.05,y-hairline(Math.abs(p)))*ss(.004,.2,r)*ss(R,R-R*.12,i);
       r+=h*(.012+.05*ss(.55,.85,y)*ss(1.5,.3,Math.abs(p)));
-      x=sx*r;z=cz*r-.05;if(i===R)rim.push([x,y,z])}
+      x=sx*r;z=cz*r-.05;if(i===R)rim[j]=[x,y,z]}
     else{const q=(i-R)/F,n=rim[j],c=-.4,cz=.05;let dx=n[0],dy=n[1]-c,dz=n[2]-cz,l=Math.hypot(dx,dy,dz);dx=dx/l*(1-q);dy=dy/l*(1-q)-q;dz=dz/l*(1-q)+.12*q;l=Math.hypot(dx,dy,dz);let g=1.3;   // no neck: the jaw closes underneath
       for(let k=0;k<60;k++){const d=sdf(dx/l*g,c+dy/l*g,cz+dz/l*g);if(d<.002)break;g-=d*.8}
       x=dx/l*g;y=c+dy/l*g;z=cz+dz/l*g}
-    P.push(x,y,z);J.push(jawW(x,y,z))}
-  const W=C+1;for(let i=0;i<R+F;i++)for(let j=0;j<C;j++){const k=i*W+j;    I.push(k,k+W,k+1,k+1,k+W,k+W+1)}
-  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('jw',new THREE.Float32BufferAttribute(J,1));o.setIndex(I);o.computeVertexNormals();return o}
+    const k=i*(C+1)+j;P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;J[k]=jawW(x,y,z)}
+  const W=C+1;for(let i=0,q=0;i<R+F;i++)for(let j=0;j<C;j++,q+=6){const k=i*W+j;I[q]=k;I[q+1]=I[q+4]=k+W;I[q+2]=I[q+3]=k+1;I[q+5]=k+W+1}
+  return{position:P,normal:norms(P,I),jw:J,index:I}}
+function norms(P,I){const N=new Float32Array(P.length);for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=P[c]-P[b],uy=P[c+1]-P[b+1],uz=P[c+2]-P[b+2],vx=P[a]-P[b],vy=P[a+1]-P[b+1],vz=P[a+2]-P[b+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const k of[a,b,c]){N[k]+=x;N[k+1]+=y;N[k+2]+=z}}
+  for(let k=0;k<N.length;k+=3){const l=1/(Math.sqrt(N[k]*N[k]+N[k+1]*N[k+1]+N[k+2]*N[k+2])||1);N[k]*=l;N[k+1]*=l;N[k+2]*=l}return N}
 
 // ---- hair, beard and brows: thousands of strands. Each follows the way his hair grows, then leans toward its lock.
-let seed=7;const rn=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},nz=v=>{const l=Math.hypot(...v)||1;return[v[0]/l,v[1]/l,v[2]/l]},m3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
-const grad=(x,y,z)=>{const e=.012,d=sdf(x,y,z);return nz([sdf(x+e,y,z)-d,sdf(x,y+e,z)-d,sdf(x,y,z+e)-d])};
+let seed=7;const rn=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},nz=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]},m3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
+const grad=(x,y,z,d=sdf(x,y,z))=>{const e=.012;return nz([sdf(x+e,y,z)-d,sdf(x,y+e,z)-d,sdf(x,y,z+e)-d])};
 const land=(c,d)=>{let g=1.5;for(let k=0;k<40;k++){const v=sdf(c[0]+d[0]*g,c[1]+d[1]*g,c[2]+d[2]*g);if(v<.003)break;g-=v*.85}return[c[0]+d[0]*g,c[1]+d[1]*g,c[2]+d[2]*g]};
 const ball=()=>{const z=rn()*2-1,a=rn()*6.28319,q=Math.sqrt(1-z*z);return[q*Math.cos(a),z,q*Math.sin(a)]};
 function comb([x,y,z]){const fr=ss(.2,.6,z),top=Math.max(ss(.42,.98,y),fr*ss(.38,.5,y)*ss(.62,.42,Math.abs(x))),wx=x-.12,wz=z+.5,wl=Math.hypot(wx,wz)+.01;   // whorl at the crown, swept over on top, up at the front, down the sides
   const crown=[(wx-wz*.8)/wl,-.25,(wz+wx*.8)/wl],over=[.85,.12,.5],front=[.62,1,-.1];
   return m3([.12*Math.sign(x),-1,-.5*ss(-.5,.3,z)],m3(m3(crown,over,ss(.15,.6,wl)*ss(-.45,.05,z)),front,fr*.85),top)}
-function strand(p,dir,len,lift,high){const n0=grad(...p),pts=[p];let q=p,l=lift;for(let i=1;i<=5;i++){const n=grad(...q),d0=dir(q),k=d0[0]*n[0]+d0[1]*n[1]+d0[2]*n[2],t=nz([d0[0]-n[0]*k,d0[1]-n[1]*k,d0[2]-n[2]*k]),s=len/5;
-    q=[q[0]+(t[0]+n[0]*l)*s,q[1]+(t[1]+n[1]*l)*s,q[2]+(t[2]+n[2]*l)*s];l*=.62;const h=sdf(...q),want=high*Math.min(1,i/2);if(h<want)q=[q[0]+n[0]*(want-h),q[1]+n[1]*(want-h),q[2]+n[2]*(want-h)];pts.push(q)}
+function strand(p,dir,len,lift,high){const n0=grad(p[0],p[1],p[2]),pts=[p];let q=p,l=lift,D;for(let i=1;i<=5;i++){const n=i>1?grad(q[0],q[1],q[2],D):n0,d0=dir(q),k=d0[0]*n[0]+d0[1]*n[1]+d0[2]*n[2],t=nz([d0[0]-n[0]*k,d0[1]-n[1]*k,d0[2]-n[2]*k]),s=len/5;
+    q=[q[0]+(t[0]+n[0]*l)*s,q[1]+(t[1]+n[1]*l)*s,q[2]+(t[2]+n[2]*l)*s];l*=.62;const h=sdf(q[0],q[1],q[2]),want=high*Math.min(1,i/2);D=h;if(h<want){q=[q[0]+n[0]*(want-h),q[1]+n[1]*(want-h),q[2]+n[2]*(want-h)];D=undefined}pts.push(q)}
   return{pts,n:n0}}
 // a lock bends side to side and curls at the tip
 function wave(o,ph,amp){const a=o.pts[0],b=o.pts[5],t=nz([b[0]-a[0],b[1]-a[1],b[2]-a[2]]),n=o.n,s=nz([n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]);o.pts=o.pts.map((q,j)=>{const u=j/5,k=amp*u*Math.sin(ph+u*6.5)*1.4,c=-amp*1.1*u**3;return[q[0]+s[0]*k+n[0]*c,q[1]+s[1]*k+n[1]*c,q[2]+s[2]*k+n[2]*c]});o.r=rn();return o}
@@ -269,10 +316,11 @@ function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
   const cut=p=>{const fr=ss(0,.6,p[2]),top=Math.max(ss(.42,.95,p[1]),fr*ss(.38,.5,p[1])*ss(.62,.42,Math.abs(p[0])));return{len:mix(.055+.09*ss(-.3,.5,p[1]),.2+.035*fr,top),lift:mix(.14,.5+.28*fr,top),high:mix(.016,.042+.034*fr,top),top}};
   const scalp=()=>{for(;;){const p=land(c,ball()),a=Math.abs(Math.atan2(p[0],p[2]+.05)),e=p[1]-hairline(a),ear=Math.hypot((p[2]+.175)/.18,(p[1]-.03)/.272)<1&&Math.abs(p[0])>.5;if(e>-.02-.05*Math.exp(-(((p[0]-.02)/.13)**2))*(p[2]>0)+rn()*(a>1.7?.34:a>.8&&a<1.25?.26:.06)&&!ear)return p}};
   for(let i=0;i<700;i++){const p=scalp(),k=cut(p),m=mix(.7,1.9,k.top),w=[(rn()-.5)*m,(rn()-.5)*m*.6,(rn()-.5)*m];G.push(wave(strand(p,q=>{const d=comb(q);return[d[0]+w[0],d[1]+w[1],d[2]+w[2]]},k.len*(.65+rn()*.75),k.lift*(.45+rn()*1.05),k.high*(.5+rn()*1.15)),rn()*6.28,mix(.006,.03,k.top)*(.5+rn())));if(sdf(...G[G.length-1].pts[5])>.125)G.pop()}
-  for(let i=0;i<(small?23000:20000)*dens;i++){const p=scalp(),k=cut(p),fly=rn()<.07*k.top?1:0,w=(rn()-.5)*(fly?1.6:.45),o=strand(p,q=>{const d=comb(q);return[d[0]+w,d[1],d[2]-w]},k.len*(.7+rn()*.5),k.lift*(.7+rn()*.6+fly*.5),k.high*(.4+rn()+fly*.7));let b=null,bd=9;for(const g of G){const r=g.pts[0],d=(r[0]-p[0])**2+(r[1]-p[1])**2+(r[2]-p[2])**2;if(d<bd){bd=d;b=g}}
+  const GN=G.length,GP=new Float64Array(GN*3);G.forEach((g,i)=>GP.set(g.pts[0],i*3));
+  for(let i=0;i<(small?23000:20000)*dens;i++){const p=scalp(),k=cut(p),fly=rn()<.07*k.top?1:0,w=(rn()-.5)*(fly?1.6:.45),o=strand(p,q=>{const d=comb(q);return[d[0]+w,d[1],d[2]-w]},k.len*(.7+rn()*.5),k.lift*(.7+rn()*.6+fly*.5),k.high*(.4+rn()+fly*.7));let bi=0,bd=9;for(let k=0,j=0,X=p[0],Y=p[1],Z=p[2];k<GN;k++,j+=3){const x=GP[j]-X,y=GP[j+1]-Y,z=GP[j+2]-Z,d=x*x+y*y+z*z;if(d<bd){bd=d;bi=k}}const b=G[bi];
     const pull=mix(.4,.86,k.top)*(fly?.1:1);wave(o,rn()*6.28,(fly?.022:.009)*k.top);o.pts=o.pts.map((q,j)=>{const g=b.pts[j],f=pull*(j/5)**1.3;return m3(q,g,f)});o.pts=o.pts.map(tuck);S.push({...o,w:mix(small?.0024:.0019,small?.0036:.0025,k.top)*(.6+rn()*.8),k:0,r:rn()*.6+b.r*.4,len:k.len});
     if(!small&&i%10<8){const z=S[S.length-1],n=z.n,v=[rn()-.5,rn()-.5,rn()-.5],q=v[0]*n[0]+v[1]*n[1]+v[2]*n[2],h=rn()*.005,L=.88+rn()*.2,a=z.pts[0];                     // a close neighbour, a little different
-      S.push({...z,pts:z.pts.map((p,j)=>[0,1,2].map(e=>a[e]+(p[e]-a[e])*L+(v[e]-n[e]*q)*.03*(1-j*.09)+n[e]*h*j/5)),w:z.w*(.7+rn()*.6),r:cl(z.r+(rn()-.5)*.3,0,1)})}}
+      S.push({...z,pts:z.pts.map((p,j)=>{const f=e=>a[e]+(p[e]-a[e])*L+(v[e]-n[e]*q)*.03*(1-j*.09)+n[e]*h*j/5;return[f(0),f(1),f(2)]}),w:z.w*(.7+rn()*.6),r:cl(z.r+(rn()-.5)*.3,0,1)})}}
   // beard
   for(let i=0,got=0;i<40000*dens&&got<5600*dens;i++){const d=ball();if(d[2]<-.45||d[1]>.35)continue;const p=land([0,-.42,.1],d),[x,y,z]=p,a=Math.abs(x),f=Math.abs(Math.atan2(x,z+.05)),hi=mix(mix(-.355,-.49,ss(.2,.44,f)),-.1,ss(.5,1.3,f)),lo=mix(-1.03,-.42,ss(.55,1.6,f));
     if(y>hi+(rn()-.62)*.2||y<lo+(rn()-.3)*.1||f>1.72||Math.hypot(a/.245,(y+.535)/.1)<1||z>.3&&y>-.37)continue;got++;const st=y>-.47&&a<.26,w=(rn()-.5)*.5;S.push({...strand(p,()=>st?[Math.sign(x)*(.9)+w,-.8,.1]:[x*.7+w,-1,.35],.026+.03*rn(),.4,.004),w:.0021*(.7+rn()*.7),k:1,r:rn(),len:.06})}
@@ -282,9 +330,9 @@ function grow(dens){const S=[],G=[];const c=[0,.3,-.1];
   // ribbons, turned toward the viewer on the graphics card. upp is where each point goes when the hair stands on end.
   const V=S.length*12,P=new Float32Array(V*3),A=new Float32Array(V*3),T=new Float32Array(V*3),N=new Float32Array(V*3),D=new Float32Array(V*4),J=new Float32Array(V),I=new Uint32Array(S.length*30);let v=0,q=0;
   for(let i=S.length-1;i>0;i--){const j=rn()*(i+1)|0;[S[i],S[j]]=[S[j],S[i]]}
-  for(const o of S){const j=jawW(...o.pts[0]),b=o.pts[0],up=nz([o.n[0]+(rn()-.5)*.3,o.n[1]+.35+(rn()-.5)*.3,o.n[2]+(rn()-.5)*.3]),L=o.len*(o.k?1.3:o.len>.16?2.1:2.6);for(let i=0;i<6;i++){const p=o.pts[i],a=o.pts[Math.max(0,i-1)],c=o.pts[Math.min(5,i+1)],t=nz([c[0]-a[0],c[1]-a[1],c[2]-a[2]]);
-      for(const s of[-1,1]){P.set(p,v*3);A.set([b[0]+up[0]*L*i/5,b[1]+up[1]*L*i/5,b[2]+up[2]*L*i/5],v*3);T.set(t,v*3);N.set(o.n,v*3);D.set([i/5,o.r,s*o.w*(1-.75*(i/5)**2),o.k],v*4);J[v]=j;if(i<5&&s<0){I.set([v,v+1,v+2,v+2,v+1,v+3],q);q+=6}v++}}}
-  const g=new THREE.BufferGeometry(),at=(n,a,k)=>g.setAttribute(n,new THREE.BufferAttribute(a,k));at('position',P,3);at('upp',A,3);at('tng',T,3);at('normal',N,3);at('dat',D,4);at('jw',J,1);g.setIndex(new THREE.BufferAttribute(I,1));return g}
+  for(const o of S){const b=o.pts[0],j=jawW(b[0],b[1],b[2]),up=nz([o.n[0]+(rn()-.5)*.3,o.n[1]+.35+(rn()-.5)*.3,o.n[2]+(rn()-.5)*.3]),L=o.len*(o.k?1.3:o.len>.16?2.1:2.6);for(let i=0;i<6;i++){const p=o.pts[i],a=o.pts[i?i-1:0],c=o.pts[i<5?i+1:5],t=nz([c[0]-a[0],c[1]-a[1],c[2]-a[2]]),n=o.n,X=b[0]+up[0]*L*i/5,Y=b[1]+up[1]*L*i/5,Z=b[2]+up[2]*L*i/5,wd=1-.75*(i/5)**2;
+      for(let s=-1;s<2;s+=2){const k=v*3,m=v*4;P[k]=p[0];P[k+1]=p[1];P[k+2]=p[2];A[k]=X;A[k+1]=Y;A[k+2]=Z;T[k]=t[0];T[k+1]=t[1];T[k+2]=t[2];N[k]=n[0];N[k+1]=n[1];N[k+2]=n[2];D[m]=i/5;D[m+1]=o.r;D[m+2]=s*o.w*wd;D[m+3]=o.k;J[v]=j;if(i<5&&s<0){I[q]=v;I[q+1]=I[q+4]=v+1;I[q+2]=I[q+3]=v+2;I[q+5]=v+3;q+=6}v++}}}
+  return{position:P,upp:A,tng:T,normal:N,dat:D,jw:J,index:I,seed}}
 
 // ---- an ear: rim, inner fold, bowl, the little flap in front, and a lobe
 function ear(side){const P=[],O=[],I=[],R=small?34:52,K=6,C=small?96:144,g=(x,y,cx,cy,r)=>Math.exp(-((x-cx)**2+(y-cy)**2)/r/r),seg=(x,y,ax,ay,bx,by,w)=>{const t=cl(((x-ax)*(bx-ax)+(y-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2),0,1);return Math.exp(-((x-mix(ax,bx,t))**2+(y-mix(ay,by,t))**2)/w/w)};
@@ -296,20 +344,24 @@ function ear(side){const P=[],O=[],I=[],R=small?34:52,K=6,C=small?96:144,g=(x,y,
     h+=.05*g(a,v,-.078,-.045,.027)+.032*g(a,v,.034,-.108,.022)-.02*g(a,v,-.03,-.1,.02)+.016*lobe*g(a,v,.0,-.17,.07);   // the flap in front, its partner, the notch between, the lobe
     const b=i>R?(i-R)/K:0,Y=.026+v*1.33+a*.107,Z=-.175-a*1.14-v*.266+h*.12;let X=.688+a*.44+h*1.02,q=X;if(!b){let m=.9;for(let n=0;n<14;n++)m-=sdf(m,Y,Z)*.9;X=Math.max(X,m+.006+.12*Math.max(0,h+.05))}P.push(side*(X-b*(.13+a*.35)),Y,Z);O.push(cl(.46+h*9.5,.03,1)*(1-.6*b))}
   const W=C+1;for(let i=0;i<R+K;i++)for(let j=0;j<C;j++){const k=i*W+j;side>0?I.push(k,k+W,k+1,k+1,k+W,k+W+1):I.push(k,k+1,k+W,k+1,k+W+1,k+W)}
-  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('ao',new THREE.Float32BufferAttribute(O,1));o.setIndex(I);o.computeVertexNormals();return o}
+  const Q=new Float32Array(P),X=new Uint16Array(I);return{position:Q,normal:norms(Q,X),ao:new Float32Array(O),index:X}}
+return{cl,ss,mix,nz,land,build,ear,grow,rn,sow:s=>{seed=s}}};
+const SHAPE=GEOM(small),{cl,ss,mix,nz,land,rn}=SHAPE;
 
-let ready=false;const MAP=new THREE.TextureLoader().load('/assets/head/map.jpg',()=>{ready=true});MAP.flipY=false;MAP.generateMipmaps=true;MAP.anisotropy=8;
+let ready=false,left=5;const got=()=>{if(--left<1)warm()};                      // the picture, the skin, two ears and the hair: then he can be shown
+const MAP=new THREE.TextureLoader().load('/assets/head/map.jpg',got);MAP.flipY=false;MAP.generateMipmaps=true;MAP.anisotropy=8;
 const pose=new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.06,.03,.18)),PM=(()=>{const c=new THREE.PerspectiveCamera(26,1,.1,50);c.position.z=7.6;c.updateMatrixWorld();const m=pose.clone();m.elements[13]=.2;return c.projectionMatrix.clone().multiply(c.matrixWorldInverse).multiply(m)})();
 // line the pupils up with the pupils in the map: a turn, a scale and a shift
 const SIM=(()=>{const f=x=>{const v=new THREE.Vector3(x,.045,.69).applyMatrix4(PM);return[v.x,-v.y]},a=f(-.255),b=f(.255),dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy,c=200*dx/n,e=-200*dy/n;return new THREE.Vector4(c,e,260-(c*a[0]-e*a[1]),460-(e*a[0]+c*a[1]))})();
-const U={map:{value:MAP},PM:{value:PM},PN:{value:new THREE.Matrix3().setFromMatrix4(pose)},SIM:{value:SIM},lid:{value:0},jaw:{value:-.04},time:{value:0},brow:{value:new THREE.Vector2()},smile:{value:.4},smk:{value:new THREE.Vector2()},squint:{value:new THREE.Vector2()},seal:{value:0},fear:{value:0},knit:{value:0},dirt:{value:new THREE.Vector2(0,1)},freq:{value:42},hyp:{value:0},RM:{value:new THREE.Matrix4()},RI:{value:new THREE.Matrix4()},slice:{value:0},melt:{value:0},one:{value:0},col:{value:0},echo:{value:0},res:{value:new THREE.Vector2(1,1)},ctr:{value:new THREE.Vector2()},prev:{value:null},glt:{value:0},spn:{value:0},pup:{value:.17},bass:{value:0},rise:{value:0},sway:{value:new THREE.Vector3()},peel:{value:0},hollow:{value:0},round:{value:0},thick:{value:1},slip:{value:new THREE.Vector2()},lod:{value:0},vin:{value:new THREE.Vector4()},vsp:{value:0},liq:{value:0},pal:{value:0},hot:{value:0},drain:{value:0},keep:{value:3},morph:{value:new THREE.Vector3()},spec:{value:null},sph:{value:0},mus:{value:0},rb:{value:.9},kk:{value:new THREE.Vector3(9,9,9)},fine:{value:2},think:{value:0},lag:{value:0},hist:{value:new Float32Array(16)}};
+const U={map:{value:MAP},PM:{value:PM},PN:{value:new THREE.Matrix3().setFromMatrix4(pose)},SIM:{value:SIM},lid:{value:0},jaw:{value:-.04},time:{value:0},brow:{value:new THREE.Vector2()},smile:{value:.4},smk:{value:new THREE.Vector2()},squint:{value:new THREE.Vector2()},seal:{value:0},fear:{value:0},knit:{value:0},dirt:{value:new THREE.Vector2(0,1)},freq:{value:42},hyp:{value:0},RM:{value:new THREE.Matrix4()},RI:{value:new THREE.Matrix4()},slice:{value:0},melt:{value:0},one:{value:0},col:{value:0},echo:{value:0},res:{value:new THREE.Vector2(1,1)},ctr:{value:new THREE.Vector2()},prev:{value:null},glt:{value:0},spn:{value:0},pup:{value:.17},bass:{value:0},rise:{value:0},sway:{value:new THREE.Vector3()},peel:{value:0},hollow:{value:0},round:{value:0},thick:{value:1},slip:{value:new THREE.Vector2()},lod:{value:0},vin:{value:new THREE.Vector4()},vsp:{value:0},liq:{value:0},pal:{value:0},hot:{value:0},drain:{value:0},keep:{value:3},holo:{value:9},RMz:{value:null},morph:{value:new THREE.Vector3()},spec:{value:null},sph:{value:0},mus:{value:0},rb:{value:.9},kk:{value:new THREE.Vector3(9,9,9)},sta:{value:new THREE.Vector4()},ms:{value:new THREE.Vector4(1,0,9,0)},cutp:{value:new THREE.Vector2()},fine:{value:2},think:{value:0},lag:{value:0},hist:{value:new Float32Array(16)}};
+U.RMz=U.RM;
 const NOISE=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 G=vec3(.039,.047,.051),INK=vec3(.93,.95,.945);
 float line(float s,float th){float w=fwidth(s);return 1.-smoothstep(th-w*.75,th+w*.75,abs(fract(s)-.5));}
 uniform sampler2D spec;uniform float sph;uniform float mus;uniform float lod;uniform vec3 morph;uniform vec2 res;uniform vec2 ctr;uniform float col;uniform float pal;uniform vec4 vin;uniform float vsp;uniform float hot;uniform float drain;uniform float one;
 const float ONE=44.;                                                    // turns of the single spiral
-uniform float rb;uniform vec3 kk;float snd(float f,float d){return texture2D(spec,vec2(f*.97+.015,(sph-min(d,1.)*122.+.5)/128.)).r*mus;}
+uniform float rb;uniform vec3 kk;uniform vec4 sta;uniform vec4 ms;uniform vec2 cutp;float snd(float f,float d){return texture2D(spec,vec2(f*.97+.015,(sph-min(d,1.)*122.+.5)/128.)).r*mus;}
 float band(vec2 p){return abs(atan(p.x,-p.y))/3.14159;}
 vec2 pol(){vec2 p=(gl_FragCoord.xy-ctr)/min(res.x,res.y)*2.;return vec2(length(p)+1e-4,atan(p.y,p.x)/6.28318);}
 vec3 pick3(vec3 a,vec3 b,vec3 c){float p=mod(pal,3.);return p<1.?mix(a,b,p):p<2.?mix(b,c,p-1.):mix(c,a,p-2.);}
@@ -324,26 +376,45 @@ vec3 tint(float x){return tint2(x,x+time*.03,vin.z);}
 // the one spiral behind him: even width, a pulse that travels out at a set pace, a dashed turn now and then, short bright packets running along the line
 float tick(float x,float n,float w,float px){float u=abs(fract(x*n)-.5);return smoothstep(.5-w-px*n,.5-w+px*n,u);}
 float ringl(float r,float at,float w,float e){return smoothstep(w+e,w-e*.2,abs(r-at));}
-vec3 rings(vec2 p,float e,float bs){float r=length(p)+1e-4,a=atan(p.y,p.x)/6.28318,fq=band(p),dl=r*.62;
+// sta: synthwave, spacesynth, liquid, breaks. ms: energy, build-up, seconds since the drop, distance travelled. cutp: which cut, how far into it
+vec3 rings(vec2 p,float e,float bs){vec2 dv=vec2(ctr.x/res.x-.5,0.)*res/min(res.x,res.y)*2.;p-=dv*4.5*exp(-length(p)*2.2)*(1.-mus);float r0=length(p)+1e-4,r=r0,a=atan(p.y,p.x)/6.28318,sh=pow(.5+.5*cos(12.56637*(a-.11-dv.x*1.6-time*.006)),5.)*smoothstep(.35,1.1,r0)*(1.-mus),fq=band(p),en=mix(1.,ms.x,mus),bd=ms.y*mus,cb=0.;
+if(sta.y>.01){float b6=1.0472,A=atan(p.x,p.y)+time*.04;r=mix(r,r0*cos(mod(A+b6*.5,b6)-b6*.5)*1.08,sta.y);}                       // a tunnel with six walls
+if(sta.z>.01)r+=sta.z*r0*smoothstep(.5,1.25,r0)*(.6+.4*en)*(.05*sin(6.28318*a*3.+r0*4.-time*.8)+.032*sin(6.28318*a*5.-r0*6.+time*.6))*(.75+.8*snd(.06,r0*.5));   // thick water
+if(sta.w>.01){float id=floor(a*14.),h0=hs(vec2(id+20.,cutp.x)),h1=hs(vec2(id+20.,cutp.x+1.));r+=sta.w*.13*smoothstep(.55,.8,r0)*mix(step(.55,h0)*(h0-.75),step(.55,h1)*(h1-.75),cutp.y)*2.;   // cut into wedges, and the wedges slip on the beat
+float bn=floor(r0*7.);cb=sta.w*step(.8,hs(vec2(id*3.+bn*7.+40.,floor(cutp.x*.25))))*smoothstep(.8,1.,r0);}
+float dl=r*.62;
 float sn=0.,sb=0.;if(mus>.003){sn=snd(fq,dl);sb=snd(.05,dl);}
 float kb=0.,kl=0.;if(mus>.003)for(int i=0;i<3;i++){float g=i<1?kk.x:i<2?kk.y:kk.z;if(g<2.){float d=r-.42-g*1.25,f=exp(-g*1.5)*smoothstep(0.,.08,g)*mus;kb+=f*exp(-d*d*150.)*1.5;kl+=f*smoothstep(.004+e*1.3,.002,abs(d));}}
-float far=max(r-1.,0.),tun=ONE*(r-.23*far*far),s=tun-a+time*.3-sn*1.9*smoothstep(.1,.5,r)-sb*.7-kb,n=floor(s),w=max(fwidth(tun),ONE*e*.6),ph=fract(r*.55-time*.085),pu=exp(-pow((ph-.5)*13.,2.))*(1.-mus);
-float t=.085+.11*pu+.3*sn+.1*sb,m=1.-smoothstep(t-w,t+w,abs(fract(s)-.5));m=mix(m,t*2.,smoothstep(.2,.6,w));
+if(mus>.003&&ms.z<2.5){float g=ms.z,d=r-.3-g*1.35,f=exp(-g*1.3)*smoothstep(0.,.1,g)*mus;kb+=f*exp(-d*d*34.)*3.2;for(int i=0;i<3;i++)kl+=f*smoothstep(.005+e*1.3,.003,abs(d+float(i)*.055));}   // the drop: one big wave
+float far=max(r-1.,0.),tun=ONE*(r-.23*far*far),s=tun-a+time*.3+cb*.5-sn*1.9*smoothstep(.1,.5,r)-sb*.7-kb,n=floor(s),w=max(fwidth(tun),ONE*e*.6),ph=fract(r*.55-time*.085),pu=exp(-pow((ph-.5)*13.,2.))*(1.-mus);
+float big=step(fract(n/8.+.01)*8.,.9);float t=(.075+.045*big)*mix(.6,1.,en)+.035*sh+.11*pu+(.26-.08*sta.w)*sn*mix(.6,1.,en)+.1*sb,m=1.-smoothstep(t-w,t+w,abs(fract(s)-.5));m=mix(m,t*2.,smoothstep(.2,.6,w));
 float ds=step(.5,fract(n/7.+.01)*7.<.9?fract(a*120.):1.);float hh=hs(vec2(mod(n-floor(time*.3),97.),5.)),run=fract(a*(1.)-time*(.05+.09*hh)*(hh<.5?1.:-1.)+hh*7.),pl=.05+.09*hh,pk=step(.7,hh)*smoothstep(.0,.0015,run)*step(run,pl)*pow(max(0.,1.-run/pl),1.6)*1.5;
-float lit=.3+.35*pu+.12*smoothstep(1.3,.5,r)+.75*sn+.12*sb;vec3 c=tint2(time*.03+r*.3+sn*.35,time*.06+r*.45,0.)*lit;c=mix(c,scheme(2.),smoothstep(.55,1.,sn)*.75*col);
+float lit=mix(.19+.2*big,.3,mus)+.85*sh+.35*pu+.12*smoothstep(1.3,.5,r)+(.6-.22*sta.w)*sn+.1*sb;lit*=mix(.55,1.,en);vec3 c=tint2(time*.03+r*.3+sn*.35,time*.06+r*.45,0.)*lit;c=mix(c,scheme(2.),smoothstep(.55,1.,sn)*(.6-.25*sta.w)*col);c=mix(c,scheme(3.)*(.5+.25*sn),cb*.75*col);
 vec3 bk=G*.72+scheme(0.)*col*(.3*exp(-r*r*1.5)+.05*exp(-pow((r-1.35)*2.2,2.)))*(1.+.3*sb);bk+=scheme(1.)*col*.05*exp(-pow((r-.72)*5.,2.))*(1.+.8*sb);   // light behind his head
 c=mix(bk,mix(c,scheme(2.)*.95,min(1.,pk*col)),m*ds*smoothstep(2.6,1.1,r));
 float o=vold(vin.w);
 if(o>.001){float t1=.12*sn+.13+.07*sin(r*5.-time*1.1)+bs*.17*smoothstep(.15,.9,r)*(.6+.4*sin(r*9.-time*6.));c=mix(c,mix(G,mix(INK,oldc(time*.06+r*.45+sn*.12),col)*(.5+.4*sn),1.-smoothstep(t1-w,t1+w,abs(fract(s)-.5))),o);}
+if(sta.x>.01){vec2 sp=p-vec2(0.,.06);float R=.8,sr=length(sp),v=clamp((sp.y+R)/(2.*R),0.,1.),hz=-.3,y=p.y-hz;                       // synthwave: a low sun with slits, and a grid coming at you one row a beat
+float sl=v*13.-time*.1,gw=.6*smoothstep(.8,.12,v),af=13.*e/R,on=smoothstep(R+e,R-e,sr)*(gw<.02?1.:smoothstep(gw-af,gw+af,fract(sl))*smoothstep(1.,1.-af,fract(sl)));
+vec3 sc=mix(INK*.6,mix(scheme(3.)*.8,mix(scheme(3.),scheme(2.),.55),smoothstep(.45,1.,v)),col)*(.5+.22*en+.14*sb);vec3 z=mix(c*mix(1.,.35,smoothstep(R+.02,R-.02,sr)),sc,on*(.72-.3*bd));
+if(y<0.){float dz=.3/(.02-y),x=p.x*dz*1.9,u=dz*1.7+ms.w,wx=fwidth(p.x*1.9)*dz+abs(x)*e/(.02-y),wz=1.7*dz*e/(.02-y),lx=min(.025,.011*dz),lz=min(.03,.011*dz/(.02-y)),gl=max(smoothstep(lx+wx,lx*.5,.5-abs(fract(x)-.5)),smoothstep(lz+wz,lz*.5,.5-abs(fract(u)-.5))),fd=smoothstep(9.,1.2,dz);
+float cv=snd(clamp((abs(floor(x)+.5)+.3)*.085,0.,1.),clamp(dz*.12,0.,1.));z=G*.7+mix(INK,scheme(0.),col)*.16*fd;z=mix(z,mix(INK,mix(scheme(1.),scheme(3.),smoothstep(.35,.95,cv)),col),cv*mix(.2,.42,smoothstep(.25,.9,dz))*fd*(.5+.5*en));z=mix(z,mix(INK,scheme(1.),col),clamp(gl,0.,1.)*fd*(.42+.3*en));z+=mix(INK,scheme(3.),col)*.3*exp(y*22.);}
+z=mix(z,mix(INK,scheme(2.),col),smoothstep(.0035+e,.002,abs(y))*.85);c=mix(c,z,sta.x);}
+if(sta.y>.01){for(int i=0;i<2;i++){float N=i<1?90.:140.,ai=floor(a*N),h=hs(vec2(ai+200.,float(i)+3.)),u=fract(h*17.+ms.w*(.1+.1*h)-log(r0)*.42),w1=abs(fract(a*N)-.5);                       // spacesynth: stars streak past
+float ln=.05+.13*en+.22*bd,k=step(.55,h)*smoothstep(ln,0.,u)*smoothstep(0.,.006,u)*smoothstep(.12+e*N*.18/r0,.03,w1)*smoothstep(.55,.95,r0);c=mix(c,mix(INK,mix(scheme(2.),scheme(1.),step(.8,h)),col),k*sta.y*(.45+.45*en));}
+float A6=(atan(p.x,p.y)+time*.04)/1.0472;c=mix(c,mix(INK,scheme(1.),col),sta.y*smoothstep(.55,1.,r0)*smoothstep(.003+e,.001,abs(fract(A6)-.5)*1.0472*r0)*(.35+.4*sb));}                   // the edges where the walls meet
+c=mix(c,G*.55,bd*.86*smoothstep(1.2-.12*bd,1.36-.12*bd,r0));                                    // a build-up closes in on him
 {float A=a-time*.006,q=e*.8/max(r,.1)/6.28;vec3 z=mix(INK*.5,mix(scheme(1.),INK*.8,o),col);float k=0.,R1=rb+.115;                  // three rings of a very precise instrument
 k+=ringl(r,R1,.012,e)*tick(A,180.,.06,q)*.4+ringl(r,R1+.006,.02,e)*tick(A,36.,.02,q)*.8+ringl(r,R1+.026,.0012,e)*.5*step(.16,fract(A*3.+.1));
 float B=a+time*.011;k+=ringl(r,R1+.19,.0016,e)*.45*step(.3,fract(B*4.))+ringl(r,R1+.2,.007,e)*tick(B,72.,.05,q)*.4*step(.55,fract(B*4.));
 float C=fract(a-time*.03);k+=ringl(r,R1+.07,.004,e)*.9*smoothstep(.0,.16,C)*step(C,.16);
 c=mix(c,z,min(1.,k)*(.55+.45*mus)*one);}
-if(mus>.003){float R0=rb,N=84.,f=fq*N,id=floor(f)+.5,v=snd(id/N,0.),hgt=.1,u=(r-R0)/hgt,sg=floor(u*13.);                // a crown of level meters around his head, bass at the bottom
+if(mus>.003){float R0=rb-.03*(1.-en),N=mix(84.,56.,step(.5,sta.w)),f=fq*N,id=floor(f)+.5,v=snd(id/N,0.),hgt=.1,u=(r-R0)/hgt,sg=floor(u*13.);                // a crown of level meters around his head, bass at the bottom
 float bx=smoothstep(.36,.36-e*N/r/3.1*1.2,abs(fract(f)-.5)),by=smoothstep(.5,.5-e*13./hgt*1.2,abs(fract(u*13.)-.5)*1.35),on=step(0.,u)*step(u,1.);float lvl=step((sg+.5)/13.,v*1.05+.04);
-vec3 q=mix(scheme(1.),scheme(2.),smoothstep(.2,.7,u));q=mix(q,scheme(3.),step(.77,u)*.9);q=mix(q,oldc(time*.06+fq*.8+.4),o);c=mix(c,mix(mix(bk+scheme(0.)*.22,c*.35,o),mix(INK,q,col),lvl),on*bx*by*mus*mix(.35,1.,lvl));
-float pkh=0.;for(int i=0;i<7;i++)pkh=max(pkh,snd(id/N,float(i)*.055)*(1.-float(i)*.075));c=mix(c,INK,on*bx*mus*smoothstep(.004+e,.004,abs(r-R0-hgt*min(1.,pkh*1.05+.06))));}      // peaks hang for a moment
+vec3 q=mix(scheme(1.),scheme(2.),smoothstep(.2,.7,u));q=mix(q,scheme(3.),step(.77,u)*.9);q=mix(q,oldc(time*.06+fq*.8+.4),o);c=mix(c,mix(mix(bk+scheme(0.)*.22,c*.35,o),mix(INK,q,col),lvl),on*bx*by*mus*mix(.35,1.,lvl)*(1.-sta.z));
+float pkh=0.;for(int i=0;i<7;i++)pkh=max(pkh,snd(id/N,float(i)*.055)*(1.-float(i)*.075));c=mix(c,INK,on*bx*mus*(1.-sta.z)*smoothstep(.004+e,.004,abs(r-R0-hgt*min(1.,pkh*1.05+.06))));
+if(sta.z>.01){for(int i=3;i>=0;i--){float g=float(i),h=r-R0-.012-g*.028-.15*snd(fq,g*.075);vec3 k=mix(INK,mix(scheme(2.),scheme(i<2?1.:0.),min(1.,g*.6)),col);if(i==0)c=mix(c,mix(INK*.4,scheme(1.),col),sta.z*.5*smoothstep(e,-e,h)*smoothstep(-.17,-.0,h)*step(R0,r));c=mix(c,k,sta.z*mus*(1.-g*.2)*smoothstep(.0045+e,.0015,abs(h)));}}   // liquid: one line that flows, with its own echoes
+float ch=smoothstep(.02,.2,bd)*ringl(r0,rb-.028,.007,e);c=mix(c,mix(INK*.35,scheme(0.),col),ch*.8);c=mix(c,mix(INK,scheme(3.),col),ch*step(band(p),bd));}                 // and charges up a ring around him      // peaks hang for a moment
 return mix(c,mix(INK,mix(scheme(2.),oldc(time*.06+.2),o),col),min(1.,kl)*.85);}`;
 const VS=`uniform vec2 dirt;uniform float liq;uniform float peel;uniform float round;uniform vec2 slip;uniform float lod;uniform float lag;uniform vec3 morph;uniform float hist[16];uniform float jaw;uniform vec2 brow;uniform float smile;uniform vec2 smk;uniform vec2 squint;uniform float knit;uniform mat4 PM;uniform mat3 PN;uniform vec4 SIM;uniform mat4 RM;uniform mat4 RI;uniform float slice;uniform float melt;uniform float glt;uniform float spn;uniform float time;varying vec3 vn0;varying float gap;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;
 void warp(inout vec3 q,inout vec3 n){
@@ -363,7 +434,7 @@ float tk=floor(time*16.),bd=floor(q.y*7.+tk*2.3),hh=fract(sin(bd*91.7+tk*13.1)*4
 q.x+=glt*step(.5,hh)*(hh-.75)*1.5;q.y+=glt*.03*sin(tk*7.);
 float sl=(q.y+1.1)*6.4,id=floor(sl);gap=sl;                              // discs: each takes a full turn, one after another
 float turn=smoothstep(0.,.55,spn-id*.045),sw=0.;
-float a=slice*(turn*6.28318*(mod(id,2.)<.5?1.:-1.)+sw),ca=cos(a),sa=sin(a);
+q.xz*=1.+.13*slice*sin(3.14159*turn);q.y+=slice*(id-7.)*.021;float a=step(.001,slice)*(turn*6.28318*(mod(id,2.)<.5?1.:-1.)+sw),ca=cos(a),sa=sin(a);
 q.xz=mat2(ca,-sa,sa,ca)*(q.xz-vec2(0.,.05))+vec2(0.,.05);n.xz=mat2(ca,-sa,sa,ca)*n.xz;
 float pw=peel*mix(q.y*1.25,q.y*.85+.4*sin(time*1.3+q.y*1.2),liq),pc=cos(pw),ps=sin(pw);q.xz=mat2(pc,-ps,ps,pc)*(q.xz-vec2(0.,.05))+vec2(0.,.05);n.xz=mat2(pc,-ps,ps,pc)*n.xz;q.y=(q.y+.1)*(1.+.34*peel)-.1;q.x+=liq*peel*.09*sin(q.y*2.4+time*2.);  // peel: one long ribbon, stretched like a spring
 vec2 d=q.xy-vec2(0.,-.2);float r=length(d)+1e-3,f=smoothstep(-.4,.5,q.z);   // liquid: rings spreading from the nose, a slow sway, a drip
@@ -384,7 +455,7 @@ float bi=exp(-pow((a-.13)/.11,2.))*exp(-by*by*34.)*smoothstep(.05,.125,p.y);p.y-
 float nw=exp(-pow(a/.12,2.))*exp(-pow((p.y+.27)/.1,2.));p.y+=k*.055*nw;p.x+=g*k*.034*nw*smoothstep(0.,.05,a);
 float ul=exp(-pow((a-.1)/.11,2.))*smoothstep(-.55,-.49,p.y)*smoothstep(-.31,-.42,p.y);p.y+=k*.02*ul*sd+k*.034*exp(-pow((a-.13)/.07,2.))*exp(-pow((p.y+.48)/.05,2.))*step(0.,g*dirt.y)*smoothstep(.02,.1,a);float cr=exp(-pow((a-.2)/.075,2.))*exp(-pow((p.y+.55)/.09,2.));p.y-=k*.045*cr*(1.-.5*dirt.y*g);
 float lp=exp(-a*a*22.)*exp(-pow((p.y+.56)/.11,2.));p.z+=k*.075*lp;p.y+=k*.045*exp(-a*a*16.)*exp(-pow((p.y+.7)/.12,2.));}
-float o=f*exp(-p.x*p.x*14.-my*my*38.);p.x*=1.-.42*round*o;p.z+=.05*round*o;}
+float o=f*exp(-p.x*p.x*9.-my*my*30.);p.x*=1.-.5*round*o;p.z+=.05*round*o;float ru=round*f*smoothstep(0.,.07,jaw)*(1.-jw)*exp(-my*my*150.);p.y+=ru*(.034*exp(-p.x*p.x*150.)-.05*exp(-pow((abs(p.x)-.14)/.05,2.)));}
 #ifdef HAIR
 attribute vec3 upp;attribute vec3 tng;attribute vec4 dat;attribute float jw;uniform float rise;uniform float thick;uniform vec3 sway;varying vec4 dt;varying vec3 vt;
 void main(){vn0=normal;vec4 cp=PM*vec4(position,1.);vec2 e2=vec2(cp.x,-cp.y)/cp.w;mp=vec2(SIM.x*e2.x-SIM.y*e2.y,SIM.y*e2.x+SIM.x*e2.y)+SIM.zw;mz=normalize(PN*normal).z;float u=dat.x;vec3 p=mix(position,upp+rise*u*.02*sin(vec3(time*31.+dat.y*40.,time*27.+dat.y*70.,time*35.+dat.y*90.)),rise),tt=normalize(mix(tng,upp-position+normal*.02,rise));vo=p;dt=dat;
@@ -407,7 +478,24 @@ face(p,jw);
 mat4 L=RI*modelMatrix;vec3 q3=(L*vec4(p,1.)).xyz,nn=mat3(L)*normal;warp(q3,nn);vn=normalize(mat3(viewMatrix)*mat3(RM)*nn);vec4 v=viewMatrix*RM*vec4(q3,1.);vp=v.xyz;gl_Position=projectionMatrix*v;}
 #endif`;
 const LIGHT=`vec3 n=normalize(vn);if(lod>.3)n=normalize(cross(dFdx(vp),dFdy(vp)));float mw=morph.x+morph.y+morph.z;if(mw>.02){vec3 fn=normalize(cross(dFdx(vp),dFdy(vp)));n=normalize(mix(n,fn*sign(dot(fn,-vp)+1e-5)*(gl_FrontFacing?1.:-1.),min(.75,mw)));}if(!gl_FrontFacing)n=-n;if(dot(n,-normalize(vp))<0.)n=-n;float l=max(dot(n,normalize(vec3(-.42,.5,.8))),0.),rim=pow(1.-max(n.z,0.),2.5),l2=pow(max(dot(n,normalize(vec3(.95,.12,.12))),0.),1.6);`;
-const CUT=`uniform float keep;uniform float slice;uniform float peel;uniform float hollow;varying float gap;void gone(){if(keep<2.){float b=floor(atan(vo.x,vo.z+.05)*7.),y=vo.y+.16*(fract(sin(b*12.9)*437.5)-.5)*smoothstep(-.5,-.1,keep);if(y>keep||keep<-.3&&(vo.y<-.86||vo.z<.05&&vo.y<9.))discard;}float ge=abs(fract(gap)-.5);if(slice>.02&&ge>.5-.045*slice)discard;if(hollow>.5&&vo.z<.12)discard;float pr=abs(fract(vo.y*5.+atan(vo.x,vo.z+.05)/6.28318)-.5);if(peel>.01&&pr>.5-.17*peel)discard;}`;
+const CUT=`uniform mat4 RMz;uniform float keep;uniform float slice;uniform float peel;uniform float hollow;uniform float holo;varying float gap;
+float ribbon(){return abs(fract(vo.y*5.+atan(vo.x,vo.z+.05)/6.28318-time*.42)-.5);}
+float wipe(){float b=floor(atan(vo.x,vo.z+.05)*7.);vec2 id=floor(vec2(atan(vo.x,vo.z+.05)*11.,vo.y*16.-time*5.));return vo.y+.16*(fract(sin(b*12.9)*437.5)-.5)*smoothstep(-.5,-.1,keep)-.42*smoothstep(-.42,-.2,keep)*smoothstep(1.25,1.,keep)*pow(hs(id),3.);}
+float mesh(){float a=atan(vo.x,vo.z+.05)/6.28318*30.,y=vo.y*21.-time*.5,wy=min(.3,fwidth(vo.y)*21.*.8),wa=min(.3,fwidth(vo.x)*4.+fwidth(vo.z)*4.);return max(step(abs(fract(y)-.5),max(.075,wy)),step(abs(fract(a)-.5),max(.03,wa))*step(wa,.29));}
+// the light on whatever was just cut
+vec3 cutlit(vec3 c){float k=0.;vec3 h=scheme(1.);
+if(keep<2.){float e=wipe()-keep;k=smoothstep(-.05,-.012,e)*(.45+.55*smoothstep(-.42,-.2,keep));}
+if(slice>.02)k=max(k,smoothstep(.5-.105,.5-.05,abs(fract(gap)-.5))*slice*.8);
+if(peel>.01)k=max(k,smoothstep(.5-.17*peel-.05,.5-.17*peel-.01,ribbon())*peel*.9);
+if(holo<5.){float d=vo.y-holo;if(d>0.){float near=smoothstep(-.9,.8,(RMz*vec4(vo,1.)).z);
+#ifdef HAIR
+c=mix(scheme(0.)*.75,scheme(1.)*.8,near);
+#else
+c=mix(scheme(0.)*.7,mix(scheme(1.),scheme(2.),.5*near),smoothstep(0.,.7,near));
+#endif
+}k=max(k,smoothstep(.035,.008,abs(d))+.5*exp(-max(d,0.)*9.)*step(0.,d));h=scheme(2.);}
+return mix(c,mix(INK,h,col),min(1.,k));}
+void gone(){if(holo<5.&&vo.y>holo+.02&&mesh()<.5)discard;if(keep<2.){if(wipe()>keep||keep<-.3&&(vo.y<-.86||vo.z<.05&&vo.y<9.))discard;}float ge=abs(fract(gap)-.5);if(slice>.02&&ge>.5-.045*slice)discard;if(hollow>.5&&vo.z<.12)discard;if(peel>.01&&ribbon()>.5-.17*peel)discard;}`;
 const FS=`uniform vec2 dirt;uniform float time;uniform float freq;uniform float lid;uniform float jaw;uniform float round;uniform float seal;uniform vec2 smk;uniform vec2 squint;uniform float fear;uniform float knit;uniform sampler2D map;varying vec3 vn0;uniform float fine;varying vec2 mp;varying float mz;varying vec3 vp;varying vec3 vn;varying vec3 vo;${NOISE}${CUT}
 float hl(float p){return p<.8?mix(.57,.53,p*p/.64):p<1.2?mix(.53,-.12,smoothstep(.8,1.13,p)):p<1.8?mix(-.12,.1,smoothstep(1.3,1.5,p)):mix(.1,-.4,smoothstep(1.8,2.15,p));}
 // eye opening in map pixels: x is height under the upper lid, y is width across
@@ -433,6 +521,7 @@ t*=1.-.95*k*smoothstep(.12,.07,a)*max(max(exp(-pow((yy-.05)/.012,2.)),exp(-pow((
 t*=1.-.95*k*exp(-pow((a-.045-.05*(y-.12))/.013,2.))*smoothstep(.07,.1,y)*smoothstep(.27,.18,y);}
 float ec=a-.25;t*=1.-.42*front*exp(-pow((y+.075-1.6*ec*ec)/.012,2.))*smoothstep(.17,.1,abs(ec));t*=1.-.3*front*exp(-pow((y+.115-1.2*ec*ec+.25*ec)/.012,2.))*smoothstep(.13,.03,abs(ec+.05));
 t*=1.-.85*front*(1.-smoothstep(.5,1.,length(vec2((a-.058)/.038,(y+.312)/.018))));  // nostrils
+{float nr2=length(vec2((a-.088)/.064,(y+.283)/.058));t*=1.-.5*front*exp(-pow((nr2-1.06)/.17,2.))*smoothstep(.085,.125,a)*smoothstep(-.35,-.31,y);}
 float on=0.;
 float bt=mix(mix(-.355,-.49,smoothstep(.2,.44,p)),-.1,smoothstep(.5,1.3,p));
 float bn=ns(vec2(ph*52.,y*44.)),beard=smoothstep(.05,-.1,y-bt+(bn-.5)*.09)*smoothstep(-.05,.05,y-mix(-1.03,-.42,smoothstep(.55,1.6,p))+(bn-.5)*.08)*smoothstep(1.85,1.6,p)*(1.-on);
@@ -454,11 +543,11 @@ t*=1.-.9*seal*seen*step(.02,mk)*exp(-pow((mp.y-ym)/1.9,2.));                    
 float sk=max(vo.x<0.?smk.x:smk.y,dirt.x*(.7+.3*dirt.y*sign(vo.x)));t*=1.-.62*front*clamp(sk*1.5,0.,1.)*exp(-pow((a-.245-.42*max(-.33-y,0.))/.016,2.))*smoothstep(-.29,-.36,y)*smoothstep(-.55,-.46,y);   // the crease a smirk leaves
 s+=w*(1.-inEye)*(1.-tooth)*(ph2-.45)*.9;    // his own light and dark, and it bends the lines
 if(inEye>.5){float up=step(E.x,lidAt+.01);t=mix(.6*(.45+.6*l)*smoothstep(0.,3.,lowAt+E.y),.62*(.35+.75*l)*smoothstep(0.,3.2,lidAt-E.x)*mix(1.,.6,smoothstep(3.,0.,E.x)),up);w=0.;}
-else{float nr=seen*step(-60.,E.x)*step(abs(mp.x<360.?mp.x-265.:mp.x-453.),43.);t*=1.-.93*nr*smoothstep(-4.6,-1.2,E.x)*step(E.x,0.);t*=1.-.8*nr*smoothstep(3.2,.4,E.y)*step(0.,E.y);}   // lashes above, a wet edge below
+else{float nr=seen*step(-60.,E.x)*step(abs(mp.x<360.?mp.x-265.:mp.x-453.),43.);float oc=clamp((mp.x<360.?265.-mp.x:mp.x-453.)/43.,-1.,1.);t*=1.-.93*nr*smoothstep(-4.6-2.6*max(oc,0.),-1.2,E.x)*step(E.x,0.);t*=1.-.5*nr*exp(-pow((E.x+11.5-1.5*oc)/1.9,2.))*smoothstep(1.,.75,abs(oc));t*=1.-.8*nr*smoothstep(3.2,.4,E.y)*step(0.,E.y);}   // lashes above, a wet edge below
 #endif
 t=clamp(t+l2*.3*(1.-hair*.8)*(.35+.65*ph2*1.4),0.,1.);
 #ifndef EAR
-{vec3 h0=normalize(vn0);float rd=max(dot(h0,normalize(vec3(sign(vo.x)*.38,.34,.86))),0.);float sf=smoothstep(.35,.85,abs(h0.x))*smoothstep(.13,.27,a),sk1=(1.-hair)*(1.-tooth)*(1.-inEye);t*=mix(1.,.5+.62*rd,sk1);vec3 cq=(vec3(a,y,vo.z)-vec3(.47,-.17,.45))/vec3(.28,.25,.29);float ap=exp(-dot(cq,cq));t*=mix(1.,(.42+.54*rd)*(1.+.36*ap),sf*sk1);fm=mix(1.,min(1.06,.4+.54*rd+.32*ap),sf*sk1);fa=ap*sf*sk1;}
+{vec3 h0=normalize(vn0);float rd=max(dot(h0,normalize(vec3(sign(vo.x)*.38,.34,.86))),0.);float sf=smoothstep(.35,.85,abs(h0.x))*smoothstep(.13,.27,a)*smoothstep(-.28,.06,vo.z),sk1=(1.-hair)*(1.-tooth)*(1.-inEye);t*=mix(1.,.5+.62*rd,sk1);vec3 cq=(vec3(a,y,vo.z)-vec3(.47,-.17,.45))/vec3(.28,.25,.29);float ap=exp(-dot(cq,cq));t*=mix(1.,(.42+.54*rd)*(1.+.36*ap),sf*sk1);fm=mix(1.,min(1.06,.4+.54*rd+.32*ap),sf*sk1);fa=ap*sf*sk1;}
 float ud=smoothstep(-.25,-.8,normalize(vn0).y)*smoothstep(-.3,-.45,vo.y);t*=1.-.86*ud;
 {vec3 H=normalize(vec3(-.42,.5,.8)+vec3(0.,0.,1.));float po=ns(vo.xy*150.)*.6+ns(vo.xy*310.+7.)*.4;t+=max(0.,1.-lod*3.)*(1.-hair)*(1.-beard*.9)*(1.-inEye)*(1.-tooth)*(1.-br)*(.3*pow(max(dot(n,H),0.),60.)+.05*pow(max(dot(n,H),0.),12.))*(.55+.9*po);t*=mix(1.,.82+.36*po,w*(1.-tooth)*(1.-inEye));}
 t=mix(1.-exp(-1.8*pow(max(t,0.),1.12)),t,max(tooth,inEye));
@@ -466,32 +555,46 @@ t=mix(1.-exp(-1.8*pow(max(t,0.),1.12)),t,max(tooth,inEye));
 float th=clamp(t*.47+rim*.03*(1.-hair),.02,.43);
 vec3 under=mix(G,INK,t*.42);vec2 P=pol();float gT=0.,eb=0.;
 #ifdef EAR
-eb=(mz-.4)*1.5;
+eb=(mz-.4)*.4;
 #endif
 #ifndef EAR
 gT=tooth;
 #endif
-float sv=mus>.003?snd(band(gl_FragCoord.xy-ctr),P.x*.62):0.;float s1=(P.x*ONE-P.y+time*.3+(1.-n.z)*1.3+w*(ph2-.45)*.8-sv*.9+eb)*fine,w1=ONE*fine*2./min(res.x,res.y)+.7*fine*fwidth((1.-n.z)*1.3+w*(ph2-.45)*.8+eb);
+float sv=mus>.003?snd(band(gl_FragCoord.xy-ctr),P.x*.62):0.;
+#ifdef EAR
+float nb=.42;
+#else
+float nb=1.3;
+#endif
+float s1=(P.x*ONE-P.y+time*.3+(1.-n.z)*nb+w*(ph2-.45)*.8-sv*.9+eb)*fine,w1=ONE*fine*2./min(res.x,res.y)+.7*fine*fwidth((1.-n.z)*nb+w*(ph2-.45)*.8+eb);
 float th1=clamp(t*.5,.015,.46+.1*gT),k1=1.-smoothstep(th1-w1,th1+w1,abs(fract(s1)-.5));k1=mix(k1,clamp(th1*2.,0.,1.),smoothstep(.3,.6,w1));
-t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.16+t*.16,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),smoothstep(0.,1.1,l2)*.7*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);ic=mix(ic*fm,INK,fa*.11);under=mix(G,ic,t*mix(.42,.16,one));
+#ifndef EAR
+k1=mix(k1,1.,.85*tooth*gapd0);
+#endif
+t=min(1.,t*(1.+.1*sv));vec3 ic=mix(tint2(time*.03+.1+vo.z*.45+n.z*.12+t*.07,time*.06+n.z*.55+vo.y*.22+t*.25,vin.z),tint(time*.03+.5+vo.y*.2),smoothstep(0.,1.1,l2)*.7*(1.-l));ic=mix(ic,INK*1.05,tooth*.8*gapd0);ic=mix(ic*fm,INK,fa*.11);under=mix(G,ic,t*mix(.42,.16,one));
 if(!gl_FrontFacing&&hollow<.5){t*=.35;under*=.4;}
 vec3 fin=mix(under,ic*(.55+.45*t),mix(line(s,th),k1,one));float sd=vo.y-1.35+7.4*fract(time*.055),nl=max(0.,1.-lod*8.),tr=nl*one*col*step(0.,sd)*exp(-sd*4.5);                       // just measured: slices of equal depth stay lit for a moment
 float iz=vo.z*30.,wz=fwidth(iz),iso=1.-smoothstep(.05+wz*.5,.05+wz*1.5,abs(fract(iz)-.5));fin=mix(fin,scheme(2.)*(.35+.65*t),tr*iso*.75);fin=mix(fin,scheme(2.),nl*one*col*smoothstep(.012,.004,abs(sd)));
 if(!gl_FrontFacing&&hollow<.5&&slice<.02&&peel<.01)fin=mix(G*.35,fin,.1);                                   // the inside of the skin, seen past an eye
-gl_FragColor=vec4(fin,1.);}`;
+gl_FragColor=vec4(cutlit(fin),1.);}`;
 // a strand is a drawn stroke: dark at the root, a sheen where it bends through the light
 const HS=`uniform sampler2D map;varying vec2 mp;varying float mz;uniform float time;uniform float rise;varying vec4 dt;varying vec3 vt;varying vec3 vp;varying vec3 vn;varying vec3 vo;${NOISE}${CUT}void main(){gone();vec3 n=normalize(vn),T=normalize(vt),V=-normalize(vp),L=normalize(vec3(-.42,.6,.7)),H=normalize(L+V),B=normalize(vec3(.95,.25,-.1));
 float td=dot(T,L),th=dot(T,H),df=sqrt(max(0.,1.-td*td)),sp=pow(sqrt(max(0.,1.-th*th)),34.),nl=smoothstep(-.35,.85,dot(n,L)),l2=pow(max(dot(n,B),0.),1.5),body=step(.5,dt.w);
 float r3=dt.y*dt.y*dt.y;float t=(.02+.1*df+.3*r3*df+1.7*sp*(.14+1.2*r3))*nl+l2*.65*(.08+r3);t*=mix(.2,1.,smoothstep(0.,.6,dt.x));vec2 P=pol();t*=mix(1.,.72+.42*smoothstep(.3,.1,abs(fract(P.x*ONE-P.y+time*.3)-.5)),one*(1.-rise));vec3 tx=texture2D(map,mp/vec2(720.,860.)).rgb;float own=smoothstep(.02,.3,mz)*smoothstep(.15,.8,tx.g)*step(-.1,vo.z)*(1.-rise);float hp=pow(clamp((tx.r-.06)/.7,0.,1.),1.2)*mix(1.,smoothstep(.55,.7,vo.y),smoothstep(.35,.5,vo.z));t=mix(t,(t*.9+.03+hp*(.1+1.5*r3+.7*sp))*(.3+1.1*hp),own*.85);
 t=mix(t,(.03+.5*r3*df+.12*df)*(.15+nl)+l2*.3*dt.y,body);if(dt.w>1.5)t*=.55;t+=rise*dt.x*.5;
-vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.14+sp*.18+dt.y*.05,time*.06+n.z*.5+vo.y*.22+sp*.3+dt.y*.12,vin.z),tint(time*.03+.5+vo.y*.2),clamp(l2*1.6,0.,1.)*(1.-nl));float sd=vo.y-1.35+7.4*fract(time*.055);t+=max(0.,1.-lod*8.)*one*col*(.5*smoothstep(.02,.0,abs(sd))+.12*step(0.,sd)*exp(-sd*6.));gl_FragColor=vec4(mix(G*.7,ic,clamp(t*1.25,0.,1.)),1.);}`;
+vec3 ic=mix(tint2(time*.03+vo.z*.5+n.z*.14+sp*.18+dt.y*.05,time*.06+n.z*.5+vo.y*.22+sp*.3+dt.y*.12,vin.z),tint(time*.03+.5+vo.y*.2),clamp(l2*1.6,0.,1.)*(1.-nl));float sd=vo.y-1.35+7.4*fract(time*.055);t+=max(0.,1.-lod*8.)*one*col*(.5*smoothstep(.02,.0,abs(sd))+.12*step(0.,sd)*exp(-sd*6.));gl_FragColor=vec4(cutlit(mix(G*.7,ic,clamp(t*1.25,0.,1.))),1.);}`;
 const M=(fs,x={})=>new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:fs,side:THREE.DoubleSide,extensions:{derivatives:true},...x});
 
 const ren=new THREE.WebGLRenderer({canvas:document.getElementById('head'),antialias:true});ren.autoClear=false;ren.debug.checkShaderErrors=false;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,.1,50),root=new THREE.Group();scene.add(root);
-const small=Math.min(innerWidth,innerHeight)<600,skin=M(FS,{transparent:true}),earM=M(FS,{defines:{EAR:1}}),hairM=M(HS,{defines:{HAIR:1}});
-root.add(new THREE.Mesh(build(small?280:340,small?300:380,80),skin),new THREE.Mesh(ear(1),earM),new THREE.Mesh(ear(-1),earM));
-const mane=new THREE.Mesh(grow(small?.6:1),hairM);mane.frustumCulled=false;root.add(mane);
+const skin=M(FS,{transparent:true}),earM=M(FS,{defines:{EAR:1}}),hairM=M(HS,{defines:{HAIR:1}});
+const empty=new THREE.BufferGeometry(),face=new THREE.Mesh(empty,skin),earR=new THREE.Mesh(empty,earM),earL=new THREE.Mesh(empty,earM),mane=new THREE.Mesh(empty,hairM);mane.frustumCulled=false;root.add(face,earR,earL,mane);
+const geo=o=>{const g=new THREE.BufferGeometry();for(const k in o)if(k==='index')g.setIndex(new THREE.BufferAttribute(o[k],1));else if(k!=='seed')g.setAttribute(k,new THREE.BufferAttribute(o[k],{dat:4,jw:1,ao:1}[k]||3));return g};
+let lo=null;{const MESH={face,earR,earL,mane},put=(k,o)=>{if(k==='lo'){lo=o;return}MESH[k].geometry=geo(o);if(k==='mane'){SHAPE.sow(o.seed);scatter()}got()};
+  for(const jobs of[[['face','build',small?280:340,small?300:380,80],['earR','ear',1],['earL','ear',-1],['lo','build',110,120,26]],[['mane','grow',small?.6:1]]]){let w=null;
+    const here=()=>{if(w)w.terminate();w=null;setTimeout(()=>{const j=jobs.shift();if(!j)return;if(j[0]!=='lo')put(j[0],SHAPE[j[1]](...j.slice(2)));here()})};                       // no threads: do it here, a piece at a time
+    try{const u=URL.createObjectURL(new Blob(['const S=('+GEOM+')('+small+');for(const j of '+JSON.stringify(jobs)+'){const o=S[j[1]](...j.slice(2));postMessage([j[0],o],Object.values(o).filter(a=>a.buffer).map(a=>a.buffer))}'],{type:'text/javascript'}));w=new Worker(u);
+      w.onmessage=e=>{if(!w)return;jobs.shift();put(...e.data);if(!jobs.length){w.terminate();URL.revokeObjectURL(u)}};w.onerror=e=>{e.preventDefault();if(w)here()}}catch{here()}}}
 // eyes: a ball behind the cut-out that can turn into a spiral
 const ballM=M(`uniform float time;uniform float hyp;uniform float pup;uniform float think;varying vec3 vp;varying vec3 vn;varying vec3 vo;${NOISE}void main(){${LIGHT}float a=acos(clamp(normalize(vo).z,-1.,1.)),h=atan(vo.y,vo.x)/6.28318,w=fwidth(a);
 vec3 hue=tint(time*.03+.5),c=mix(INK,hue,.4*col)*(.5+.42*l)*(1.-.5*smoothstep(-.01,.06,vo.y))*(1.-.35*smoothstep(.75,1.2,a));                                  // whites
@@ -514,7 +617,14 @@ root.add(hole);
 
 // the committee: small copies of him, made the first time they are needed
 let crew=null;function mini(){const g=new THREE.Group(),h=new THREE.BufferGeometry();for(const k in mane.geometry.attributes)h.setAttribute(k,mane.geometry.attributes[k]);h.setIndex(mane.geometry.index);h.setDrawRange(0,Math.floor(mane.geometry.index.count/90)*30);const hm=new THREE.Mesh(h,hairM);hm.frustumCulled=false;
-  g.add(new THREE.Mesh(build(110,120,26),skin),new THREE.Mesh(ear(1),earM),new THREE.Mesh(ear(-1),earM),hm,hole.clone());const e=eyes.map((q,i)=>{const b=new THREE.Mesh(q.b.geometry,ballM);b.position.set((i?1:-1)*.255,.045,.548);g.add(b);return b});const s=new THREE.Scene();s.add(g);return{g,e,s}}
+  g.add(new THREE.Mesh(geo(lo||SHAPE.build(110,120,26)),skin),new THREE.Mesh(earR.geometry,earM),new THREE.Mesh(earL.geometry,earM),hm,hole.clone());lo=null;const e=eyes.map((q,i)=>{const b=new THREE.Mesh(q.b.geometry,ballM);b.position.set((i?1:-1)*.255,.045,.548);g.add(b);return b});const s=new THREE.Scene();s.add(g);return{g,e,s}}
+let gyro=null;function gyros(){const s=new THREE.Scene(),m=[1.3,1.44,1.58].map((R,i)=>{const o={on:{value:0},kind:{value:i}},h=new THREE.Mesh(new THREE.CylinderGeometry(R,R,[.1,.06,.13][i],180,1,true),new THREE.ShaderMaterial({uniforms:{...U,...o},transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,extensions:{derivatives:true},vertexShader:'varying vec2 q;varying float z;void main(){q=uv;vec4 v=modelViewMatrix*vec4(position,1.);z=(modelMatrix*vec4(position,1.)).z;gl_Position=projectionMatrix*v;}',
+  fragmentShader:`uniform float time;uniform float on;uniform float kind;varying vec2 q;varying float z;${NOISE}
+float tk(float n,float w){float x=q.x*n,a=fwidth(x);return smoothstep(w+a,w-a*.3,abs(fract(x)-.5))*smoothstep(1.2,.5,a);}
+void main(){if(q.x>on)discard;float y=q.y,ey=fwidth(y),k=smoothstep(ey*1.6,0.,min(y,1.-y))*.55;
+if(kind<.5)k+=tk(180.,.12)*step(y,.45)*.5+tk(36.,.05)*step(y,.8);else if(kind<1.5)k+=step(.3,fract(q.x*24.))*step(abs(y-.5),.18)*.5;else k+=tk(90.,.3)*step(.35,hs(vec2(floor(q.x*90.+.5),floor(y*3.))))*step(.15,y)*step(y,.85)*.4;
+float run=fract(q.x-time*.22);k+=smoothstep(.12,0.,run)*.9*step(abs(y-.5),.42)+smoothstep(.02,0.,on-q.x)*step(on,.999);
+float d=smoothstep(-1.6,1.6,z);gl_FragColor=vec4(mix(INK,mix(scheme(0.),kind<.5?scheme(2.):scheme(1.),d),col)*min(1.5,k*1.9)*(.25+.85*d*d),1.);}`}));h.o=o;s.add(h);return h});return{s,m}}
 const aim=g=>{g.updateMatrixWorld();U.RM.value.copy(g.matrixWorld);U.RI.value.copy(g.matrixWorld).invert()};
 
 const bg=new THREE.Scene(),bc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sp={...U,pull:{value:0}};
@@ -526,28 +636,48 @@ float th=.07+.075*(.5+.5*sin(r*4.2+time*.9))+pull*.1;                 // it swel
 float k=1.-smoothstep(th-w,th+w,abs(fract(s)-.5));vec3 ic=tint(time*.03+r*.45);vec3 c=mix(G,ic*(.34+.3*smoothstep(.5,1.6,r)),k);
 c=mix(c,rings(p,e,bass),one);
 float an=mix(.2618,.26*sin(time*.35)+.1,liq),zz=mix(1.3,1.33+.05*sin(time*.5),liq);vec2 q=gl_FragCoord.xy-ctr;q=mat2(cos(an),sin(an),-sin(an),cos(an))*q/zz+ctr;
-vec3 pv=texture2D(prev,q/res).rgb;{float lp=max(pv.r,max(pv.g,pv.b))-.05;pv=G+max(0.,lp)*mix(scheme(0.),scheme(1.),.45)*.66;pv=mix(pv,G+(texture2D(prev,q/res).rgb-G)*.86,liq);}c=mix(c,pv,echo);gl_FragColor=vec4(c,1.);}`})));
+vec3 pv=texture2D(prev,q/res).rgb;{float lp=max(pv.r,max(pv.g,pv.b))-.05;pv=G+max(0.,lp)*mix(scheme(0.),scheme(1.),.45)*.66;pv=mix(pv,G+(texture2D(prev,q/res).rgb-G)*.86,liq);}vec3 mc=c*mix(1.,.45,echo);if(echo>.01&&liq<.99){vec2 ax=res.x>=res.y*.95?vec2(1.,0.):vec2(0.,1.);float m=min(res.x,res.y),sd=dot(p,ax)<0.?-1.:1.,D=mix(.62,1.25,ax.y),st=mix(.76,.6,ax.y),hz=mix(1.,1.42,ax.y),op=echo*echo*(3.-2.*echo);
+for(int i=4;i>=1;i--){float f=float(i),z=pow(st,f);vec2 o=ax*sd*D*(1.-z)/(1.-st)*op+ax.yx*.035*sin(time*1.5-f*.9)*op,u=(p-o)/z,w=u/hz;float el=pow(pow(abs(w.x)/.53,2.5)+pow(abs(w.y-.01)/.73,2.5),.4);if(el>1.03)continue;
+vec3 v=texture2D(prev,(u*m*.5+ctr)/res).rgb;float L=max(v.r,max(v.g,v.b));v=mix(v,mix(scheme(0.),scheme(1.),smoothstep(.1,.8,L))*L*1.1,min(.9,.3*f))*pow(.8,f);mc=mix(mc,G*.6+v,smoothstep(1.03,.97,el)*smoothstep(0.,.25,echo));}}
+c=mix(mc,mix(c,pv,echo),liq);gl_FragColor=vec4(c,1.);}`})));
 
-const DU={...U,big:{value:1}},dust=(()=>{const N=small?260:620,P=new Float32Array(N*3),D=new Float32Array(N*2);for(let i=0;i<N;i++){const a=rn()*6.28318,q=1.25+2.9*rn()**1.3;P.set([a,(rn()-.5)*4.6,q],i*3);D.set([rn(),rn()],i*2)}
+let scatter;const DU={...U,big:{value:1}},dust=(()=>{const N=small?260:620,P=new Float32Array(N*3),D=new Float32Array(N*2);scatter=()=>{for(let i=0;i<N;i++){const a=rn()*6.28318,q=1.25+2.9*rn()**1.3;P.set([a,(rn()-.5)*4.6,q],i*3);D.set([rn(),rn()],i*2)}};                              // filled in once the hair is done: it goes on from the same random sequence
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('d',new THREE.BufferAttribute(D,2));
-  const m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:DU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,extensions:{derivatives:true},vertexShader:`attribute vec2 d;uniform float time;uniform float big;uniform sampler2D spec;uniform float sph;uniform float mus;varying float k;varying float v;void main(){float s=texture2D(spec,vec2(d.x*.9+.05,(sph-(position.z-1.2)*18.+.5)/128.)).r*mus;float a=position.x+time*(.02+.035*d.y)*(d.x<.8?1.:-1.),q=position.z+s*.16;vec3 p=vec3(cos(a)*q,position.y+.05*sin(time*.4+d.x*40.),sin(a)*q);vec4 e=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*e;k=(.16+.5*d.y*d.y+1.3*s)*smoothstep(-11.,-5.,e.z)*smoothstep(-1.6,-3.6,e.z);v=d.x;gl_PointSize=big*(1.3+2.2*d.y*d.y+2.6*s)*6.7/-e.z;}`,
+  const m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:DU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,extensions:{derivatives:true},vertexShader:`attribute vec2 d;uniform float time;uniform float big;uniform sampler2D spec;uniform float sph;uniform float mus;varying float k;varying float v;void main(){float s=texture2D(spec,vec2(d.x*.9+.05,(sph-(position.z-1.2)*18.+.5)/128.)).r*mus;float a=position.x+time*(.02+.035*d.y)*(d.x<.8?1.:-1.),q=position.z+s*.16;vec3 p=vec3(cos(a)*q,position.y+.05*sin(time*.4+d.x*40.),sin(a)*q);vec4 e=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*e;float nr=step(.965,d.y);k=(.16+.5*d.y*d.y+1.3*s)*mix(1.,.3,nr)*smoothstep(-11.,-5.,e.z)*smoothstep(-1.6,-3.6,e.z);v=d.x;gl_PointSize=big*(1.3+2.2*d.y*d.y+2.6*s+7.*nr)*6.7/-e.z;}`,
   fragmentShader:`uniform float time;varying float k;varying float v;${NOISE}void main(){float r=length(gl_PointCoord-.5)*2.;vec3 c=mix(INK,mix(scheme(1.),scheme(2.),step(.5,v)),col);gl_FragColor=vec4(c*k*one*smoothstep(1.,.2,r),1.);}`}));m.frustumCulled=false;const s=new THREE.Scene();s.add(m);return s})();
 // ---- the sound field he sits in. The radio is left alone: its analyser is noticed when it is made, and read a second time here.
 const SP={W:64,H:128,d:new Uint8Array(64*128),v:new Float32Array(64),lo:new Float32Array(64).fill(-95),hi:new Float32Array(64).fill(-45),row:0,left:0,an:null,bin:null};
 SP.tex=new THREE.DataTexture(SP.d,64,128,THREE.LuminanceFormat);SP.tex.wrapT=THREE.RepeatWrapping;SP.tex.minFilter=SP.tex.magFilter=THREE.LinearFilter;SP.tex.generateMipmaps=false;SP.tex.needsUpdate=true;U.spec.value=SP.tex;
 for(const n of['AudioContext','webkitAudioContext']){const C=window[n],p=C&&(C.prototype.createAnalyser?C.prototype:null);if(p&&!p.seenBy){const f=p.createAnalyser;p.createAnalyser=function(){const a=f.apply(this,arguments);if(this!==V.ctx)SP.an=a;return a};p.seenBy=1}}
 function listen(dt,Q,on){U.mus.value=calm?0:st.mus<.004?0:st.mus;if(U.mus.value<=0)return;SP.left+=dt*60;U.sph.value=SP.row;const n=Math.min(6,Math.floor(SP.left));SP.left-=n;U.sph.value=SP.row+n+SP.left-1;if(!n)return;
-  const I=Q&&Q.info?Q.info():{},A=SP.an,real=on&&A&&!I.plain,tg=SP.t=SP.t||new Float32Array(64);
+  const I=Q&&Q.info?Q.info():{},A=SP.an,real=on&&A&&!I.plain&&MU.dead<1.5,tg=SP.t=SP.t||new Float32Array(64);
   if(real){if(!SP.bin||SP.bin.length!==A.frequencyBinCount)SP.bin=new Float32Array(A.frequencyBinCount);A.getFloatFrequencyData(SP.bin);const hz=A.context.sampleRate/2/SP.bin.length;
     for(let i=0;i<64;i++){const f0=38*Math.pow(330,i/64),f1=38*Math.pow(330,(i+1)/64),x=f0/hz,j1=Math.max(Math.ceil(f1/hz),Math.floor(x)+1);let m;if(j1-x<2){const j=Math.floor(x),q=x-j;m=(SP.bin[j]||-120)*(1-q)+(SP.bin[j+1]||-120)*q}else{m=-120;for(let j=Math.floor(x);j<j1;j++)m=Math.max(m,SP.bin[j])}
       m=isFinite(m)?Math.max(-110,m):-110;SP.lo[i]+=(m-SP.lo[i])*Math.min(1,n/60*(m<SP.lo[i]?3:.22));SP.hi[i]+=(m-SP.hi[i])*Math.min(1,n/60*(m>SP.hi[i]?14:.22));const g=Math.max(13,SP.hi[i]-SP.lo[i]);tg[i]=Math.pow(cl((m-SP.lo[i]-g*.22)/(g*.78),0,1),1.35)}}
-  else{const b=Q?Q.beat:0,f=b-Math.floor(b),s16=Math.floor(b*4),q=b*4-s16,lv=on?Q?Q.level||.4:.4:0;                       // phones: the tempo is known, the pitches are imagined
-    for(let i=0;i<64;i++){const u=i/63,h=x=>{const y=Math.sin(x*127.1)*43758.5;return y-Math.floor(y)},g=Math.floor(i/3);tg[i]=lv<.01?0:cl(ss(.3,0,u)*Math.exp(-f*3.4)*1.05+ss(.12,.35,u)*ss(.8,.5,u)*Math.pow(h(g+Math.floor(b/2)*17),3)*(.55+.45*Math.sin(b*3.14+g))+ss(.55,.85,u)*(s16%4===2?.8:.32)*h(i+s16*7)*Math.exp(-q*2.2),0,1)}}
-  for(let i=0;i<64;i++){const c=tg[i];SP.v[i]+=(c-SP.v[i])*Math.min(1,n*(c>SP.v[i]?.5:.13))}
+  else{const b=Q?Q.beat:0,f=b-Math.floor(b),s16=Math.floor(b*4),q=b*4-s16,lv=on?1:0;                       // phones: the tempo is known, the pitches are imagined
+    for(let i=0;i<64;i++){const u=i/63,h=x=>{const y=Math.sin(x*127.1)*43758.5;return y-Math.floor(y)},g=Math.floor(i/3);tg[i]=lv<.01?0:cl(ss(.3,0,u)*Math.exp(-f*3.4)*1.05+ss(.12,.35,u)*ss(.8,.5,u)*Math.pow(h(g+Math.floor(b/2)*17),3)*(.55+.45*Math.sin(b*3.14+g))+ss(.55,.85,u)*(s16%4===2?.8:.32)*h(i+s16*7)*Math.exp(-q*2.2),0,1)*(MU.dead<1.5?1:.42)}}
+  for(let i=0;i<64;i++){const c=tg[i];SP.v[i]+=(c-SP.v[i])*Math.min(1,n*(c>SP.v[i]?.3-.1*MU.w[3]:.1-.035*MU.w[3]))}
   for(let k=0;k<n;k++){SP.row=(SP.row+1)%128;for(let i=0;i<64;i++)SP.d[SP.row*64+i]=255*(SP.v[i]*.6+.2*(SP.v[Math.max(0,i-1)]+SP.v[Math.min(63,i+1)]))}
   U.sph.value=SP.row+SP.left;SP.tex.needsUpdate=true}
-function kick(dt,Q,on){const k=U.kk.value,b=on&&!calm?Q.bass:0;k.addScalar(dt);if(b>.7&&KB.b<=.7&&KB.t>.42&&KB.low){k.set(0,k.x,k.y);KB.t=0;KB.low=false}if(b<.45)KB.low=true;KB.t+=dt;KB.b=b}
+function kick(dt,Q,on){const k=U.kk.value,b=on&&!calm?MU.beat:0;k.addScalar(dt);if(b>.7&&KB.b<=.7&&KB.t>MU.gap&&KB.low){k.set(0,k.x,k.y);KB.t=0;KB.low=false}if(b<.45)KB.low=true;KB.t+=dt;KB.b=b}
 const KB={b:0,t:9,low:true};
+// ---- where the song is: quiet, building, dropping, or in full swing. Worked out from loudness, treble and how long the bass has been away
+const STA=['synthwave','spacesynth','liquid','breaks'],MU={dead:0,beat:0,gap:.55,en:1,bd:0,lv:0,top:.2,bs:.5,hi:0,hs:0,away:0,armed:false,drop:9,go:0,cut:0,ct:1,q:0,id:'',w:[0,0,0,0]};
+function song(dt,Q,on){const I=on&&Q.info?Q.info():{},A=SP.an,snds=on&&A&&!I.plain,k=x=>Math.min(1,dt*x),m=U.ms.value;
+  if(I.station!==MU.id&&on){MU.id=I.station;MU.dead=0;MU.top=.2;MU.away=0;MU.bd=0;MU.armed=false;MU.drop=9;MU.bs=.5}
+  if(snds){let p=-200;if(SP.bin)for(let i=1;i<200;i+=3)p=Math.max(p,SP.bin[i]);MU.dead=p<-98?MU.dead+dt:0}else MU.dead=0;
+  const fake=on&&(!snds||MU.dead>1.5),b=on?Q.beat:0,f=b-Math.floor(b);MU.beat=!on?0:fake?MU.dead>1.5?0:f<.18?1:0:Q.bass;MU.gap=I.station==='breaks'?.8:.55;
+  MU.drop+=dt;
+  if(on&&!fake){MU.lv+=(Q.level-MU.lv)*k(1.6);MU.top=Math.max(MU.lv,MU.top-dt*.004,.1);MU.bs+=(Q.bass-MU.bs)*k(1.5);let h=0;for(let i=34;i<60;i++)h+=SP.v[i];h/=26;MU.hi+=(h-MU.hi)*k(1.2);
+    const loud=cl((MU.lv/MU.top-.5)/.36,0,1);MU.away=Q.bass<.34?MU.away+dt:Q.bass>.6?0:MU.away;const thin=MU.away>1.1;
+    MU.bd=cl(MU.bd+(thin&&MU.hi>.16&&loud>.12?dt*(.1+.35*MU.hi):-dt*(thin?.12:.0)),0,1);
+    if(MU.away>1.1)MU.armed=true;if(MU.armed&&Q.bass>.62){if(MU.away===0&&MU.drop>5&&(MU.bd>.16||MU.q>2.2))MU.drop=0;MU.armed=false}
+    MU.q=thin?MU.q+dt:MU.away===0?Math.max(0,MU.q-dt*3):MU.q;if(!thin&&MU.away===0)MU.bd=Math.max(0,MU.bd-dt*3.2);
+    MU.en+=((thin?.25+.3*loud:.45+.55*loud)-MU.en)*k(MU.drop<1?6:1.1)}
+  else{MU.bd=Math.max(0,MU.bd-dt);MU.away=0;MU.armed=false;MU.en+=((MU.dead>1.5?.3:.78+.16*Math.sin(b*.0982))-MU.en)*k(1.1)}
+  const per=on?dt*(I.bpm||110)/60:0;MU.go=(MU.go+per*(.35+.65*MU.en+1.1*MU.bd))%1024;
+  if(on&&Math.floor(b)!==MU.lb){MU.lb=Math.floor(b);if(MU.ct>=1&&(MU.en>.5||MU.lb%4===0)&&MU.lb%2===0){MU.cut=(MU.cut+1)%64;MU.ct=0}}MU.ct=Math.min(1,MU.ct+dt*4.5);
+  STA.forEach((n,i)=>{const t=I.station===n?1:0;MU.w[i]+=((on?t:MU.w[i])-MU.w[i])*k(3)});const z=U.mus.value;U.sta.value.set(...MU.w.map(x=>x<.004?0:x*z));m.set(MU.en,MU.bd,MU.drop,MU.go);U.cutp.value.set(MU.cut,ss(0,1,MU.ct))}
 
 // ---- light spills from the brightest lines, the way it does through a lens
 const BL={on:true,cur:null,a:null,b:null,u:{src:{value:null},stp:{value:new THREE.Vector2()},cut:{value:0},amt:{value:1},res:U.res,ctr:U.ctr}};
@@ -559,12 +689,13 @@ function glow(){if(sharp<.55)return;const W=U.res.value.x,H=U.res.value.y,w=Math
   u.src.value=BL.a.texture;u.stp.value.set(0,R/h);ren.setRenderTarget(BL.b);ren.render(BL.blur,bc);u.src.value=BL.b.texture;u.stp.value.set(R*2.4/w,0);ren.setRenderTarget(BL.a);ren.render(BL.blur,bc);u.src.value=BL.a.texture;u.stp.value.set(0,R*2.4/h);ren.setRenderTarget(BL.b);ren.render(BL.blur,bc);
   ren.setRenderTarget(null);u.src.value=BL.b.texture;u.amt.value=.45;ren.render(BL.add,bc)}
 
-const PU={...U,cur:{value:null},old:{value:null},mosh:{value:0},split:{value:0},smear:{value:0},noi:{value:0},mv:{value:new THREE.Vector2()},sq:{value:0},fall:{value:0},word:{value:0},se:{value:new Float32Array(6)},gr:{value:new THREE.Vector4()},mo:{value:new THREE.Vector4()},fl:{value:new THREE.Vector4()},txt:{value:null},tn:{value:1}},fx={sq:0,fall:0,word:0,mosh:0,split:0,smear:0,noi:0};
+const PU={...U,cur:{value:null},old:{value:null},mosh:{value:0},split:{value:0},smear:{value:0},noi:{value:0},mv:{value:new THREE.Vector2()},sq:{value:0},fall:{value:0},word:{value:0},se:{value:new Float32Array(6)},gr:{value:new THREE.Vector4()},mo:{value:new THREE.Vector4()},fl:{value:new THREE.Vector4()},txt:{value:null},tn:{value:1},mr:{value:0}},fx={sq:0,fall:0,word:0,mosh:0,split:0,smear:0,noi:0};
 // the words he guesses with, in three weights
 function guesses(){const s='him probably lamp him maybe him as an ai lamp him sorry him great question him ',w=22,h=40,c=document.createElement('canvas');c.width=s.length*w;c.height=h*3;const g=c.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';[300,600,900].forEach((k,r)=>{g.font=k+' '+(33+r*2)+'px Consolas,Menlo,"DejaVu Sans Mono",monospace';for(let i=0;i<s.length;i++){g.fillText(s[i],(i+.5)*w,(r+.5)*h);if(r===2)g.fillText(s[i],(i+.5)*w+1,(r+.5)*h)}});
   const t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;PU.txt.value=t;PU.tn.value=s.length}
 const post=new THREE.Scene();post.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:PU,depthTest:false,depthWrite:false,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',extensions:{derivatives:true},
-fragmentShader:`uniform float time;uniform sampler2D cur;uniform sampler2D old;uniform float mosh;uniform float split;uniform float smear;uniform float noi;uniform vec2 mv;uniform float sq;uniform float fall;uniform float word;uniform float se[6];uniform vec4 gr;uniform vec4 mo;uniform vec4 fl;uniform sampler2D txt;uniform float tn;${NOISE}
+fragmentShader:`uniform float time;uniform sampler2D cur;uniform sampler2D old;uniform float mosh;uniform float split;uniform float smear;uniform float noi;uniform vec2 mv;uniform float sq;uniform float fall;uniform float word;uniform float se[6];uniform vec4 gr;uniform vec4 mo;uniform vec4 fl;uniform sampler2D txt;uniform float tn;uniform float mr;${NOISE}
+float h3(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float lum(vec3 c){return dot(c,vec3(.3,.55,.15));}
 void main(){vec2 f=gl_FragCoord.xy,uv=f/res;float u=min(res.x,res.y),rr=length((f-ctr)/u*vec2(2.7,2.));
 if(noi>.01){float b=max(1.,floor(u*mix(.002,.05,noi*noi)));vec2 q=(floor(f/b)+.5)*b;float in1=smoothstep(1.25,.6,length((q-ctr)/u*vec2(2.7,2.)));uv=mix(uv,q/res,step(hs(floor(f/b)+5.),in1));}       // the picture falls back into coarse guesses
@@ -586,7 +717,7 @@ float ix=mod(id.x+floor(row*13.7)+floor(time*(1.2+2.*hs(vec2(row,2.)))),tn);floa
 c=mix(c,vec3(.56,.96,.81),step(word-1.3*cs.x/res.x/n,at)*step(word,.998));}}
 if(split>.01){float d=split*(.004+.012*step(.55,hs(vec2(floor(f.y/u*26.),floor(time*5.)))));c.r=texture2D(cur,uv+vec2(d,0.)).r;c.b=texture2D(cur,uv-vec2(d,0.)).b;}
 if(smear>.01){float cx=floor(f.x/u*260.),L=smear*(.08+.5*pow(hs(vec2(cx,3.)),3.))*(.6+.4*hs(vec2(floor(cx/9.),8.))),k=1.;vec3 m=vec3(0.);for(int i=1;i<=22;i++){float s=float(i)/22.;vec3 v=texture2D(cur,uv+vec2(0.,s*L)).rgb;float g=lum(v);if(g>.3)m=max(m,v*(1.-s)*1.05);}c=mix(c,max(c,m),smoothstep(1.3,.95,rr+.25*hs(vec2(cx,1.))));}   // bright pixels run down in threads
-if(mosh>.01){float b=floor(u/34.);vec2 id=floor(f/b);float h=hs(id+floor(time*2.2)*7.),h2=hs(floor(id/3.)+floor(time*1.3)*3.),st=step(1.-mosh*.62,max(h*.8,h2))*step(length((id*b-ctr)/u*vec2(2.7,2.)),1.12+.3*h);vec2 o=mv+(vec2(hs(id+9.),hs(id+4.))-.5)*u*.006;c=mix(c,texture2D(old,(f-o)/res).rgb,st*.94);}   // blocks keep the last picture and drag it along
+if(mosh>.01){float b=floor(u/34.);vec2 id=floor(f/b);float h=hs(id+floor(time*2.2)*7.),h2=hs(floor(id/3.)+floor(time*1.3)*3.),st=step(1.-mosh*.62,max(h*.8,h2))*step(length((id*b-ctr)/u*vec2(2.7,2.)),1.12+.3*h);vec2 o=floor(mv+mr*vec2(ctr.y-(id.y+.5)*b,(id.x+.5)*b-ctr.x)+(vec2(hs(id+9.),hs(id+4.))-.5)*u*.006+.5);c=mix(c,texture2D(old,(f-o)/res).rgb,st*.94);}   // blocks keep the last picture and drag it along
 if(noi>.01){float in2=step(hs(floor(f/u*330.)+3.),smoothstep(1.35,.7,rr)),z=floor(time*8.);vec2 g=floor(f/u*330.);vec3 n=vec3(hs(g+z),hs(g+z+31.),hs(g+z+77.));vec3 t=tint2(time*.03+n.x*.5,0.,0.);c=mix(c,mix(G,t,n.y*n.y*.75),in2*smoothstep(.25,.95,noi*.75+.45*(n.z-.5)*noi+noi*noi*.3));}
 gl_FragColor=vec4(c,1.);}`})));
 // what the machine thinks it is looking at
@@ -612,7 +743,7 @@ function score(l){const ev=[];let t=.15,x='';const put=(d,o={})=>{ev.push({t,x,m
   ev.end=t;return ev}
 // his voice: off until someone presses the speaker. Files and timing: assets/head/voice, made by .private/head-voice.
 // To change the voice, replace that folder. A line with no recording, or one said over the radio, stays a caption.
-const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=8';
+const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=9';
 function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
 function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
 function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
@@ -626,7 +757,7 @@ try{if(localStorage.getItem(VK)==='1'){addEventListener('pointerdown',function f
 function say(l){hush();const h=l[0]==='*',q={l,ev:score(h?l.slice(1):l),h,at:st.clock,i:-1};st.talk=q;$('say').firstChild.textContent='';gxRoll(q);speak(l,q);if(q.gx&&!q.wait)gxCut(q);st.next=1e9;st.side=Math.random()<.5?0:1;$('say').className='on'}
 // voice glitches: once in a while a line is hijacked partway by his old voice, another language, a stutter or the wrong speed. Then he carries on as if nothing happened.
 // GX: s what the caption shows and when, d seconds, m mouth, a the move that goes with it, l language, f sound file (none: captions only). Made by .private/head-voice/glitch.
-const GX={"eleven":{"s":[[0.05,"El-"],[0.22,"El-el-"],[0.39,"El-el-el-"],[0.49,"Eleven minutes of him."],[2.23,"him."]],"d":2.9,"m":"003211133111231134688888524765554699987644311799778632246654321000023345799975443110000","a":"lowres","f":"old/eleven"},"lamp":{"s":[[0.05,"The rest is lamp."],[1.96,"Lamp."],[2.8,"Lamp. Laaamp."]],"d":4.233,"m":"0026986579999657861233222221001258965543799964422101221100046543588998554221000222103544321336777877654332222110000002211110000","a":"lowres","f":"old/lamp"},"none":{"s":[[0.05,"None of us do."],[1.13,".od su fo enoN"],[2.16,"None of us do."]],"d":3.567,"m":"00479999644212222443124443211100000000111234431244322321344899986268999996453112322233320134443211110000000","a":"static","f":"old/none"},"nailed":{"s":[[0.05,"Nai-"],[0.25,"Nai-nai-"],[0.4,"Nai-nai-nai-"],[0.51,"Nai-nai-nai-nai-"],[0.75,"Nailed it."]],"d":1.6,"m":"017999637999698888400017999643322111100011100000","a":"slip","f":"old/nailed"},"who":{"s":[[0.05,"Who are"],[0.55,"Who are yooou?"],[2.01,"Who?"]],"d":2.3,"m":"001389977875444329998765323468899996555432222222221111100000026875100","a":"mosh","f":"old/who"},"savor":{"s":[[0.05,"I'm"],[2.11,"I'm saaavoring"],[3.44,"I'm saaavoring it."]],"d":4.0,"m":"013321000000000000000000000000000000000000000000000001479999879654224444434898767543321112433321111111146566554200230000","a":"lag","f":"old/savor"},"vote":{"s":[[0.05,"We took a vote."],[1.17,"It was close."]],"d":2.7,"m":"002455524567313675329998632221000001466411233454457762034279999532211344554442000","a":"mosh","f":"old/vote"},"close":{"s":[[0.05,"It was"],[0.6,"It was clo-"],[0.73,"It was clo-clo-"],[0.85,"It was clo-clo-clo-"],[0.95,"It was clo-clo-clo-clo-"],[1.14,"It was close."]],"d":2.433,"m":"0169851135667657873467546546657610134555410154369999975322111233443321000","a":"smear","f":"old/close"},"website":{"s":[[0.05,"It's a website."],[1.46,"Web-"],[1.65,"Web-web-"],[1.84,"Web-web-web-"],[1.96,"Website."]],"d":2.933,"m":"0025996236646887548876422257765575332211100056698866898766986699995323588765754332111000","a":"static","f":"old/website"},"loop":{"s":[[0.05,"I loop."],[0.87,"I loop. I loop."],[1.69,"I loop. I loop. I loop."],[2.44,"I loop."]],"d":3.7,"m":"002259876665898532100111101237976666699643100111100238866669953101111000002236997656665699974422100011111000000","a":"lag","f":"old/loop"},"arms":{"s":[[0.05,"I don't have arms."],[2.11,"I don't have .smra"]],"d":3.3,"m":"004699988647986666411123477776322310467776543334332111110012321033111112223445545678999951143356400","a":"melt","f":"old/arms"},"middle":{"s":[[0.05,"Were we in the"],[0.88,"Were we in the middle"],[1.28,"Were we in the middle middle"],[1.68,"Were we in the middle middle middle"],[2.14,"Were we in the middle middle middle of something?"]],"d":3.3,"m":"005899976457788865555545664678885477543678885477543678888437854479987764359998975433348654332210000","a":"slip","f":"old/middle"},"talking":{"s":[[0.05,"I kept talking."],[1.49,"I kept talking. Talking."],[2.52,"I kept talking. Talking. Talking."]],"d":3.9,"m":"003798863102334997100023379753212234321111002994100013269865321122332211110289611000022237865432100212322111111000000","a":"smear","f":"old/talking"},"receipt":{"s":[[0.05,"There's no"],[0.55,"There's no no"],[0.89,"There's no no no"],[1.19,"There's no no no no"],[1.46,"There's no no no no receipt."]],"d":2.167,"m":"00246534489998532336999753223799863224799742996465466669963310000","a":"lowres","f":"old/receipt"},"same":{"s":[[0.05,"Same."],[0.76,"Same. Same."],[1.55,"Same. Same. Saaame."]],"d":3.0,"m":"001246689995433321000000124658999644323211000001112344443689798654432222221111000000000000","a":"lag","f":"old/same"},"looked":{"s":[[0.05,"I looked."],[1.19,".dekool"],[1.94,"I looked."]],"d":3.367,"m":"00246999975654456753210110034332100013443001101237975558875346899998656644455664321000100034332210000","a":"slip","f":"old/looked"},"huh":{"s":[[0.05,"Huh."],[0.58,"Huh. Huh."],[1.0,"Huh. Huh. Huh."],[1.69,"Okay."]],"d":2.533,"m":"0001499641100000001189631000000011699752110000000003665431023246555545420000","a":"mosh","f":"old/huh"},"vibes":{"s":[[0.05,"Good vibes only."],[1.49,"Only."],[2.04,"Only. Only."],[2.69,"Only. Only. Only."]],"d":3.633,"m":"0037999752249997765543247751245544433443331002599887666786542126998877656787654212369998877665667876655310000","a":"melt","f":"old/vibes"},"zh-round":{"s":[[0.08,"今"],[0.26,"今天"],[0.44,"今天的"],[0.63,"今天的圆"],[0.81,"今天的圆圈"],[0.99,"今天的圆圈好"],[1.18,"今天的圆圈好圆"],[1.36,"今天的圆圈好圆啊！"]],"d":1.767,"m":"00125887438877876999753688877999789986667777652000000","a":"spin","l":"zh-Hans","f":"lang/zh-round"},"zh-eaten":{"s":[[0.08,"你"],[0.26,"你吃"],[0.44,"你吃了"],[0.62,"你吃了吗？"],[0.8,"你吃了吗？我"],[1.31,"你吃了吗？我没"],[1.49,"你吃了吗？我没有"],[1.67,"你吃了吗？我没有肚"],[1.85,"你吃了吗？我没有肚子！"]],"d":2.233,"m":"0016873354787997567777642000000000367457988998238989633699974200000","a":"melt","l":"zh-Hans","f":"lang/zh-eaten"},"zh-speak":{"s":[[0.08,"我"],[0.26,"我会"],[0.44,"我会说"],[0.61,"我会说中"],[0.79,"我会说中文"],[0.97,"我会说中文吗？"],[1.45,"我会说中文吗？好"],[1.62,"我会说中文吗？好像"],[1.8,"我会说中文吗？好像会！"]],"d":2.2,"m":"002686259853785278666886567776531000000015875368764179999852100000","a":"eyes","l":"zh-Hans","f":"lang/zh-speak"},"zh-hair":{"s":[[0.08,"我"],[0.25,"我的"],[0.42,"我的头"],[0.58,"我的头发"],[0.75,"我的头发很"],[0.92,"我的头发很好，"],[1.08,"我的头发很好，谢"],[1.25,"我的头发很好，谢谢！"]],"d":1.633,"m":"0026747622798369976999857987433898434899753100000","a":"static","l":"zh-Hans","f":"lang/zh-hair"},"zh-neck":{"s":[[0.08,"请"],[0.26,"请稍"],[0.43,"请稍等，"],[0.61,"请稍等，我"],[0.78,"请稍等，我在"],[1.26,"请稍等，我在找"],[1.44,"请稍等，我在找我"],[1.61,"请稍等，我在找我的"],[1.79,"请稍等，我在找我的脖"],[1.96,"请稍等，我在找我的脖子。"]],"d":2.367,"m":"00133788646999627998765420000000025635982489989858524777743477752000000","a":"slip","l":"zh-Hans","f":"lang/zh-neck"},"zh-tuesday":{"s":[[0.08,"太"],[0.26,"太好"],[0.44,"太好了！"],[0.62,"太好了！又"],[1.06,"太好了！又是"],[1.24,"太好了！又是星"],[1.42,"太好了！又是星期"],[1.6,"太好了！又是星期二！"]],"d":2.0,"m":"001389864699989997410000000488743465346674325789999753100000","a":"mosh","l":"zh-Hans","f":"lang/zh-tuesday"},"zh-found":{"s":[[0.08,"恭"],[0.25,"恭喜"],[0.42,"恭喜你，"],[0.59,"恭喜你，找"],[1.0,"恭喜你，找到"],[1.17,"恭喜你，找到我"],[1.34,"恭喜你，找到我了！"]],"d":1.733,"m":"0028888534777889874200000003899659998899889863100000","a":"boxes","l":"zh-Hans","f":"lang/zh-found"},"zh-slow":{"s":[[0.08,"慢"],[0.25,"慢慢"],[0.42,"慢慢来，"],[0.59,"慢慢来，我"],[1.07,"慢慢来，我哪"],[1.24,"慢慢来，我哪儿"],[1.41,"慢慢来，我哪儿也"],[1.58,"慢慢来，我哪儿也不"],[1.75,"慢慢来，我哪儿也不去。"]],"d":2.133,"m":"0014899778887788999986410000000047767889999972265233589863100000","a":"lag","l":"zh-Hans","f":"lang/zh-slow"},"zh-worry":{"s":[[0.08,"别"],[0.25,"别担"],[0.42,"别担心，"],[0.6,"别担心，我"],[1.06,"别担心，我也"],[1.23,"别担心，我也不"],[1.4,"别担心，我也不知"],[1.58,"别担心，我也不知道！"]],"d":1.967,"m":"00269847988753478876553100000001578997237524646999864100000","a":"lowres","l":"zh-Hans","f":"lang/zh-worry"},"es-round":{"s":[[0.08,"¡"],[0.08,"¡H"],[0.15,"¡Ho"],[0.21,"¡Hoy "],[0.28,"¡Hoy t"],[0.35,"¡Hoy to"],[0.42,"¡Hoy tod"],[0.48,"¡Hoy todo "],[0.55,"¡Hoy todo s"],[0.62,"¡Hoy todo sa"],[0.69,"¡Hoy todo sal"],[0.75,"¡Hoy todo sali"],[0.82,"¡Hoy todo salió "],[0.89,"¡Hoy todo salió r"],[0.96,"¡Hoy todo salió re"],[1.02,"¡Hoy todo salió red"],[1.09,"¡Hoy todo salió redo"],[1.16,"¡Hoy todo salió redon"],[1.23,"¡Hoy todo salió redond"],[1.29,"¡Hoy todo salió redondo!"]],"d":1.567,"m":"00169873005999478425655687447736775446753100000","a":"spin","l":"es","f":"lang/es-round"},"it-head":{"s":[[0.08,"H"],[0.15,"Ho "],[0.21,"Ho l"],[0.28,"Ho la "],[0.35,"Ho la t"],[0.42,"Ho la te"],[0.48,"Ho la tes"],[0.55,"Ho la test"],[0.62,"Ho la testa "],[0.68,"Ho la testa s"],[0.75,"Ho la testa su"],[0.82,"Ho la testa sul"],[0.89,"Ho la testa sull"],[0.95,"Ho la testa sulle "],[1.02,"Ho la testa sulle s"],[1.09,"Ho la testa sulle sp"],[1.15,"Ho la testa sulle spa"],[1.22,"Ho la testa sulle spal"],[1.29,"Ho la testa sulle spall"],[1.35,"Ho la testa sulle spalle! "],[1.42,"Ho la testa sulle spalle! B"],[1.49,"Ho la testa sulle spalle! Be', "],[1.56,"Ho la testa sulle spalle! Be', h"],[1.62,"Ho la testa sulle spalle! Be', ho "],[1.69,"Ho la testa sulle spalle! Be', ho l"],[1.76,"Ho la testa sulle spalle! Be', ho la "],[1.82,"Ho la testa sulle spalle! Be', ho la t"],[1.89,"Ho la testa sulle spalle! Be', ho la te"],[1.96,"Ho la testa sulle spalle! Be', ho la tes"],[2.03,"Ho la testa sulle spalle! Be', ho la test"],[2.09,"Ho la testa sulle spalle! Be', ho la testa."]],"d":2.367,"m":"00379999618973278434589531089887776337987534677751589973331167643100000","a":"slip","l":"it","f":"lang/it-head"},"fr-roll":{"s":[[0.08,"Ç"],[0.13,"Ça "],[0.19,"Ça r"],[0.24,"Ça ro"],[0.3,"Ça rou"],[0.35,"Ça roul"],[0.41,"Ça roule ! "],[0.46,"Ça roule ! M"],[0.68,"Ça roule ! Mo"],[0.73,"Ça roule ! Moi "],[0.79,"Ça roule ! Moi a"],[0.84,"Ça roule ! Moi au"],[0.89,"Ça roule ! Moi aus"],[0.95,"Ça roule ! Moi auss"],[1.0,"Ça roule ! Moi aussi, "],[1.06,"Ça roule ! Moi aussi, p"],[1.11,"Ça roule ! Moi aussi, pa"],[1.17,"Ça roule ! Moi aussi, par"],[1.22,"Ça roule ! Moi aussi, parf"],[1.28,"Ça roule ! Moi aussi, parfo"],[1.33,"Ça roule ! Moi aussi, parfoi"],[1.39,"Ça roule ! Moi aussi, parfois."]],"d":1.667,"m":"00126886999976410002578897433562155211377642000000","a":"spin","l":"fr","f":"lang/fr-roll"}};
+const GX={"eleven":{"s":[[0.05,"El-"],[0.22,"El-el-"],[0.39,"El-el-el-"],[0.49,"Eleven minutes of him."],[2.23,"him."]],"d":2.9,"m":"003211133111231134688888524765554699987644311799778632246654321000023345799975443110000","a":"lowres","f":"old/eleven"},"lamp":{"s":[[0.05,"The rest is lamp."],[1.96,"Lamp."],[2.8,"Lamp. Laaamp."]],"d":4.233,"m":"0026986579999657861233222221001258965543799964422101221100046543588998554221000222103544321336777877654332222110000002211110000","a":"lowres","f":"old/lamp"},"none":{"s":[[0.05,"None of us do."],[1.13,".od su fo enoN"],[2.16,"None of us do."]],"d":3.567,"m":"00479999644212222443124443211100000000111234431244322321344899986268999996453112322233320134443211110000000","a":"static","f":"old/none"},"nailed":{"s":[[0.05,"Nai-"],[0.25,"Nai-nai-"],[0.4,"Nai-nai-nai-"],[0.51,"Nai-nai-nai-nai-"],[0.75,"Nailed it."]],"d":1.6,"m":"017999637999698888400017999643322111100011100000","a":"slip","f":"old/nailed"},"who":{"s":[[0.05,"Who are"],[0.55,"Who are yooou?"],[2.01,"Who?"]],"d":2.3,"m":"001389977875444329998765323468899996555432222222221111100000026875100","a":"mosh","f":"old/who"},"savor":{"s":[[0.05,"I'm"],[2.11,"I'm saaavoring"],[3.44,"I'm saaavoring it."]],"d":4.0,"m":"013321000000000000000000000000000000000000000000000001479999879654224444434898767543321112433321111111146566554200230000","a":"lag","f":"old/savor"},"vote":{"s":[[0.05,"We took a vote."],[1.17,"It was close."]],"d":2.7,"m":"002455524567313675329998632221000001466411233454457762034279999532211344554442000","a":"mosh","f":"old/vote"},"close":{"s":[[0.05,"It was"],[0.6,"It was clo-"],[0.73,"It was clo-clo-"],[0.85,"It was clo-clo-clo-"],[0.95,"It was clo-clo-clo-clo-"],[1.14,"It was close."]],"d":2.433,"m":"0169851135667657873467546546657610134555410154369999975322111233443321000","a":"smear","f":"old/close"},"website":{"s":[[0.05,"It's a website."],[1.46,"Web-"],[1.65,"Web-web-"],[1.84,"Web-web-web-"],[1.96,"Website."]],"d":2.933,"m":"0025996236646887548876422257765575332211100056698866898766986699995323588765754332111000","a":"static","f":"old/website"},"loop":{"s":[[0.05,"I loop."],[0.87,"I loop. I loop."],[1.69,"I loop. I loop. I loop."],[2.44,"I loop."]],"d":3.7,"m":"002259876665898532100111101237976666699643100111100238866669953101111000002236997656665699974422100011111000000","a":"lag","f":"old/loop"},"arms":{"s":[[0.05,"I don't have arms."],[2.11,"I don't have .smra"]],"d":3.3,"m":"004699988647986666411123477776322310467776543334332111110012321033111112223445545678999951143356400","a":"melt","f":"old/arms"},"middle":{"s":[[0.05,"Were we in the"],[0.88,"Were we in the middle"],[1.28,"Were we in the middle middle"],[1.68,"Were we in the middle middle middle"],[2.14,"Were we in the middle middle middle of something?"]],"d":3.3,"m":"005899976457788865555545664678885477543678885477543678888437854479987764359998975433348654332210000","a":"slip","f":"old/middle"},"talking":{"s":[[0.05,"I kept talking."],[1.49,"I kept talking. Talking."],[2.52,"I kept talking. Talking. Talking."]],"d":3.9,"m":"003798863102334997100023379753212234321111002994100013269865321122332211110289611000022237865432100212322111111000000","a":"smear","f":"old/talking"},"receipt":{"s":[[0.05,"There's no"],[0.55,"There's no no"],[0.89,"There's no no no"],[1.19,"There's no no no no"],[1.46,"There's no no no no receipt."]],"d":2.167,"m":"00246534489998532336999753223799863224799742996465466669963310000","a":"lowres","f":"old/receipt"},"same":{"s":[[0.05,"Same."],[0.76,"Same. Same."],[1.55,"Same. Same. Saaame."]],"d":3.0,"m":"001246689995433321000000124658999644323211000001112344443689798654432222221111000000000000","a":"lag","f":"old/same"},"looked":{"s":[[0.05,"I looked."],[1.19,".dekool"],[1.94,"I looked."]],"d":3.367,"m":"00246999975654456753210110034332100013443001101237975558875346899998656644455664321000100034332210000","a":"slip","f":"old/looked"},"huh":{"s":[[0.05,"Huh."],[0.58,"Huh. Huh."],[1.0,"Huh. Huh. Huh."],[1.69,"Okay."]],"d":2.533,"m":"0001499641100000001189631000000011699752110000000003665431023246555545420000","a":"mosh","f":"old/huh"},"vibes":{"s":[[0.05,"Good vibes only."],[1.49,"Only."],[2.04,"Only. Only."],[2.69,"Only. Only. Only."]],"d":3.633,"m":"0037999752249997765543247751245544433443331002599887666786542126998877656787654212369998877665667876655310000","a":"melt","f":"old/vibes"},"zh-round":{"s":[[0.08,"今"],[0.26,"今天"],[0.44,"今天的"],[0.63,"今天的圆"],[0.81,"今天的圆圈"],[0.99,"今天的圆圈好"],[1.18,"今天的圆圈好圆"],[1.36,"今天的圆圈好圆啊！"]],"d":1.767,"m":"00125887438877876999753688877999789986667777652000000","a":"spin","l":"zh-Hans","f":"lang/zh-round"},"zh-eaten":{"s":[[0.08,"你"],[0.26,"你吃"],[0.44,"你吃了"],[0.62,"你吃了吗？"],[0.8,"你吃了吗？我"],[1.31,"你吃了吗？我没"],[1.49,"你吃了吗？我没有"],[1.67,"你吃了吗？我没有肚"],[1.85,"你吃了吗？我没有肚子！"]],"d":2.233,"m":"0016873354787997567777642000000000367457988998238989633699974200000","a":"melt","l":"zh-Hans","f":"lang/zh-eaten"},"zh-speak":{"s":[[0.08,"我"],[0.26,"我会"],[0.44,"我会说"],[0.61,"我会说中"],[0.79,"我会说中文"],[0.97,"我会说中文吗？"],[1.45,"我会说中文吗？好"],[1.62,"我会说中文吗？好像"],[1.8,"我会说中文吗？好像会！"]],"d":2.2,"m":"002686259853785278666886567776531000000015875368764179999852100000","a":"eyes","l":"zh-Hans","f":"lang/zh-speak"},"zh-hair":{"s":[[0.08,"我"],[0.25,"我的"],[0.42,"我的头"],[0.58,"我的头发"],[0.75,"我的头发很"],[0.92,"我的头发很好，"],[1.08,"我的头发很好，谢"],[1.25,"我的头发很好，谢谢！"]],"d":1.633,"m":"0026747622798369976999857987433898434899753100000","a":"static","l":"zh-Hans","f":"lang/zh-hair"},"zh-neck":{"s":[[0.08,"请"],[0.26,"请稍"],[0.43,"请稍等，"],[0.61,"请稍等，我"],[0.78,"请稍等，我在"],[1.26,"请稍等，我在找"],[1.44,"请稍等，我在找我"],[1.61,"请稍等，我在找我的"],[1.79,"请稍等，我在找我的脖"],[1.96,"请稍等，我在找我的脖子。"]],"d":2.367,"m":"00133788646999627998765420000000025635982489989858524777743477752000000","a":"slip","l":"zh-Hans","f":"lang/zh-neck"},"zh-tuesday":{"s":[[0.08,"太"],[0.26,"太好"],[0.44,"太好了！"],[0.62,"太好了！又"],[1.06,"太好了！又是"],[1.24,"太好了！又是星"],[1.42,"太好了！又是星期"],[1.6,"太好了！又是星期二！"]],"d":2.0,"m":"001389864699989997410000000488743465346674325789999753100000","a":"mosh","l":"zh-Hans","f":"lang/zh-tuesday"},"zh-found":{"s":[[0.08,"恭"],[0.25,"恭喜"],[0.42,"恭喜你，"],[0.59,"恭喜你，找"],[1.0,"恭喜你，找到"],[1.17,"恭喜你，找到我"],[1.34,"恭喜你，找到我了！"]],"d":1.733,"m":"0028888534777889874200000003899659998899889863100000","a":"boxes","l":"zh-Hans","f":"lang/zh-found"},"zh-slow":{"s":[[0.08,"慢"],[0.25,"慢慢"],[0.42,"慢慢来，"],[0.59,"慢慢来，我"],[1.07,"慢慢来，我哪"],[1.24,"慢慢来，我哪儿"],[1.41,"慢慢来，我哪儿也"],[1.58,"慢慢来，我哪儿也不"],[1.75,"慢慢来，我哪儿也不去。"]],"d":2.133,"m":"0014899778887788999986410000000047767889999972265233589863100000","a":"lag","l":"zh-Hans","f":"lang/zh-slow"},"zh-worry":{"s":[[0.08,"别"],[0.25,"别担"],[0.42,"别担心，"],[0.6,"别担心，我"],[1.06,"别担心，我也"],[1.23,"别担心，我也不"],[1.4,"别担心，我也不知"],[1.58,"别担心，我也不知道！"]],"d":1.967,"m":"00269847988753478876553100000001578997237524646999864100000","a":"lowres","l":"zh-Hans","f":"lang/zh-worry"},"es-round":{"s":[[0.08,"¡"],[0.08,"¡H"],[0.15,"¡Ho"],[0.21,"¡Hoy "],[0.28,"¡Hoy t"],[0.35,"¡Hoy to"],[0.42,"¡Hoy tod"],[0.48,"¡Hoy todo "],[0.55,"¡Hoy todo s"],[0.62,"¡Hoy todo sa"],[0.69,"¡Hoy todo sal"],[0.75,"¡Hoy todo sali"],[0.82,"¡Hoy todo salió "],[0.89,"¡Hoy todo salió r"],[0.96,"¡Hoy todo salió re"],[1.02,"¡Hoy todo salió red"],[1.09,"¡Hoy todo salió redo"],[1.16,"¡Hoy todo salió redon"],[1.23,"¡Hoy todo salió redond"],[1.29,"¡Hoy todo salió redondo!"]],"d":1.567,"m":"00169873005999478425655687447736775446753100000","a":"spin","l":"es","f":"lang/es-round"},"it-head":{"s":[[0.08,"H"],[0.15,"Ho "],[0.21,"Ho l"],[0.28,"Ho la "],[0.35,"Ho la t"],[0.42,"Ho la te"],[0.48,"Ho la tes"],[0.55,"Ho la test"],[0.62,"Ho la testa "],[0.68,"Ho la testa s"],[0.75,"Ho la testa su"],[0.82,"Ho la testa sul"],[0.89,"Ho la testa sull"],[0.95,"Ho la testa sulle "],[1.02,"Ho la testa sulle s"],[1.09,"Ho la testa sulle sp"],[1.15,"Ho la testa sulle spa"],[1.22,"Ho la testa sulle spal"],[1.29,"Ho la testa sulle spall"],[1.35,"Ho la testa sulle spalle! "],[1.42,"Ho la testa sulle spalle! B"],[1.49,"Ho la testa sulle spalle! Be', "],[1.56,"Ho la testa sulle spalle! Be', h"],[1.62,"Ho la testa sulle spalle! Be', ho "],[1.69,"Ho la testa sulle spalle! Be', ho l"],[1.76,"Ho la testa sulle spalle! Be', ho la "],[1.82,"Ho la testa sulle spalle! Be', ho la t"],[1.89,"Ho la testa sulle spalle! Be', ho la te"],[1.96,"Ho la testa sulle spalle! Be', ho la tes"],[2.03,"Ho la testa sulle spalle! Be', ho la test"],[2.09,"Ho la testa sulle spalle! Be', ho la testa."]],"d":2.367,"m":"00379999618973278434589531089887776337987534677751589973331167643100000","a":"slip","l":"it","f":"lang/it-head"},"fr-roll":{"s":[[0.08,"Ç"],[0.13,"Ça "],[0.19,"Ça r"],[0.24,"Ça ro"],[0.3,"Ça rou"],[0.35,"Ça roul"],[0.41,"Ça roule ! "],[0.46,"Ça roule ! M"],[0.68,"Ça roule ! Mo"],[0.73,"Ça roule ! Moi "],[0.79,"Ça roule ! Moi a"],[0.84,"Ça roule ! Moi au"],[0.89,"Ça roule ! Moi aus"],[0.95,"Ça roule ! Moi auss"],[1.0,"Ça roule ! Moi aussi, "],[1.06,"Ça roule ! Moi aussi, p"],[1.11,"Ça roule ! Moi aussi, pa"],[1.17,"Ça roule ! Moi aussi, par"],[1.22,"Ça roule ! Moi aussi, parf"],[1.28,"Ça roule ! Moi aussi, parfo"],[1.33,"Ça roule ! Moi aussi, parfoi"],[1.39,"Ça roule ! Moi aussi, parfois."]],"d":1.667,"m":"00126886999976410002578897433562155211377642000000","a":"spin","l":"fr","f":"lang/fr-roll"},"page":{"s":[[0.05,"It's a"],[0.32,"It's a pa-"],[0.49,"It's a pa-pa-"],[0.66,"It's a pa-pa-pa-"],[0.79,"It's a pa-pa-pa-pa-"],[1.03,"It's a page."]],"d":1.933,"m":"0027556620489974899748996895000177567514798666422332100000","a":"static","f":"old/page"},"inside":{"s":[[0.05,"I'm inside."],[0.93,".edisni m'I"],[1.81,"I'm inside."]],"d":2.967,"m":"00289998975655787556653221000122356655787556579899982002699898986544447876556665322100000","a":"mosh","f":"old/inside"},"hold":{"s":[[0.05,"Please hold."],[1.01,"Please hold. Hold."],[1.68,"Please hold. Hold. Hooold."]],"d":2.967,"m":"00249999764477899988864221000003798888987876211000013345544444544556666665532101110000000","a":"lag","f":"old/hold"},"normal":{"s":[[0.05,"This is"],[0.37,"This is nor-"],[0.57,"This is nor-nor-"],[0.76,"This is nor-nor-nor-"],[1.05,"This is normal."],[2.05,"This is normal. Normaaal."]],"d":3.433,"m":"0039988789737989977899878899500059998899888987897677665333100024588787766666533434544432222222111000000","a":"smear","f":"old/normal"},"de-corners":{"s":[[0.08,"A"],[0.14,"Al"],[0.2,"All"],[0.25,"Alle"],[0.31,"Alles "],[0.37,"Alles i"],[0.43,"Alles is"],[0.49,"Alles ist "],[0.54,"Alles ist r"],[0.6,"Alles ist ru"],[0.66,"Alles ist run"],[0.72,"Alles ist rund. "],[0.78,"Alles ist rund. S"],[1.14,"Alles ist rund. So"],[1.2,"Alles ist rund. Sog"],[1.26,"Alles ist rund. Soga"],[1.32,"Alles ist rund. Sogar "],[1.38,"Alles ist rund. Sogar d"],[1.43,"Alles ist rund. Sogar di"],[1.49,"Alles ist rund. Sogar die "],[1.55,"Alles ist rund. Sogar die E"],[1.61,"Alles ist rund. Sogar die Ec"],[1.67,"Alles ist rund. Sogar die Eck"],[1.72,"Alles ist rund. Sogar die Ecke"],[1.78,"Alles ist rund. Sogar die Ecken."]],"d":2.067,"m":"00279899635642347998654111000000002376599966875772025542110000","a":"spin","l":"de","f":"lang/de-corners"},"fr-closed":{"s":[[0.08,"L"],[0.14,"Le "],[0.2,"Le m"],[0.26,"Le ma"],[0.32,"Le mar"],[0.38,"Le mard"],[0.44,"Le mardi "],[0.5,"Le mardi e"],[0.56,"Le mardi es"],[0.62,"Le mardi est "],[0.68,"Le mardi est f"],[0.74,"Le mardi est fe"],[0.8,"Le mardi est fer"],[0.86,"Le mardi est ferm"],[0.92,"Le mardi est fermé."]],"d":1.2,"m":"003787799874579984217976665532000000","a":"slip","l":"fr","f":"lang/fr-closed"},"it-behind":{"s":[[0.08,"D"],[0.14,"Di"],[0.19,"Die"],[0.25,"Diet"],[0.3,"Dietr"],[0.36,"Dietro "],[0.41,"Dietro c'"],[0.47,"Dietro c'è "],[0.53,"Dietro c'è u"],[0.58,"Dietro c'è un "],[0.64,"Dietro c'è un a"],[0.69,"Dietro c'è un al"],[0.75,"Dietro c'è un alt"],[0.8,"Dietro c'è un altr"],[0.86,"Dietro c'è un altro "],[0.92,"Dietro c'è un altro d"],[0.97,"Dietro c'è un altro di"],[1.03,"Dietro c'è un altro die"],[1.08,"Dietro c'è un altro diet"],[1.14,"Dietro c'è un altro dietr"],[1.19,"Dietro c'è un altro dietro."]],"d":1.467,"m":"00289936883368887899524674579995134543100000","a":"melt","l":"it","f":"lang/it-behind"},"es-blue":{"s":[[0.08,"H"],[0.14,"Ha"],[0.2,"Hay "],[0.26,"Hay o"],[0.32,"Hay ot"],[0.38,"Hay otr"],[0.44,"Hay otro "],[0.5,"Hay otro a"],[0.56,"Hay otro az"],[0.61,"Hay otro azu"],[0.67,"Hay otro azul "],[0.73,"Hay otro azul d"],[0.79,"Hay otro azul de"],[0.85,"Hay otro azul deb"],[0.91,"Hay otro azul deba"],[0.97,"Hay otro azul debaj"],[1.03,"Hay otro azul debajo."]],"d":1.3,"m":"001689999625885325876476455421233100000","a":"lowres","l":"es","f":"lang/es-blue"}};
 const G={n:0,gap:1,kind:'',used:[],next:null};
 {const c=document.createElement('style');c.textContent='#say.gx span{color:#8ff5cf;text-shadow:.07em 0 #ff4f8b99,-.07em 0 #4f9dff99}#say:lang(zh) span{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}';document.head.appendChild(c)}
 function gxPick(){const snd=V.on&&V.ctx,ids=k=>Object.keys(GX).filter(i=>!!GX[i].l===(k==='lang')&&(!snd||GX[i].f)),k=any(['old','old','lang','lang','stut','stut','skip','skip','slow','fast'].filter(k=>k!==G.kind&&(k.length>4||k==='slow'||k==='fast'||k==='stut'||k==='skip'||ids(k).length)));
@@ -656,7 +787,7 @@ let bag=[],jokes=[],since=0,met=false,greeted=false;let seen=0;try{seen=+localSt
 const pick=()=>{if(!met){met=true;return seen?AGAIN[(seen-1)%AGAIN.length]:INTRO[0]}const mixUp=a=>a.slice().sort(()=>Math.random()-.5);if(LK.self&&met)return old1();if(++LK.d>1||Math.random()<.4){if(Math.random()<.6){LK.d=Math.random()<.3?1:0;if(!LK.qbag.length)LK.qbag=mixUp(OFF);return LK.qbag.pop()}if(Math.random()<.75){if(!LK.wbag.length)LK.wbag=mixUp(ODD);return LK.wbag.pop()}if(!LK.dbag.length)LK.dbag=mixUp(DEAD);return LK.dbag.pop()}if(!bag.length)bag=[...mixUp([...LINES,...XMAS,...NEWYEAR,...CLOCK]),...(greeted?[]:mixUp(XMAS).slice(0,1))];greeted=true;if(++since>14&&Math.random()<.2){since=0;if(!jokes.length)jokes=mixUp([...JOKES,...(mo===11?["What do you call a snowman in July? ^A puddle! ^Still a great guy."]:[])]);return jokes.pop()}return bag.pop()}     // a joke is rare
 ;const any=a=>a[Math.random()*a.length|0];
 // things he does without being asked, in no order you can learn: [seconds, how often]
-const ACTS={apart:[1.6,2],spin:[1.7,2],back:[2.6,1],roll:[3,1],melt:[4.5,2],many:[5,2],drain:[7,2],etch:[8,1],stare:[4,2],close:[4.5,2],static:[3.4,2],peel:[5.5,2],crew:[8,2],hollow:[9,2],slip:[5,2],regen:[7.5,2],eyes:[7,2],boxes:[7.5,2],lag:[6.5,2],lowres:[5.5,2],mosh:[5,2],morph:[8.5,2],tiles:[14,2],fall:[13,2],words:[9,2],smear:[5,2],pair:[8.5,2],forget:[8,2],think:[5.5,2]};
+const ACTS={apart:[1.6,2],spin:[1.7,2],back:[2.6,1],roll:[3,1],melt:[4.5,2],many:[5,2],drain:[7,2],etch:[8,1],stare:[4,2],close:[4.5,2],static:[3.4,2],peel:[5.5,2],crew:[8,2],hollow:[9,2],slip:[5,2],regen:[7.5,2],eyes:[7,2],boxes:[7.5,2],lag:[6.5,2],lowres:[5.5,2],mosh:[5,2],morph:[8.5,2],tiles:[14,2],fall:[13,2],words:[9,2],smear:[5,2],pair:[8.5,2],forget:[8,2],think:[5.5,2],scan:[7.5,2],orbit:[8,2]};
 let lastAct='';
 function act(n){if(calm)return;if(!n){const p=Object.keys(ACTS).filter(k=>k!==lastAct).flatMap(k=>Array(ACTS[k][1]).fill(k));n=any(p)}
   lastAct=n;st.act={n,t:0,d:ACTS[n][0]*(.8+Math.random()*.5),dir:Math.random()<.5?-1:1};if(n==='apart'){st.gl=1;st.spin=0}else if(n!=='stare'&&n!=='close')st.gl=Math.max(st.gl,.45)}
@@ -702,7 +833,7 @@ function nextClip(){let first=false;while(NW.i>=NW.list.length){const k=NW.plan.
   if(V.on)NW.list.slice(NW.i,NW.i+6).forEach(x=>fetchLine(x.replace('\n','')));return true}
 function endNews(){const q=NW.q;if(!q)return;NW.q=null;NW.plan=[];NW.list=[];NW.wx=null;if(NW.stop)NW.stop.abort();if(st.talk===q){hush();st.talk=null;$('say').className='';st.next=st.clock+2.5+Math.random()*3}}
 addEventListener('pointerdown',endNews,true);vb.addEventListener('click',endNews,true);document.addEventListener('visibilitychange',()=>{if(document.hidden)endNews()});
-function newsStep(dt,radio){if(NW.q&&(radio||st.talk!==NW.q))endNews();if(NW.q){st.wait=Math.max(st.wait,4);st.you=Math.max(st.you,.3)}
+function newsStep(dt,radio){if(NW.q&&(radio||calm||st.talk!==NW.q))endNews();if(NW.q){st.wait=Math.max(st.wait,4);st.you=Math.max(st.you,.3)}
   else if(!calm&&!radio&&st.clock>NW.at&&!st.talk&&!st.line&&st.sleep<.2&&st.clock-st.last<60)news();
   NW.show=cl(NW.show+dt*(NW.q?1.6:-2.6),0,1);if(NW.show>0)ticker(dt);else if(NW.ring)NW.ring.visible=false}
 // a ribbon of type that turns around him while the news is on: part of the picture, gone when the news is
@@ -713,7 +844,11 @@ float k=texture2D(tx,vec2(x,u.y)).r,e=step(.44,abs(u.y-.5));vec3 m=vec3(.561,.96
   if(NW.tag!==NW.drawn){NW.drawn=NW.tag;const g=NW.cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,2048,64);g.fillStyle='#fff';g.font='700 42px system-ui,-apple-system,"Segoe UI",sans-serif';g.textBaseline='middle';g.textAlign='center';const n=Math.max(1,Math.floor(2048/(g.measureText(NW.tag).width+110)));for(let i=0;i<n;i++){g.fillText(NW.tag,(i+.5)*2048/n,34);g.fillRect(i*2048/n-14,29,28,6);if(!i)g.fillRect(2034,29,14,6)}
     NW.tx.needsUpdate=true;NW.U.off.value=n===1?.5:0}
   const R=Math.min(1.04,Math.tan(.2269)*cam.position.z*cam.aspect-.04),m=NW.ring;m.visible=true;m.scale.set(R,R*6.2832/32,R);m.position.set(0,-.89+root.position.y,0);m.rotation.set(-.1,0,.05*Math.sin(st.clock*.8));NW.U.show.value=ss(0,1,NW.show);NW.U.off.value+=.02*dt}
-let sharp=1,slow=0;                                         // drops sharpness if a device can't keep up
+let sharp=1;const PACE={n:-45,sum:0,spike:false,down:[],good:0,ups:0,held:false};                                         // drops sharpness if a device can't keep up
+function pace(ms){const P=PACE,D=P.down;if(ms>1500){P.n=-10;P.sum=0;return}if(P.n<0){P.n++;return}if(ms>(P.avg||20)*3&&!P.spike){P.spike=true;return}P.spike=false;P.sum+=Math.min(ms,200);if(++P.n<45)return;
+  const m=P.avg=P.sum/P.n,to=s=>{sharp=s;P.n=-20;P.good=0;size()};P.n=P.sum=0;
+  if(m>27){P.good=0;if(P.held)return;const a=D[D.length-2];if(a&&m>a[1]*.9){D.length-=2;P.held=true;to(a[0])}else if(sharp>.45){D.push([sharp,m]);to(sharp*.82)}}       // two steps down bought nothing: it isn't the pixels (a phone saving power runs at 30), so they go back
+  else if(m>18)P.good=0;else if(D.length&&++P.good>20&&P.ups<2){P.ups++;to(D.pop()[0])}}
 const tex=()=>{const x=new THREE.DataTexture(null,U.res.value.x,U.res.value.y,THREE.RGBFormat);x.minFilter=x.magFilter=THREE.LinearFilter;return x};
 function size(){const w=innerWidth,h=innerHeight,d=cl(devicePixelRatio||1,small?1.75:2,2.5)*sharp;ren.setPixelRatio(d);ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(6.7,4.5/cam.aspect);cam.setViewOffset(w,h,0,h*shift()/2,w,h);
   U.freq.value=cl(h/cam.position.z*2.17/4.1,30,84);U.res.value.set(Math.floor(w*d),Math.floor(h*d));for(const q of[U.prev,PU.cur,PU.old]){if(q.value)q.value.dispose();q.value=null}for(const n of['cur','a','b']){if(BL[n])BL[n].dispose();BL[n]=null}DU.big.value=d*1.15*Math.min(w,h)/760+.4;{const S=h/2/(.2309*cam.position.z),m=Math.min(w,h)/2;U.rb.value=Math.max(.84,1.2*S/m*(w<h?1.06:.99))}U.prev.value=tex()}
@@ -722,13 +857,17 @@ const zero=new THREE.Vector2(),on={slice:0,melt:0,echo:0,one:1,col:.9};
 addEventListener('resize',size);
 // how heavy each station is. The face lands on a beat when the bass is up, holds for a few, lets go, and comes back
 const HEAVY={liquid:1,breaks:1,synthwave:.8,spacesynth:.7,reyfm:.45},DF={v:0,to:0,on:false,end:0,at:4,lo:0,pk:0,b:0,big:1,sh:0};
-const FC={n:'',v:0,t:0,d:0,at:9+Math.random()*8,s:1,bag:[]};
+const FC={n:'',v:0,t:0,d:0,at:9+Math.random()*8,s:1,bag:[],lid:0,gx:0,rz:0},FD={oh:1.7,plain:4.5,brow:3,dead:5.2,doubt:3.8,aside:2.8,hm:2.4};
 function faces(dt){const free=!st.talk&&!st.act&&!SC.g&&!NW.q&&st.sleep<.2&&DF.v<.05&&!(st.fear||st.sincere||st.joy>.3)&&!(window.jtRadio&&window.jtRadio.on);
-  if(!FC.n){if((FC.at-=dt)<0&&free){if(!FC.bag.length)FC.bag=['brow','plain','brow','oh','plain'].sort(()=>Math.random()-.5);FC.n=FC.bag.pop();FC.t=0;FC.d=FC.n==='oh'?1.7:FC.n==='plain'?4.5:3;FC.s=Math.random()<.5?-1:1}}
-  else{FC.t+=dt;if(!free||FC.t>FC.d)FC.t=9e9}
+  if(!FC.n){if((FC.at-=dt)<0&&free){if(!FC.bag.length)FC.bag=['brow','dead','doubt','oh','aside','plain','hm','brow','dead'].sort(()=>Math.random()-.5);FC.n=FC.bag.pop();FC.t=0;FC.d=FD[FC.n];FC.s=Math.random()<.5?-1:1;FC.lid=FC.n==='dead'?.4:FC.n==='doubt'?.16:0;FC.gx=FC.n==='aside'?FC.s*.34:0;FC.rz=calm?0:FC.n==='doubt'?FC.s*.085:FC.n==='aside'?-FC.s*.03:0;if(FC.n==='dead')st.blink=1.6}}
+  else{FC.t+=dt;if(!free||FC.t>FC.d){if(FC.t<8e9&&free&&(FC.n==='dead'||FC.n==='aside'))st.blink=.02;FC.t=9e9}}
   const on=FC.n&&FC.t<9e8;FC.v+=((on?1:0)-FC.v)*Math.min(1,dt*(on?7:st.talk?14:5));if(FC.n&&!on&&FC.v<.004){FC.n='';FC.v=0;FC.at=7+Math.random()*9}
   const v=FC.v;if(!v)return;const g=U.smk.value,q=U.squint.value,b=U.brow.value,k=FC.n,up=FC.s,to=(p,x,y)=>p.set(mix(p.x,x,v),mix(p.y,y,v));U.smile.value*=1-v;
   if(k==='brow'){to(b,up<0?.062:-.022,up<0?-.022:.062);to(q,up<0?.02:.75,up<0?.75:.02);to(g,up<0?.42:.02,up<0?.02:.42);U.seal.value=Math.max(U.seal.value,v)}
+  else if(k==='dead'){to(b,-.012,-.012);to(q,.1,.1);to(g,-.16,-.16);U.seal.value=Math.max(U.seal.value,v)}                    // unimpressed
+  else if(k==='doubt'){to(b,up<0?.03:-.03,up<0?-.03:.03);to(q,up<0?.3:.6,up<0?.6:.3);to(g,up<0?-.4:-.05,up<0?-.05:-.4);U.seal.value=Math.max(U.seal.value,v)}    // not buying it
+  else if(k==='aside'){to(b,up<0?.03:-.004,up<0?-.004:.03);to(q,.15,.15);to(g,up<0?.12:-.1,up<0?-.1:.12);U.seal.value=Math.max(U.seal.value,v)}                 // did you see that
+  else if(k==='hm'){to(b,.03,.03);to(q,.05,.05);to(g,-.42,-.42);U.seal.value=Math.max(U.seal.value,v);if(!calm)st.pn+=.05*v*Math.sin(Math.min(1,FC.t/1.4)*Math.PI*2)**2}         // fair enough
   else if(k==='plain'){to(b,-.006,-.006);to(q,.12,.12);to(g,-.12,-.12);U.seal.value=Math.max(U.seal.value,v)}
   else{to(b,.034,.034);to(q,0,0);to(g,-.15,-.15);U.seal.value*=1-v;U.round.value=mix(U.round.value,.95,v);U.jaw.value=mix(U.jaw.value,.1,v)}}
 function dirt(dt,Q,on){const w=on&&Q.info?HEAVY[Q.info().station]||0:0,b=w?Math.floor(Q.beat):0;if(w>.6){if(st.talk)DF.tk=1;else if(DF.tk){DF.tk=0;st.next=Math.max(st.next,st.clock+18+Math.random()*16)}}if(!w||st.talk){DF.on=false;DF.at=b+2}
@@ -742,7 +881,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   if(away>6){mx=Math.sin(t*.4)*.5+Math.sin(t*.93)*.15;my=Math.sin(t*.27)*.25}
   st.you=Math.max(0,st.you-dt);if(st.you>0){mx*=.15;my=.02}
   if((st.sincere||0)>.5){st.you=Math.max(st.you,.2);st.sac=Math.max(st.sac,.3);st.sx*=.9;st.sy*=.9}
-  if((st.sac-=dt)<0){st.sac=.25+Math.random()*1.9;const far=Math.random()<.13?3.2:1;st.sx=(Math.random()-.5)*.075*far;st.sy=(Math.random()-.5)*.045*far;if((st.fear||0)>.3&&!calm){const h=Math.random()<.45;st.sx=h?0:(Math.random()<.5?-1:1)*(.14+.16*Math.random())*st.fear;st.sy=h?0:(Math.random()-.5)*.14*st.fear;if(h)st.you=.5}if(!st.talk&&Math.random()<.12)st.you=1.4}
+  if((st.sac-=dt)<0){st.sac=.25+Math.random()*1.9;const far=Math.random()<.13?3.2:1;st.sx=(Math.random()-.5)*.075*far;st.sy=(Math.random()-.5)*.045*far;if(far>1&&!st.fr&&!calm){st.vy+=st.sx*2.2;st.vp+=st.sy*1.6;if(Math.random()<.5)st.blink=Math.min(st.blink,.03)}if((st.fear||0)>.3&&!calm){const h=Math.random()<.45;st.sx=h?0:(Math.random()<.5?-1:1)*(.14+.16*Math.random())*st.fear;st.sy=h?0:(Math.random()-.5)*.14*st.fear;if(h)st.you=.5}if(!st.talk&&Math.random()<.12)st.you=1.4}
   // left alone long enough, he nods off
   const Q=window.jtRadio;if(Q)Q.tick(dt);newsStep(dt,Q&&Q.on);const M1=Q&&Q.on;if(M1&&V.src)hush();const N=M1?(st.N=Q.nod):st.N||{};st.mus+=((M1?1:0)-st.mus)*k(2);const bass=Q&&!calm?Q.bass*st.mus:0;
   if(M1&&Q.fresh&&!st.talk&&!calm){const l=Q.fresh;Q.fresh=null;st.next=t+1.2;st.line=l}else if(M1&&Q.fresh&&calm){st.line=Q.fresh;Q.fresh=null;st.next=t+1.2}
@@ -753,7 +892,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   if(st.hold<t){st.hold=t+9+Math.random()*16;if(!st.talk&&t>8){st.gl=Math.max(st.gl,.35);const m=any(['mosh','split','smear','slip','lod','']);if(m==='slip')st.tick=.5;else if(m==='lod')st.crush=.45;else if(m)fx[m]=1}}                        // a small slip now and then
   let open=-.04+.05*st.sleep,after=0,h=0,rd=0;
   if(st.talk&&st.talk.wait){if(t>st.talk.wait){st.talk.wait=0}st.talk.at=t}
-  if(st.talk){const q=st.talk,e=q.ev;h=q.h?1:0;if(q.v){if(V.src&&!(M1||document.hidden))q.at=t-(V.ctx.currentTime-q.v.t0);else{hush();q.v=null}}   // while he speaks, the sound is the clock
+  if(st.talk){const q=st.talk,e=q.ev;h=q.h?1:0;if(q.v){const ct=V.ctx.currentTime;if(ct!==q.v.ct){q.v.ct=ct;q.v.cs=t}if(V.src&&t-q.v.cs<.8&&!(M1||document.hidden))q.at=t-(V.ctx.currentTime-q.v.t0);else{hush();q.v=null}}   // while he speaks, the sound is the clock
    while(q.i+1<e.length&&e[q.i+1].t<=t-q.at){const v=e[++q.i];$('say').firstChild.textContent=(q.pre||'')+v.x;open=v.m;if(v.act)act(v.act);gxShow(v);
       if(v.g>st.gl)st.gl=v.g;if(v.g>=1&&st.spin>2)st.spin=0;if(v.g>=1){fx.split=1;fx.mosh=Math.max(fx.mosh,.7)}if(v.jerk){st.yaw+=v.jerk*.07;st.roll+=v.jerk*.05}if(v.gaze)st.you=1.3;
       if(v.beat){st.vp+=.12+Math.random()*.3;st.lift=Math.random()<.3?.05:st.lift*.5;if(Math.random()<.25)st.nod=(Math.random()-.5)*.22}}
@@ -763,8 +902,8 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   // head on a spring, with a little sway so it is never quite still
   const still=1-.85*(st.sn||0),swx=calm?0:still*(Math.sin(t*.61)*.035+Math.sin(t*1.37)*.012),swy=calm?0:still*Math.sin(t*.47+1)*.022;
   st.vy+=((cl(mx*.85,-.8,.8)*(1-st.sleep)+swx-st.yaw)*26-st.vy*7)*dt;st.yaw+=st.vy*dt;st.vp+=((cl(-my*.5,-.42,.42)*(1-st.sleep)+st.sleep*(.36+.03*Math.sin(t*1.5))+swy-st.pit)*26-st.vp*7)*dt;st.pit+=st.vp*dt;
-  st.roll+=(st.nod+st.sleep*.16+(calm?0:Math.sin(t*.5)*.03)-st.roll)*k(4);
-  st.ex+=(cl(mx*.9-st.yaw*.55,-.42,.42)+st.sx-st.ex)*k(26);st.ey+=(cl(-my*.6-st.pit*.55,-.28,.28)+st.sy-st.ey)*k(26);
+  st.roll+=(st.nod+st.sleep*.16+(calm?0:Math.sin(t*.5)*.03)+FC.rz*FC.v-st.roll)*k(4);
+  st.ex+=(cl(mx*.9-st.yaw*.55,-.42,.42)+st.sx+FC.gx*FC.v-st.ex)*k(26);st.ey+=(cl(-my*.6-st.pit*.55,-.28,.28)+st.sy-st.ey)*k(26);
   U.jaw.value+=(open-U.jaw.value)*k(20);U.round.value+=(rd-U.round.value)*k(14);st.react+=(after-st.react)*k(6);U.smile.value=.1*st.react;
   {const q=st.talk,e=q&&q.ev;if(q&&q.pb===undefined){q.pb=-1;e.forEach((v,i)=>{if(v.gaze&&v.x)q.pb=i})}
     const aft=after&&q?t-q.at-e.end:-1,sup=q&&!after&&!q.wait&&q.i>=0&&q.i<=q.pb?1:0;if(after)st.joyT=t;
@@ -783,23 +922,25 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
     U.fear.value=F;U.knit.value=Math.max(F,.32*Z);st.bw=(.014*F)+K*(.028*st.sup+.012*st.joy+.02*st.hope+.024*hi)}             // joke lands: one eyebrow and a smirk
   // music on his face: no grin. Relaxed on the quiet stations, and on the heavy ones the face a filthy bassline gets
   {const D=dirt(dt,Q,M1),m=st.mus*(st.talk?.8:1),g=U.smk.value,s2=mix(-.12,-.95,D),z=Math.max(D,m);g.set(mix(g.x,s2,z),mix(g.y,s2,z));U.squint.value.set(mix(U.squint.value.x,.62+.22*U.dirt.value.y*-1,D),mix(U.squint.value.y,.62+.22*U.dirt.value.y,D));U.smile.value*=1-z;if(!st.talk)U.seal.value+=(1-U.seal.value)*k(8)*z;U.dirt.value.x=D;st.bw*=1-D;st.lift*=1-D}
-  U.brow.value.set(st.bw+st.lift*.6+(st.side?0:.008)*st.hope,st.bw+st.lift*.6+(st.side?.008:0)*st.hope);faces(dt);U.hyp.value+=(h-U.hyp.value)*k(2.2);sp.pull.value+=((st.talk?.08:0)-sp.pull.value)*k(3);U.bass.value=bass;listen(dt,Q,M1);kick(dt,Q,M1);
+  U.brow.value.set(st.bw+st.lift*.6+(st.side?0:.008)*st.hope,st.bw+st.lift*.6+(st.side?.008:0)*st.hope);faces(dt);{const d=.007*Math.max(0,U.lid.value-FC.lid*FC.v-st.sleep);U.brow.value.x-=d;U.brow.value.y-=d}U.hyp.value+=(h-U.hyp.value)*k(2.2);sp.pull.value+=((st.talk?.08:0)-sp.pull.value)*k(3);U.bass.value=bass;song(dt,Q,M1);listen(dt,Q,M1);kick(dt,Q,M1);
   // the breaking
-  st.gl*=Math.exp(-dt*5.5);if(st.gl<.02)st.gl=0;U.glt.value=calm?0:st.gl;st.spin+=dt;const sp1=st.spin/1.15,go=!calm&&sp1<1.3;U.spn.value=go?sp1:0;U.slice.value=go?1:0;
+  st.gl*=Math.exp(-dt*5.5);if(st.gl<.02)st.gl=0;U.glt.value=calm?0:st.gl;st.spin+=dt;const sp1=st.spin/1.15,go=!calm&&sp1<1.3;U.spn.value=go?sp1:0;U.slice.value=go?ss(0,.09,sp1)*ss(1.3,1.1,sp1):0;
   U.col.value+=(Math.max(st.act&&(st.act.n==='etch')?0:on.col,h*.9,go?1:0,st.gl>.5?1:0)-U.col.value)*k(go||st.gl>.5?14:2.2);
   for(const n of['melt','echo','one'])U[n].value+=((n==='melt'&&st.act&&st.act.n==='melt'||n==='echo'&&st.act&&st.act.n==='many'?1:n==='melt'&&N.melt&&st.mus>.5&&!calm?N.melt*(.4+bass):n==='one'&&st.act&&st.act.n==='etch'?0:on[n])-U[n].value)*k(3.5);
   // nodding: every station has its own way (assets/head/radio.js)
   let np=0,nr=0,ny=0,nb=0,nz=0;if(st.mus>.01&&Q&&!calm){const ev=N.every||1,b=Q.beat/ev-(N.lag||0),fl=Math.floor(b),f=b-fl,side=fl%2?1:-1,hump=x=>Math.pow(.5+.5*Math.cos(6.28319*x),N.sharp||1.5),live=.55+.75*Q.bass;let d=hump(f);
-    if(N.broken){const pat=[1,0,.45,1.1,.2,1,0,.7][((fl%8)+8)%8];d*=pat;if(Q.hit>.75&&Math.random()<.25)st.gl=Math.max(st.gl,.5)}
+    if(N.broken){const pat=[1,0,.45,1.1,.2,1,0,.7][((fl%8)+8)%8];d*=pat*.58;if(Q.hit>.75&&Math.random()<.25)st.gl=Math.max(st.gl,.5)}
     np=(N.p||0)*d*live+(N.chin||0);nr=(N.r||0)*Math.sin(Math.PI*b);ny=(N.y||0)*(N.robot?[-1,0,1,0][((fl%4)+4)%4]:N.circle?Math.sin(6.28319*b):Math.sin(Math.PI*b));
     if(N.circle)np=N.p*Math.cos(6.28319*b);if(DF.v&&!N.circle){np=np*(1+.35*DF.v)-.13*DF.v;nr+=.075*DF.v*U.dirt.value.y;if(DF.sh)ny+=.13*DF.v*Math.sin(Math.PI*b)}nb=-(N.bob||0)*d;nz=(N.near||0)*ss(.15,.6,Q.level);if(N.stare)st.you=.3}
-  const nk=k(N.robot||N.sharp>2.5?26:11);st.np+=(np*st.mus-st.np)*nk;st.nr+=(nr*st.mus-st.nr)*nk;st.ny+=(ny*st.mus-st.ny)*nk;
+  const nk=k(N.broken?10:N.robot||N.sharp>2.5?26:11);st.np+=(np*st.mus-st.np)*nk;st.nr+=(nr*st.mus-st.nr)*nk;st.ny+=(ny*st.mus-st.ny)*nk;
   // the surprise in progress, if any
   const A=st.act,an=A?A.n:'';let tx=0,tz=0,ry=0,rz=0;
   if(A){A.t+=dt;const p=cl(A.t/A.d,0,1),e=p*p*(3-2*p);if(an==='spin')ry=e*6.28319*A.dir;if(an==='back')ry=(e+.16*Math.sin(p*18.85)*(1-p))*6.28319*A.dir;if(an==='roll')rz=e*6.28319*A.dir;
     if(an==='hollow'){ry=(ss(0,.24,p)+ss(.76,1,p))*Math.PI*A.dir+Math.sin(A.t*.95)*.42*ss(.12,.25,p)*ss(.88,.75,p);st.wait=6}
-    if(an==='static')tz=-1.5*ss(0,.08,p)*ss(1,.8,p);if(an==='peel')tz=-1.5*ss(0,.3,p)*ss(1,.72,p);
-    if(an==='lag')ry=Math.sin(A.t*1.8)*1.05*ss(0,.12,p)*ss(1,.8,p)*A.dir;
+    if(an==='static')tz=-1.5*ss(0,.08,p)*ss(1,.8,p);if(an==='peel')tz=-1.5*ss(0,.3,p)*ss(1,.72,p);if(an==='orbit')tz=-.9*ss(0,.2,p)*ss(1,.84,p);
+    const whip=(n,h)=>{const x=p*n,i=Math.floor(x),v=j=>j<0||j>=n-1?0:j%2?-1:1;return mix(v(i-1),v(i),ss(0,h,x-i))*A.dir};                          // turn fast, then wait
+    if(an==='lag')ry=.9*whip(5,.6);if(an==='mosh')ry=.62*whip(5,.5);
+    if(an==='scan'){ry=ss(.16,.84,p)*6.28319*A.dir;tz=-.5*ss(0,.2,p)*ss(1,.8,p)}
     if(an==='think')tz=1.7*ss(0,.16,p)*ss(1,.86,p);
     if(an==='close')tz=2.1*Math.sin(Math.PI*p)**.6;if(an==='close'||an==='stare'){st.you=.3;st.blink=Math.max(st.blink,.3)}if(p>=1){st.act=null;st.wait=5+Math.random()**2*20}}
   else if(st.sleep<.2&&(st.wait-=dt)<0)act();
@@ -816,8 +957,8 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
      if(LK.self&&(t>LK.end-1||window.jtRadio&&window.jtRadio.on)){LK.self=false;if(OLD.includes(st.nextLine))st.nextLine=null}
      if(b>=1||calm){LK.k='';LK.self=false;V4.set(0,0,0,0);LK.at=t+(SC.mood==='manic'?10+Math.random()*12:30+Math.random()*45)}}else U.liq.value*=Math.max(0,1-dt*3)}
   {const c=((st.clock+(st.pal||0))/75)%3,f=c%1;U.pal.value=Math.floor(c)+ss(.88,1,f)}                                            // each scheme holds for about a minute, then hands over
-  {const w=calm?0:Math.min(1,Math.max(0,st.gl-.12)*2.4+(fx.mosh+fx.smear+fx.noi)*.8+fx.split*.5);U.hot.value+=(w-U.hot.value)*k(w>U.hot.value?18:1.3)}
-  const pr=A?A.t/A.d:0,q8=x=>Math.floor(x*8+.5)/8,wrong=an==='regen'&&pr>.3&&pr<.78;
+  {const w=calm?0:Math.min(1,Math.max(0,st.gl-.12)*2.4+(fx.mosh*.35+fx.smear+fx.noi*.15)*.8+fx.split*.5);U.hot.value+=(w-U.hot.value)*k(w>U.hot.value?18:1.3)}
+  const pr=A?A.t/A.d:0,q8=x=>Math.floor(x*30+.5)/30,wrong=an==='regen'&&pr>.3&&pr<.78;
   st.tick=Math.max(0,st.tick-dt);st.crush=Math.max(0,st.crush-dt);
   const sl=an==='slip'?Math.min(3,Math.floor(pr*9))/3*(pr<.8?1:pr<.86?-.35:0):wrong?.45:st.tick>0?.35:0;U.slip.value.set(calm?0:.27*sl*(A?A.dir:st.side?1:-1),calm?0:-.1*sl);
   eyes.forEach((e,i)=>e.b.parent.position.set((i?.255:-.255)+U.slip.value.x,.045+U.slip.value.y,.548-Math.abs(sl)*.035+U.lod.value*.14));hole.position.x=U.slip.value.x;hole.position.y=-.6+U.slip.value.y;hole.position.z=.52-Math.abs(sl)*.42;
@@ -825,7 +966,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   if((st.ht=(st.ht||0)+dt)>.034){st.ht=0;const H=U.hist.value;H.copyWithin(1,0,15);H[0]=yawAll}U.lag.value+=((an==='lag'?1:0)-U.lag.value)*k(5);if(U.lag.value<.004)U.lag.value=0;
   const many=an==='eyes'?1:wrong?.6:0;more.forEach(e=>{const s=an==='eyes'?ss(.04+e.n*.055,.1+e.n*.055,pr)*ss(.97-e.n*.012,.9-e.n*.012,pr):wrong&&e.n<4?1:0;e.g.visible=s>.01&&!inn;if(!e.g.visible)return;e.g.scale.setScalar(e.k*s*(1+.18*Math.sin(Math.min(1,s)*3.14)));e.op.value=Math.abs(Math.sin(t*.9+e.n*2.1))<.07?.04:1;e.b.rotation.set(st.ey+.25*Math.sin(t*1.3+e.n*2),st.ex-st.yaw*.3+.35*Math.sin(t*.8+e.n*1.7),0,'YXZ')});
   const dk=n=>{fx[n]*=Math.exp(-dt*(n==='mosh'?1.7:3.2));if(fx[n]<.02)fx[n]=0};['mosh','split','smear','noi'].forEach(dk);
-  if(an==='mosh'){fx.mosh=ss(0,.1,pr)*ss(1,.8,pr);fx.split=.35}if(an==='roll'){fx.mosh=.8*ss(0,.12,pr)*ss(1,.72,pr);fx.split=.6}if(an==='smear')fx.smear=ss(0,.3,pr)*ss(1,.75,pr);
+  if(an==='mosh'){fx.mosh=ss(.03,.1,pr)*ss(.94,.84,pr)*(pr>.47&&pr<.53?0:1);fx.split=.35}if(an==='roll'){fx.mosh=.62*ss(0,.12,pr)*ss(.9,.72,pr);fx.split=.6}if(an==='smear')fx.smear=ss(0,.3,pr)*ss(1,.75,pr);
   if(an==='regen'){fx.noi=q8(Math.max(ss(.02,.2,pr)*ss(.46,.32,pr),ss(.62,.76,pr)*ss(.97,.82,pr)));st.blink=Math.max(st.blink,.3)}else fx.noi=0;
   // he tries on other shapes, in snaps that overshoot
   {const sn=(a,b)=>{const q=cl((pr-a)/.055,0,1),o=cl((pr-b)/.055,0,1),z=x=>x<=0?0:x>=1?1:1+Math.pow(2,-8*x)*Math.sin((x*8-.75)*2.0944)*(x<.12?1:.45);return z(q)-z(o)},Z=an==='morph'&&!calm;U.morph.value.set(Z?sn(.08,.33):0,Z?sn(.33,.57):0,Z?sn(.57,.87):0);if(Z&&[.33,.57,.87].some(a=>pr>=a&&pr-dt/A.d<a))st.gl=Math.max(st.gl,.3)}
@@ -834,17 +975,17 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   // down his own throat, twice, and back where he started
   fx.fall=an==='fall'?1:0;if(fx.fall){st.you=.3;st.blink=Math.max(st.blink,.3);const w=ss(0,.13,pr)*ss(1,.9,pr);U.jaw.value=mix(U.jaw.value,.52,w);U.brow.value.set(.05*w,.05*w);PU.fl.value.z=ss(.1,.2,pr);PU.fl.value.w=ss(.12,.24,pr)*ss(.93,.86,pr);st.dive=ss(.16,.86,pr)*.35+cl((pr-.16)/.7,0,1)*.65;fx.fall=1-.3*Math.sin(Math.PI*st.dive)**.5}
   fx.word=an==='words'?ss(.02,.3,pr)*.35+cl((pr-.02)/.28,0,1)*.65-cl((pr-.8)/.18,0,1):0;if(fx.word>0&&!PU.txt.value)guesses();if(fx.word<0)fx.word=0;
-  for(const n in fx)PU[n].value=calm?0:fx[n];PU.mv.value.set((yawAll-(st.ly||0))*innerHeight*.28*ren.getPixelRatio(),-(st.pit-(st.lp||0))*innerHeight*.28*ren.getPixelRatio());st.ly=yawAll;st.lp=st.pit;
+  for(const n in fx)PU[n].value=calm?0:fx[n];PU.mv.value.set((yawAll-(st.ly||0))*innerHeight*.28*ren.getPixelRatio(),-(st.pit-(st.lp||0))*innerHeight*.28*ren.getPixelRatio());PU.mr.value=rz-(st.lr||0);if(Math.abs(PU.mr.value)>1)PU.mr.value=0;st.lr=rz;st.ly=yawAll;st.lp=st.pit;
   // two answers side by side, then only one is kept; a head that forgets itself from the top; eyes that wait
   st.pair=an==='pair'&&!calm?ss(0,.13,pr)*ss(.98,.84,pr):0;st.pair2=ss(.84,.72,pr);
-  const kp=an==='forget'&&!calm?pr<.45?1.25-1.7*Math.floor(ss(.04,.45,pr)*14)/14:pr<.8?-.45:-.45+1.7*Math.floor(ss(.8,.97,pr)*14)/14:3;U.keep.value=kp;eyes.forEach(e=>{e.b.visible=kp>.1});hole.scale.y=kp<0?.55:1;if(kp<0)hole.position.y-=.04;
+  const kp=an==='forget'&&!calm?pr<.5?1.25-1.7*Math.floor(ss(.03,.5,pr)*26)/26:pr<.74?-.45:-.45+1.7*Math.floor(ss(.74,.97,pr)*26)/26:3;U.keep.value=kp;const ho=an==='scan'&&!calm?1.35-2.75*(ss(.03,.27,pr)-ss(.74,.96,pr)):9;U.holo.value=ho;if(ho<-.5)hole.visible=false;eyes.forEach(e=>{e.b.visible=kp>.1});hole.scale.y=kp<0?.55:1;if(kp<0)hole.position.y-=.04;
   U.think.value+=((an==='think'&&pr<.8?1:0)-U.think.value)*k(12);
   st.see=an==='boxes'&&!calm?pr:0;
   // hair: lags behind the head, flares when he spins, stands up when something is wrong
   const wy=cl((yawAll-st.py)/dt,-9,9),wp=cl((st.pit-st.pp)/dt,-6,6);st.py=yawAll;st.pp=st.pit;st.hv+=((-wy*.035-st.hx)*130-st.hv*9)*dt;st.hx=cl(st.hx+st.hv*dt,-.16,.16);st.hw+=((-wp*.03-st.hy)*130-st.hw*9)*dt;st.hy=cl(st.hy+st.hw*dt,-.1,.1);
   U.sway.value.set(calm?0:st.hx,calm?0:Math.abs(st.hy)*.4,calm?0:st.hy);const up=calm?0:Math.max(an==='static'&&A.t<A.d*.72?1:0,an==='static'?0:Math.min(.32,Math.max(0,Math.abs(wy)-2)*.06),st.gl>.55?.22:0);U.rise.value+=(up-U.rise.value)*k(up>U.rise.value?11:3.2);if(an==='static'&&A.t<A.d*.7&&Math.random()<dt*3)st.gl=Math.max(st.gl,.4);
-  st.blink-=dt;if(st.blink<-.15)st.blink=Math.random()<.18?.12:1.2+Math.random()*4.5;const near=ss(.9,.1,Math.hypot(st.mx,st.my));
-  U.pup.value+=(mix(away<6?.15+.07*near:.17,.095,st.fr||0)-U.pup.value)*k(3);const lid=st.blink<0?1:Math.max(cl(st.ey*.5,0,.2),st.talk?0:(N.lids||0)*st.mus,.16*DF.v,st.sleep*.86);
+  st.blink-=dt;if(st.blink<-.15){st.blink=Math.random()<.18?.12:1.2+Math.random()*4.5;st.half=Math.random()<.16}const near=ss(.9,.1,Math.hypot(st.mx,st.my));
+  U.pup.value+=(mix(away<6?.15+.07*near:.17,.095,st.fr||0)-U.pup.value)*k(3);const lid=st.blink<0?(st.half?.62:1):Math.max(FC.lid*FC.v,cl(st.ey*.5,0,.2),st.talk?0:(N.lids||0)*st.mus,.16*DF.v,st.sleep*.86);
   const br=calm?0:Math.sin(t*1.25);root.position.y=-.06+br*.03+(calm?0:Math.sin(t*.43)*.03)-st.sleep*.06;root.scale.set(1+br*.006,1+br*.009,1+br*.012);root.position.z=tz+nz*st.mus;root.position.y+=nb*st.mus;root.scale.multiplyScalar(1+bass*.035);eyes.forEach(e=>{e.w.visible=e.b.visible&&!inn});if(st.fr>.01&&!calm){const b=Math.sin(t*10.5),z=st.fr;root.position.y+=.007*b*z;root.scale.y*=1+.007*b*z;root.scale.z*=1+.009*b*z;U.jaw.value+=st.talk?0:.0025*(1+b)*z}root.rotation.set(st.pit+st.np+st.pn,yawAll,st.roll+rz+st.nr);
   if(st.crew>0){root.scale.multiplyScalar(1-(cam.aspect<1?.52:.4)*st.crew);root.position.y+=.02*st.crew}
   U.lid.value+=(lid-U.lid.value)*k(30);eyes.forEach(e=>e.b.rotation.set(st.ey,st.ex+(inn?Math.PI:0),0,'YXZ'))}
@@ -853,6 +994,8 @@ function draw(){const d=ren.getPixelRatio();for(const k of['melt','echo','one'])
     for(const s of[-1,1]){const m=s>0?st.pair2:1;if(m<.01)continue;root.position.set(P.x+(tall?0:s*o),P.y-(tall?s*o-.02:0),P.z);root.scale.copy(S).multiplyScalar(z*m);root.rotation.set(R.x+(s>0?.05*p:0),R.y+(tall?0:-s*.2*p),R.z+(s>0?.12*Math.sin(st.clock*1.7)*p:0));T.value=t0+(s>0?6*p:0);U.jaw.value=s>0?j0*(1-p)+p*(.05+.06*Math.sin(st.clock*2.3)):j0;aim(root);ren.render(scene,cam)}
     root.position.copy(P);root.rotation.copy(R);root.scale.copy(S);T.value=t0;U.jaw.value=j0;U.thick.value=1;aim(root)}
   else ren.render(scene,cam);
+  if(st.act&&st.act.n==='orbit'){gyro=gyro||gyros();const p=st.act.t/st.act.d,w=cam.aspect<1?.8:1,f=ss(.62,.86,p);gyro.m.forEach((h,i)=>{const a=ss(i*.05,.24+i*.05,p),b=ss(.99-i*.03,.86-i*.03,p),t=st.act.t*(.75+i*.22)*(i%2?-1:1);h.o.on.value=Math.min(a,b);h.visible=a*b>.001;h.position.copy(root.position);h.scale.setScalar(w*(1+.25*(1-a)+.12*(1-b)));                           // drawn on, tumbling, then all level
+    h.rotation.set((.5+i*.75+t*.9)*(1-f)+f*(.6+Math.PI*Math.round((.5+i*.75+t*.9)/Math.PI)),t,(.35-i*.5+.5*Math.sin(t*.6))*(1-f))});ren.render(gyro.s,cam)}
   if(st.crew>.001){crew=crew||mini();const n=cam.aspect<1?6:7,hh=Math.tan(.2269)*cam.position.z,hw=hh*cam.aspect,rx=Math.min(1.45,hw-.27),ry=Math.min(1.13,hh-.36),c=st.crew,g=crew.g;U.thick.value=2.6;
     for(let i=0;i<n;i++){const a=i/n*6.28319+st.clock*.32+(1-c)*2.5,e=ss(i/n*.45,.55+i/n*.45,c),wob=st.clock*2.1+i*1.7;if(e<.01)continue;g.position.set(Math.cos(a)*rx*e,-.02+Math.sin(a)*ry*e,-.25);g.scale.setScalar(.27*e+.001);g.rotation.set(Math.sin(a)*.32+.06*Math.sin(wob)+st.pit*.3,-Math.cos(a)*.5+.08*Math.sin(wob*.7),.16*Math.sin(wob*.5));aim(g);crew.e.forEach(b=>b.rotation.set(st.ey,st.ex+.25*Math.sin(i*2.4+st.clock*.8),0,'YXZ'));ren.render(crew.s,cam)}
     U.thick.value=1;aim(root)}
@@ -860,8 +1003,8 @@ function draw(){const d=ren.getPixelRatio();for(const k of['melt','echo','one'])
   if(U.echo.value>0)ren.copyFramebufferToTexture(zero,U.prev.value);
   if(fx.fall){const v=new THREE.Vector3(0,-.6,.72).applyMatrix4(root.matrixWorld),s=U.res.value.y/(2*Math.tan(.2269))/(cam.position.z-v.z),x=U.res.value.x/2+v.x*s,y=U.res.value.y*(.5+shift()/2)+v.y*s,R=.18*s*root.scale.x,far=Math.hypot(Math.max(x,U.res.value.x-x),Math.max(y,U.res.value.y-y)*1.25),q=R/far;PU.mo.value.set(x,y,R,1.25);PU.fl.value.x=Math.pow(q,-2*st.dive);PU.fl.value.y=q}
   if(fx.mosh+fx.split+fx.smear+fx.noi+fx.sq+fx.fall+fx.word>0&&!calm){if(!PU.cur.value){PU.cur.value=tex();PU.old.value=tex();st.post=false}ren.copyFramebufferToTexture(zero,PU.cur.value);if(!st.post)ren.copyFramebufferToTexture(zero,PU.old.value);ren.render(post,bc);if(fx.mosh>0)ren.copyFramebufferToTexture(zero,PU.old.value);st.post=fx.mosh>0}else st.post=false;glow()}
-let was=0,up=false,lost=false,seenF=0;const shown=v=>document.documentElement.classList.toggle('has-head',v);
-$('head').addEventListener('webglcontextlost',()=>{lost=true;hush();$('say').className='';shown(false)});$('head').addEventListener('webglcontextrestored',()=>{lost=false;st.talk=null;st.next=st.clock+1.5;if(up)shown(true)});
+let was=0,up=false,lost=false;const shown=v=>document.documentElement.classList.toggle('has-head',v);
+$('head').addEventListener('webglcontextlost',()=>{lost=true;late.length=0;hush();$('say').className='';shown(false)});$('head').addEventListener('webglcontextrestored',()=>{lost=false;st.talk=null;st.next=st.clock+1.5;if(up)shown(true);else{begin();if(left<1)warm()}});
 // ---- moods and scenes
 // A mood changes how often he talks and moves and where he looks. A scene is a short script (a generator): each yield is a wait in seconds.
 // Scenes steer the head through SC (place, size, where he looks) and the face through st.fear and st.sincere. Anything that interrupts calls cut().
@@ -934,7 +1077,9 @@ function before(dt){const t=st.clock,Q=window.jtRadio,M1=Q&&Q.on;SC.dt=dt;SC.kee
   let L=null;if(SC.g){st.speed=0;st.idle=true;if(!st.talk)st.next=1e9;st.wait=Math.max(st.wait,3);st.hold=Math.max(st.hold,t+6);L=SC.look==='hand'?[st.mx*1.15,st.my]:SC.look;st.you=SC.you?.3:0;if(SC.fear>.4)st.sac=Math.min(st.sac,.22)}
   else if((m==='distracted'&&t-st.last>1.2||m==='manic'&&t-st.last>.5)&&!st.talk&&!st.act&&st.sleep<.2){if(t>SC.poiT){SC.poiT=t+(m==='manic'?R1(.6,1.5):R1(1.2,4));SC.fly=m!=='manic'&&Math.random()<.35;SC.poi=any([[0,.95],[-.95,.9],[.95,-.7],[-1,-.2],[1,.3],[.1,-.95],[0,0]])}L=SC.fly?[Math.sin(t*1.9)*.7+Math.sin(t*3.7)*.2,Math.cos(t*2.3)*.5+.2]:m==='manic'?SC.poi.map(x=>x*.65):SC.poi;st.you=0}
   if(L){SC.keep=[st.mx,st.my,st.last];st.mx=L[0];st.my=L[1]+(SC.look==='hand'?0:shift());st.last=SC.g?t+dt:Math.max(st.last,t-5)}}
-function after(dt){if(SC.keep){[st.mx,st.my,st.last]=SC.keep;SC.keep=null;if(SC.g)st.last=Math.max(st.last,st.clock-20)}if(calm)return;const t=st.clock,k=n=>Math.min(1,dt*n),P=SC.p,W=SC.v,m=SC.mood;
+function after(dt){if(SC.keep){[st.mx,st.my,st.last]=SC.keep;SC.keep=null;if(SC.g)st.last=Math.max(st.last,st.clock-20)}
+  if(calm){Object.assign(SC.p,{x:0,y:0,z:0,s:1});Object.assign(SC.v,{x:0,y:0,z:0,s:0});SC.e=SC.own=SC.pr=SC.z=SC.lid=SC.hit=0;SC.tm=1;SC.past.length=0;st.fear=st.sincere=0;root.position.x=0;U.thick.value=1;return}
+  const t=st.clock,k=n=>Math.min(1,dt*n),P=SC.p,W=SC.v,m=SC.mood;
   st.fear+=(SC.fear-st.fear)*k(SC.fear>st.fear?3:16);st.sincere+=(SC.true-st.sincere)*k(SC.true>st.sincere?1.3:7);for(const n of['fear','sincere'])if(st[n]<.003)st[n]=0;
   SC.tm+=((SC.g?SC.tempo:m==='manic'?1.3:m==='quiet'?.5:1)-SC.tm)*k(SC.tempo<.2?4:2.2);T.value-=dt*(1-SC.tm);
   if(!SC.free)for(const n in P){W[n]+=((SC.to[n]-P[n])*SC.K-W[n]*2*Math.sqrt(SC.K)*(n==='s'?.8:.92))*dt;P[n]+=W[n]*dt}else for(const n in W)W[n]=0;
@@ -953,7 +1098,14 @@ function ghost(){if(!SC.e||!SC.past.length)return;const H=SC.past[0],e=SC.e*SC.e
 {const s0=step,d0=draw;step=dt=>{before(dt);s0(dt);after(dt)};draw=()=>{d0();ghost()}}
 addEventListener('pointerdown',cut,true);addEventListener('resize',cut);document.addEventListener('visibilitychange',()=>{if(document.hidden)cut()});addEventListener('pointermove',e=>{if(e.pointerType==='mouse')SC.mouse=st.clock});
 SC.play=play;SC.stop=cut;SC.choose=choose}
+// Asking for a shader's uniforms stops everything until it is built, one after the other. So all are started together with that question held back, and asked once they are done.
+const late=[];const learn=x=>{const p=x.p,u=p.getUniforms(),n=new u.constructor(ren.getContext(),p.program);u.seq=n.seq;u.map=n.map;for(const m of x.m){const q=ren.properties.get(m);q.uniformsList=u.constructor.seqWithValue(u.seq,q.uniforms)}};
+let KP=null;function begin(){const gl=ren.getContext(),f=gl.getProgramParameter;if(!ren.properties||!ren.info.programs)return;KP=gl.getExtension('KHR_parallel_shader_compile');
+  try{gl.getProgramParameter=function(p,n){return n===35718?0:f.call(gl,p,n)};[[bg,bc,1],[scene,cam,1],[dust,cam,1],[BL.blur,bc,1],[BL.add,bc,1],[post,bc,0]].forEach(([s,c,now])=>{ren.compile(s,c);s.traverse(o=>{const m=o.material;if(!m)return;const p=ren.properties.get(m).currentProgram;let x=late.find(x=>x.p===p);if(!x)late.push(x={p,m:[],now});if(!x.m.includes(m))x.m.push(m)})})}finally{delete gl.getProgramParameter}gl.flush()}
+const done=x=>!KP||ren.getContext().getProgramParameter(x.p.program,37297),settle=all=>{for(let i=late.length;i--;)if(all||done(late[i]))learn(late.splice(i,1)[0])};
+function warm(){if(lost)return;if(late.some(x=>x.now&&!done(x))){setTimeout(warm,12);return}for(let i=late.length;i--;)if(late[i].now)learn(late.splice(i,1)[0]);ready=true}
+{const d0=draw;draw=()=>{if(late.length)settle(!KP||!!st.act||st.gl>0||Object.values(fx).some(v=>v>0));d0()}}
 function frame(now){if(lost||!up&&!ready){was=now;requestAnimationFrame(frame);return}          // nothing is said before he can be seen
-const ms=now-was;if(ms<1500&&++seenF>45){slow=slow*.95+Math.min(ms,200)*.05;if(slow>27&&sharp>.45){sharp*=.82;slow=14;seenF=-20;size()}}const dt=Math.min(.6,ms/1000||.016),n=Math.ceil(dt/.04);was=now;for(let i=0;i<n;i++)step(dt/n);draw();if(!up){up=true;shown(true)}requestAnimationFrame(frame)}
-size();requestAnimationFrame(frame);
+const ms=now-was;pace(ms);const dt=Math.min(.6,ms/1000||.016),n=Math.ceil(dt/.04);was=now;for(let i=0;i<n;i++)step(dt/n);draw();if(!up){up=true;shown(true)}requestAnimationFrame(frame)}
+begin();size();requestAnimationFrame(frame);
 }
