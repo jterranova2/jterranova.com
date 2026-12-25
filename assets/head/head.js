@@ -778,8 +778,13 @@ function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
 function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
 function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
   Promise.all([fetchLine(l),V.ctx.state==='running'||V.ctx.resume()]).then(([b])=>{if(st.talk!==q||!q.wait)return;q.wait=0;q.at=st.clock;if(!b||!V.on||document.hidden||R&&R.on)return;const s=V.ctx.createBufferSource();s.buffer=b;s.connect(V.out);hush();V.src=s;let t=0;p.c.forEach((d,i)=>{t+=d/100;if(q.ev[i])q.ev[i].t=t});q.ev.end=p.d;q.v={p,t0:V.ctx.currentTime+.03};if(!(q.gx&&gxCut(q,b)))s.start(q.v.t0)}).catch(()=>{})}
-// 'playback' lets him be heard on an iPhone with the silent switch on
-function session(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+// an iPhone's silent switch mutes him unless the page counts as playing audio. Asking for 'playback' should do it; half a second of silence in a plain audio player does it too, the way the radio does
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let hum=null;
+function session(t){const on=t==='playback',R=window.jtRadio;try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}if(!IOS)return;
+  try{if(!on){if(hum)hum.pause();return}if(R&&R.on||hum&&!hum.paused)return;if(!hum){const n=4000,b=new Uint8Array(44+n).fill(128),d=new DataView(b.buffer),w=(o,x)=>{for(let i=0;i<4;i++)b[o+i]=x.charCodeAt(i)};
+    w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);
+    hum=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));hum.setAttribute('playsinline','');hum.loop=!navigator.audioSession}
+    const p=hum.play();if(p)p.catch(()=>{})}catch(e){}}
 function audio(){if(!V.ctx){V.ctx=new(window.AudioContext||window.webkitAudioContext)();V.out=V.ctx.createGain();V.out.gain.value=.9;V.out.connect(V.ctx.destination);V.ctx.addEventListener('statechange',heard)}return V.ctx}
 const getPack=async()=>V.pack=V.pack||await fetch('/assets/head/voice/voice.json'+VER).then(r=>{if(!r.ok)throw 0;return r.json()});
 // the speaker only shows on once the browser really lets sound out
