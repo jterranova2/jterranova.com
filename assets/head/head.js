@@ -771,19 +771,30 @@ function score(l){const ev=[];let t=.15,x='';const put=(d,o={})=>{ev.push({t,x,m
     else if(p[0]==='<'){const[a,c]=p.slice(1,-1).split('|'),b=x;type(a);put(.42,{gaze:1});for(let i=0;i<3;i++){x=b+(i%2?a:c.slice(0,2+i*2));put(.09,{g:1,f:b.length,jerk:i%2?-1:1,m:.08})}x=b;type(c,.045)}
     else type(p)}
   ev.end=t;return ev}
-// his voice: off until someone presses the speaker. Files and timing: assets/head/voice, made by .private/head-voice.
+// his voice: on from the first tap, click or key press (browsers allow no sound sooner), unless the speaker was turned off before. Files and timing: assets/head/voice, made by .private/head-voice.
 // To change the voice, replace that folder. A line with no recording, or one said over the radio, stays a caption.
-const V={on:false,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice',VER='?v=9';
+const V={on:false,no:false,quiet:true,ctx:null,out:null,pack:null,src:null,buf:new Map()},VK='jt-voice-2',VER='?v=9';
 function hush(){if(V.src){try{V.src.stop()}catch(e){}V.src=null}}
 function fetchLine(l){const p=V.pack&&V.pack[l];if(!p)return null;if(!V.buf.has(l)){if(V.buf.size>12)V.buf.delete(V.buf.keys().next().value);V.buf.set(l,fetch('/assets/head/voice/'+p.f+'.mp3'+VER).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>V.ctx.decodeAudioData(b)).catch(()=>{V.buf.delete(l);return null}))}return V.buf.get(l)}
 function speak(l,q){const p=V.pack&&V.pack[l],R=window.jtRadio;if(!V.on||!p||!V.ctx||R&&R.on)return;q.wait=st.clock+1.5;     // captions hold for a moment while the sound loads
   Promise.all([fetchLine(l),V.ctx.state==='running'||V.ctx.resume()]).then(([b])=>{if(st.talk!==q||!q.wait)return;q.wait=0;q.at=st.clock;if(!b||!V.on||document.hidden||R&&R.on)return;const s=V.ctx.createBufferSource();s.buffer=b;s.connect(V.out);hush();V.src=s;let t=0;p.c.forEach((d,i)=>{t+=d/100;if(q.ev[i])q.ev[i].t=t});q.ev.end=p.d;q.v={p,t0:V.ctx.currentTime+.03};if(!(q.gx&&gxCut(q,b)))s.start(q.v.t0)}).catch(()=>{})}
-async function voice(on,quiet){V.on=on;vb.setAttribute('aria-pressed',on);vb.classList.toggle('on',on);try{localStorage.setItem(VK,on?1:0)}catch(e){}if(!on){hush();return}
-  try{V.ctx=V.ctx||new(window.AudioContext||window.webkitAudioContext)();if(!V.out){V.out=V.ctx.createGain();V.out.gain.value=.9;V.out.connect(V.ctx.destination)}V.ctx.resume();V.pack=V.pack||await fetch('/assets/head/voice/voice.json'+VER).then(r=>r.json());if(V.on&&!quiet){st.sleep=0;st.last=st.clock;if(st.talk)say(st.talk.l);else{say(st.nextLine||pick());st.nextLine=null}}}catch(e){voice(false);try{localStorage.setItem(VK,1)}catch(x){}}}
+// 'playback' lets him be heard on an iPhone with the silent switch on
+function session(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+function audio(){if(!V.ctx){V.ctx=new(window.AudioContext||window.webkitAudioContext)();V.out=V.ctx.createGain();V.out.gain.value=.9;V.out.connect(V.ctx.destination);V.ctx.addEventListener('statechange',heard)}return V.ctx}
+const getPack=async()=>V.pack=V.pack||await fetch('/assets/head/voice/voice.json'+VER).then(r=>{if(!r.ok)throw 0;return r.json()});
+// the speaker only shows on once the browser really lets sound out
+function heard(){if(!V.on&&!V.no&&V.ctx&&V.ctx.state==='running')voice(true,V.quiet)}
+function unlock(){try{const c=audio();if(c.state!=='running'){session('playback');const p=c.resume();if(p)p.then(heard,()=>{})}else heard()}catch(e){}}
+async function voice(on,quiet){V.on=on;vb.setAttribute('aria-pressed',on);vb.classList.toggle('on',on);if(!on){hush();if(V.ctx)V.ctx.suspend().catch(()=>{});session('auto');return}
+  try{session('playback');const c=audio();if(c.state!=='running')c.resume().catch(()=>{});await getPack();if(V.on&&!quiet){st.sleep=0;st.last=st.clock;if(st.talk)say(st.talk.l);else{say(st.nextLine||pick());st.nextLine=null}}}catch(e){voice(false)}}
 const vb=document.createElement('button');vb.type='button';vb.className='vo';vb.setAttribute('aria-label','His voice');vb.setAttribute('aria-pressed','false');vb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>';
 {const c=document.createElement('style');c.textContent='.vo{position:fixed;left:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;display:none;place-items:center;padding:0;background:#0a0c0de6;border:1px solid #2f3a3e;color:#e9efed;cursor:pointer}.has-head .vo{display:grid}@media(max-width:380px){.vo{top:68px;z-index:1}}.vo svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.vo .w,.vo .x{fill:none}.vo .w,.vo.on .x{display:none}.vo.on .w{display:inline}.vo.on{color:#8ff5cf}.vo:focus-visible{outline:2px solid #8ff5cf;outline-offset:2px}';document.head.appendChild(c)}
-vb.addEventListener('pointerdown',e=>e.stopPropagation());vb.onclick=()=>voice(!V.on);document.body.appendChild(vb);
-try{if(localStorage.getItem(VK)==='1'){addEventListener('pointerdown',function f(e){removeEventListener('pointerdown',f,true);if(!V.on&&!vb.contains(e.target))voice(true,true)},true)}}catch(e){}       // chosen before: comes back at the first tap, because browsers won't allow it sooner
+vb.addEventListener('pointerdown',e=>e.stopPropagation());vb.onclick=()=>{V.no=V.on;try{localStorage.setItem(VK,V.no?0:1)}catch(e){}voice(!V.on)};document.body.appendChild(vb);
+try{V.no=localStorage.getItem(VK)==='0'}catch(e){}
+// a finger only counts when it lifts, a mouse when it presses. These stay on, so sound also comes back after a call or a locked screen
+for(const n of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(n,e=>{if(V.no||V.on&&V.ctx&&V.ctx.state==='running'||vb.contains(e.target)||n==='pointerdown'&&e.pointerType!=='mouse'||n==='keydown'&&/^(Tab|Escape|Shift|Control|Alt|Meta)/.test(e.key))return;
+  const R=window.jtRadio,t=e.target;V.quiet=!!(R&&R.on||n==='keydown'&&NW.q||t&&t.closest&&t.closest('.rd,.jm,.jm-btn')||st.clock<2.2&&!st.talk);unlock()},true);
+if(!V.no){getPack().catch(()=>{});V.quiet=true;try{const p=audio().resume();if(p)p.then(heard,()=>{})}catch(e){}}       // some browsers allow sound at once, for example on a reload
 function again(s,q){if(calm||st.act&&st.act.n==='lag')return;const K=st.stuck;if(!K||K.q!==q||st.clock-K.t>.75)st.stuck={q,t:st.clock,y:st.yaw,p:st.pit,r:st.roll,d:s};else{K.t=st.clock;st.yaw=K.y;st.pit=K.p;st.roll=K.r}const k=st.stuck;st.yaw+=k.d*.05;st.roll+=k.d*.045;st.vy=-k.d*1.1;st.vp=.8;if(st.M1)return;
   PU.beat.value=(PU.beat.value+1)%97;fx.tear=1;fx.split=Math.max(fx.split,.7)}
 const EL=(n,c,t)=>{const e=document.createElement(n);e.className=c;if(t)e.textContent=t;return e};
