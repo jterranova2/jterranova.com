@@ -784,7 +784,7 @@ const vb=document.createElement('button');vb.type='button';vb.className='vo';vb.
 {const c=document.createElement('style');c.textContent='.vo{position:fixed;left:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;display:none;place-items:center;padding:0;background:#0a0c0de6;border:1px solid #2f3a3e;color:#e9efed;cursor:pointer}.has-head .vo{display:grid}@media(max-width:380px){.vo{top:68px;z-index:1}}.vo svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.vo .w,.vo .x{fill:none}.vo .w,.vo.on .x{display:none}.vo.on .w{display:inline}.vo.on{color:#8ff5cf}.vo:focus-visible{outline:2px solid #8ff5cf;outline-offset:2px}';document.head.appendChild(c)}
 vb.addEventListener('pointerdown',e=>e.stopPropagation());vb.onclick=()=>voice(!V.on);document.body.appendChild(vb);
 try{if(localStorage.getItem(VK)==='1'){addEventListener('pointerdown',function f(e){removeEventListener('pointerdown',f,true);if(!V.on&&!vb.contains(e.target))voice(true,true)},true)}}catch(e){}       // chosen before: comes back at the first tap, because browsers won't allow it sooner
-function again(s,q){if(calm||st.act&&st.act.n==='lag')return;const K=st.stuck;if(!K||K.q!==q||st.clock-K.t>.75)st.stuck={q,t:st.clock,y:st.yaw,p:st.pit,r:st.roll,d:s};else{K.t=st.clock;st.yaw=K.y;st.pit=K.p;st.roll=K.r}const k=st.stuck;st.yaw+=k.d*.05;st.roll+=k.d*.045;st.vy=-k.d*1.1;st.vp=.8;
+function again(s,q){if(calm||st.act&&st.act.n==='lag')return;const K=st.stuck;if(!K||K.q!==q||st.clock-K.t>.75)st.stuck={q,t:st.clock,y:st.yaw,p:st.pit,r:st.roll,d:s};else{K.t=st.clock;st.yaw=K.y;st.pit=K.p;st.roll=K.r}const k=st.stuck;st.yaw+=k.d*.05;st.roll+=k.d*.045;st.vy=-k.d*1.1;st.vp=.8;if(st.M1)return;
   PU.beat.value=(PU.beat.value+1)%97;fx.tear=1;fx.split=Math.max(fx.split,.7)}
 const EL=(n,c,t)=>{const e=document.createElement(n);e.className=c;if(t)e.textContent=t;return e};
 function plan(q,pre='',post='',brs){const n=pre.length;q.fin=pre+(q.ev.length?q.ev[q.ev.length-1].x:'')+post;q.br=q.ev.filter(v=>v.br&&v.x).map(v=>v.x.length+n).filter(i=>i<q.fin.length);q.sh=null;         // the finished caption, and where it may break
@@ -881,7 +881,7 @@ function news(){const R=window.jtRadio;if(calm||NW.q||LK.k==='all'||SC.g||docume
 // the next clip, or the next story when this one is done. A clip that starts with a line break begins a fresh caption.
 function nextClip(){let first=false;while(NW.i>=NW.list.length){const k=NW.plan.shift();if(!k)return false;const o=k==='open'||k==='end'?{tag:'THE NEWS',c:[any(NEWS[k])]}:story(k);if(!o)continue;
     NW.list=o.c.slice();if(k!=='open'&&k!=='end'&&k!=='sky'&&NW.plan.length&&NW.cuts.length&&Math.random()<.55)NW.list.unshift(NW.cuts.pop());NW.i=0;NW.tag=o.tag;first=true;NW.pre='';cutTo(k);
-    if(k!=='open'){if(!NW.hold&&!st.act&&k!=='sky'&&Math.random()<.55)act(other(any(['spin','apart','slip','mosh','smear'])));else{fx.split=1;st.gl=Math.max(st.gl,.35)}}}
+    if(k!=='open'){if(!NW.hold&&!st.act&&k!=='sky'&&Math.random()<.55)act((n=>n==='lowres'||n==='smear'?'slip':n)(other(any(['spin','apart','slip','mosh']))));else{fx.split=1;st.gl=Math.max(st.gl,.35)}}}
   const raw=NW.list[NW.i++],l=raw.replace('\n','');if(raw!==l)NW.pre='';NW.busy=true;const more=NW.list[NW.i],digit=/^\d$/,lone=NW.list.length>1&&NEWS.cut.includes(l);
   say(l);NW.busy=false;const q=st.talk;NW.q=q;q.pre=NW.pre;if(lone)cutTo('cut');
   const N0=NW.pre.length,brk=(e,o)=>e.filter(v=>v.br&&v.x).map(v=>v.x.length+o);if(!NW.pre)NW.brs=[];NW.brs=NW.brs.filter(i=>i<N0).concat(brk(q.ev,N0));const brs=NW.brs.slice();
@@ -971,7 +971,7 @@ function groove(Q,b0){const Z=DZ,b=b0-Z.off,B=Math.floor(b),e=Z.e,PI=Math.PI,hum
   if(Z.id==='synthwave'){const h=mix(hump(b,3),hump(b/2,4),q);p=.15*h*live*e;r=.06*Math.sin(PI*b/2)*e;y=.13*Math.sin(PI*b/8)*e;d=.02*h*e}                             // cool: a straight nod and a slow sway
   else if(Z.id==='spacesynth'){const P=TURNS[md(B>>4,4)],i=md(B,4);y=.3*P[i]*e;r=.055*P[(i+1)%4]*e;p=(.055*hump(b,5)+(i===3?.045:0))*e}                                  // a machine that knows four routines
   else if(Z.id==='liquid'){const h=hump(b,2.2);p=.21*h*live*e;r=.085*Math.sin(PI*b)*mix(1,.6,q)*e;y=.1*Math.sin(PI*b/2)*e;d=.07*h*e}                                    // half-time: heavy, round, rolling
-  else{const H=HITS[md(B>>3,4)],v=H[md(B,8)],h=hump(b,4)*v*.58;p=.24*h*live*Math.min(e,1.15);r=.1*Math.sin(PI*b)*Math.min(e,1.1);y=.09*(md(B>>1,2)?1:-1)*e;d=.05*h*e}     // broken: hits where you don't expect them
+  else{const H=HITS[md(B>>3,4)],v=H[md(Math.round(b),8)],h=hump(b,4)*v*.58;const a=st.act?.72:1;p=.24*a*h*live*Math.min(e,1.15);r=.1*Math.sin(PI*b)*Math.min(e,1.1);y=.09*(md(B>>1,2)?1:-1)*e;d=.05*a*h*e}     // broken: hits where you don't expect them
   const u=MU.bd*(Z.sec==='build'?1:0);p+=u*(.13+.035*hump(b*2,2));z+=.3*u;if(Z.sec==='drop')z+=.22*ss(2,0,MU.drop);                                                       // a build-up pulls him down and in
   if(Z.dv){const t=st.clock;y+=Z.dv*.24*Math.sin(t*.55);p-=Z.dv*.05;r+=Z.dv*.06*Math.sin(t*.37)}                                                                           // nothing on the air: he looks around for it
   return[p,r,y,-d,z]}
@@ -1008,7 +1008,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   if((st.sincere||0)>.5){st.you=Math.max(st.you,.2);st.sac=Math.max(st.sac,.3);st.sx*=.9;st.sy*=.9}
   if((st.sac-=dt)<0){st.sac=.25+Math.random()*1.9;const far=Math.random()<.13?3.2:1;st.sx=(Math.random()-.5)*.075*far;st.sy=(Math.random()-.5)*.045*far;if(far>1&&!st.fr&&!calm){st.vy+=st.sx*2.2;st.vp+=st.sy*1.6;if(Math.random()<.5)st.blink=Math.min(st.blink,.03)}if((st.fear||0)>.3&&!calm){const h=Math.random()<.45;st.sx=h?0:(Math.random()<.5?-1:1)*(.14+.16*Math.random())*st.fear;st.sy=h?0:(Math.random()-.5)*.14*st.fear;if(h)st.you=.5}if(!st.talk&&Math.random()<.12)st.you=1.4}
   // left alone long enough, he nods off
-  const Q=window.jtRadio;if(Q)Q.tick(dt);newsStep(dt,Q&&Q.on);const M1=Q&&Q.on;if(M1&&V.src)hush();const N=M1?(st.N=Q.nod):st.N||{};st.mus+=((M1?1:0)-st.mus)*k(2);dance(dt,Q,M1);const bass=Q&&!calm?Q.bass*st.mus:0;
+  const Q=window.jtRadio;if(Q)Q.tick(dt);newsStep(dt,Q&&Q.on);const M1=st.M1=Q&&Q.on;if(M1&&V.src)hush();const N=M1?(st.N=Q.nod):st.N||{};st.mus+=((M1?1:0)-st.mus)*k(2);dance(dt,Q,M1);const bass=Q&&!calm?Q.bass*st.mus:0;
   if(M1&&Q.fresh&&!st.talk&&!calm){const l=Q.fresh;Q.fresh=null;st.next=t+1.2;st.line=l}else if(M1&&Q.fresh&&calm){st.line=Q.fresh;Q.fresh=null;st.next=t+1.2}
   const doze=away>150&&!st.talk&&!M1?1:0;st.sleep+=(doze-st.sleep)*k(doze?.35:9);
   st.speed*=Math.exp(-dt*1.6);if(st.speed>9&&!st.talk){st.speed=0;say(any(FAST))}
@@ -1019,7 +1019,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   if(st.talk&&st.talk.wait){if(t>st.talk.wait){st.talk.wait=0}st.talk.at=t}
   if(st.talk){const q=st.talk,e=q.ev;h=q.h?1:0;if(q.v){const ct=V.ctx.currentTime;if(ct!==q.v.ct){q.v.ct=ct;q.v.cs=t}if(V.src&&t-q.v.cs<.8&&!(M1||document.hidden))q.at=t-(V.ctx.currentTime-q.v.t0-cl(V.ctx.outputLatency||0,0,.3));else{hush();q.v=null}}   // while he speaks, the sound is the clock
    while(q.i+1<e.length&&e[q.i+1].t<=t-q.at){const v=e[++q.i];caption(q,(q.pre||'')+v.x,v);if(v.x===e[e.length-1].x&&q.i>e.length-3)$('say').firstChild.classList.remove('ty');open=v.m;if(v.act){if(!st.act||!v.fit&&(!v.gx||st.act.t>st.act.d*.8)){act(v.act);if(v.ad&&st.act)st.act.d=v.ad}else if(v.gx){st.gl=Math.max(st.gl,.6);fx.split=1}}gxShow(v);
-      if(v.g>st.gl)st.gl=v.g;if(v.g>=1&&st.spin>2)st.spin=0;if(v.g>=1){fx.split=1;fx.mosh=Math.max(fx.mosh,.7)}if(v.jerk)again(v.jerk,q);if(v.gaze)st.you=1.3;
+      {const g=M1?Math.min(v.g,.2):v.g;if(g>st.gl)st.gl=g;if(g>=1&&st.spin>2)st.spin=0;if(g>=1){fx.split=1;fx.mosh=Math.max(fx.mosh,.7)}}if(v.jerk)again(v.jerk,q);if(v.gaze)st.you=1.3;
       if(v.beat){st.vp+=.12+Math.random()*.3;st.lift=Math.random()<.3?.05:st.lift*.5;if(Math.random()<.25)st.nod=(Math.random()-.5)*.22}}
     if(q.i>=0&&t-q.at<e.end){open=e[q.i].m;rd=e[q.i].o||0;if(q.v){const m=q.v.p.m,x=(t-q.at)*30,a=+m[Math.floor(x)]||0,b=+m[Math.floor(x)+1]||0;open=-.04+.21*(a+(b-a)*(x%1))/9}}else if(t-q.at>=e.end){after=1;st.you=Math.max(st.you,.1)}
     if(t-q.at>e.end+(q.tail||SC.hold)&&!(q.then&&q.then())){$('say').className='';q.v=null;V.src=null;st.talk=null;st.next=t+4+Math.random()*6;st.nextLine=st.nextLine||pick();if(V.on)fetchLine(st.nextLine)}}
@@ -1054,7 +1054,7 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   for(const n of['melt','echo','one'])U[n].value+=((n==='melt'&&st.act&&st.act.n==='melt'||n==='echo'&&st.act&&st.act.n==='many'?1:n==='melt'&&N.melt&&st.mus>.5&&!calm?N.melt*(.4+bass):n==='one'&&st.act&&st.act.n==='etch'?0:on[n])-U[n].value)*k(3.5);
   // nodding: every station has its own way (assets/head/radio.js)
   let np=0,nr=0,ny=0,nb=0,nz=0;if(st.mus>.01&&Q&&!calm){const ev=N.every||1,b=Q.beat/ev-(N.lag||0),fl=Math.floor(b),f=b-fl,side=fl%2?1:-1,hump=x=>Math.pow(.5+.5*Math.cos(6.28319*x),N.sharp||1.5),live=.55+.75*Q.bass;let d=hump(f);
-    if(N.broken){const pat=[1,0,.45,1.1,.2,1,0,.7][((fl%8)+8)%8];d*=pat*.58;if(Q.hit>.75&&Math.random()<.25)st.gl=Math.max(st.gl,.5)}
+    if(N.broken){const pat=[1,0,.45,1.1,.2,1,0,.7][((fl%8)+8)%8];d*=pat*.58;if(Q.hit>.75&&Math.random()<.25&&!st.act&&!st.talk)st.gl=Math.max(st.gl,.5)}
     np=(N.p||0)*d*live+(N.chin||0);nr=(N.r||0)*Math.sin(Math.PI*b);ny=(N.y||0)*(N.robot?[-1,0,1,0][((fl%4)+4)%4]:N.circle?Math.sin(6.28319*b):Math.sin(Math.PI*b));
     if(N.circle)np=N.p*Math.cos(6.28319*b);if(DF.v&&!N.circle&&!GV[DZ.id]){np=np*(1+.35*DF.v)-.13*DF.v;nr+=.075*DF.v*U.dirt.value.y;if(DF.sh)ny+=.13*DF.v*Math.sin(Math.PI*b)}nb=-(N.bob||0)*d;nz=(N.near||0)*ss(.15,.6,Q.level);if(N.stare)st.you=.3;
     if(GV[DZ.id]){[np,nr,ny,nb,nz]=groove(Q,Q.beat);const D=DF.v;if(D){np=np*(1+.35*D)-(DF.k===4?.2:DF.k===3?.02:.13)*D;nr+=.075*D*U.dirt.value.y;if(DF.sh||DF.k===3)ny+=(DF.k===3?.17:.13)*D*Math.sin(Math.PI*Q.beat/(DF.k===3?2:1))}}}
@@ -1087,10 +1087,11 @@ function step(dt){const t=st.clock+=dt,k=n=>Math.min(1,dt*n),away=t-st.last;if(!
   {const w=calm?0:Math.min(1,Math.max(0,st.gl-.12)*2.4+(fx.mosh*.35+fx.smear+fx.noi*.15)*.8+fx.split*.5);U.hot.value+=(w-U.hot.value)*k(w>U.hot.value?18:1.3)}
   const pr=A?A.t/A.d:0,q8=x=>Math.floor(x*30+.5)/30,wrong=an==='regen'&&pr>.3&&pr<.78;
   st.tick=Math.max(0,st.tick-dt);st.crush=Math.max(0,st.crush-dt);
-  const sl=an==='slip'?Math.min(3,Math.floor(pr*9))/3*(pr<.8?1:pr<.86?-.35:0):wrong?.45:st.tick>0?.35:0;U.slip.value.set(calm?0:.27*sl*(A?A.dir:st.side?1:-1),calm?0:-.1*sl);
+  const sl=an==='slip'?(NW.q?.5:1)*Math.min(3,Math.floor(pr*9))/3*(pr<.8?1:pr<.86?-.35:0):wrong?.45:st.tick>0?.35:0;U.slip.value.set(calm?0:.27*sl*(A?A.dir:st.side?1:-1),calm?0:-.1*sl);
   eyes.forEach((e,i)=>e.b.parent.position.set((i?.255:-.255)+U.slip.value.x,.045+U.slip.value.y,.548-Math.abs(sl)*.035+U.lod.value*.14));hole.position.x=U.slip.value.x;hole.position.y=-.6+U.slip.value.y;hole.position.z=.52-Math.abs(sl)*.42;
   U.lod.value=calm?0:an==='lowres'?Math.min(4,Math.floor(pr*7))/4*(pr<.82?1:0):st.crush>0?.4:0;
-  if((st.ht=(st.ht||0)+dt)>.034){st.ht=0;const H=U.hist.value;H.copyWithin(1,0,15);H[0]=yawAll}U.lag.value+=((an==='lag'?1:0)-U.lag.value)*k(5);if(U.lag.value<.004)U.lag.value=0;
+  {const q=.034,H=U.hist.value,B=st.hb=st.hb||new Float32Array(17).fill(yawAll),y0=st.h0===undefined?yawAll:st.h0;st.h0=yawAll;st.ht=(st.ht||0)+dt;while(st.ht>=q){st.ht-=q;B.copyWithin(1,0,16);B[0]=mix(yawAll,y0,Math.min(1,st.ht/dt))}
+   const w=1-st.ht/q;H[0]=yawAll;for(let j=1;j<16;j++)H[j]=mix(B[j-1],B[j],w)}U.lag.value+=((an==='lag'?1:0)-U.lag.value)*k(5);if(U.lag.value<.004)U.lag.value=0;
   const many=an==='eyes'?1:wrong?.6:0;more.forEach(e=>{const s=an==='eyes'?ss(.04+e.n*.055,.1+e.n*.055,pr)*ss(.97-e.n*.012,.9-e.n*.012,pr):wrong&&e.n<4?1:0;e.g.visible=s>.01&&!inn;if(!e.g.visible)return;e.g.scale.setScalar(e.k*s*(1+.18*Math.sin(Math.min(1,s)*3.14)));e.op.value=Math.abs(Math.sin(t*.9+e.n*2.1))<.07?.04:1;e.b.rotation.set(st.ey+.25*Math.sin(t*1.3+e.n*2),st.ex-st.yaw*.3+.35*Math.sin(t*.8+e.n*1.7),0,'YXZ')});
   const dk=n=>{fx[n]*=Math.exp(-dt*(n==='mosh'?1.7:n==='tear'?9:3.2));if(fx[n]<.02)fx[n]=0};['mosh','split','smear','noi','tear'].forEach(dk);
   if(an==='mosh'){fx.mosh=ss(.03,.1,pr)*ss(.94,.84,pr)*(pr>.47&&pr<.53?0:1);fx.split=.35}if(an==='roll'){fx.mosh=.62*ss(0,.12,pr)*ss(.9,.72,pr);fx.split=.6}if(an==='smear')fx.smear=ss(0,.3,pr)*ss(1,.75,pr);
