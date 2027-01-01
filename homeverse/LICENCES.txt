@@ -1,0 +1,40 @@
+three.js
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+The land
+
+Heights: Terrain Tiles by Tilezen. The providers named by Terrain Tiles include 3DEP and GMTED2010 (courtesy of the U.S. Geological Survey), SRTM (NASA and USGS), ETOPO1 (NOAA) and others for other parts of the world; the full list is at https://github.com/tilezen/joerd/blob/master/docs/attribution.md . Changed.
+Land cover: ESA WorldCover 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Changed.
+Water: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright . Changed. The water data inside valley.bin is made available here under the Open Database Licence (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ .
+
+
+Sounds
+
+The music is made by the game itself. All the recorded sound effects were generated with ElevenLabs on a paid plan. The sounds are part of this game and are not offered for separate use or download.
+
+
+Smooth edges
+
+SMAA: Copyright (C) 2013 Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and Diego Gutierrez. Used as it comes with three.js. http://www.iryoku.com/smaa/
